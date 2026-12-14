@@ -1,0 +1,153 @@
+[
+  {
+    "id": "data_analyst",
+    "name": "Data Analyst",
+    "source_category": "data analyst",
+    "job_count": 60,
+    "description": "Analyze business datasets using SQL, Excel spreadsheets, Python pandas, statistical summaries, exploratory data analysis, and interactive BI dashboards in Tableau or Power BI.",
+    "target_skills": [
+      "spreadsheet_excel",
+      "sql_basics",
+      "relational_databases",
+      "statistics_probability",
+      "python_basics",
+      "data_wrangling_pandas",
+      "data_visualization",
+      "bi_dashboards",
+      "exploratory_data_analysis"
+    ],
+    "skill_weights": {
+      "spreadsheet_excel": 0.683,
+      "sql_basics": 0.6184,
+      "relational_databases": 0.6076,
+      "statistics_probability": 0.4843,
+      "python_basics": 0.6293,
+      "data_wrangling_pandas": 1.0,
+      "data_visualization": 0.8696,
+      "bi_dashboards": 0.794,
+      "exploratory_data_analysis": 1.0
+    }
+  },
+  {
+    "id": "data_scientist",
+    "name": "Data Scientist",
+    "source_category": "data science",
+    "job_count": 105,
+    "description": "Build predictive models and statistical experiments using Python, SQL, statistics, linear algebra, data wrangling, A/B testing, supervised and unsupervised machine learning, and visualization.",
+    "target_skills": [
+      "python_basics",
+      "sql_basics",
+      "statistics_probability",
+      "linear_algebra",
+      "data_wrangling_pandas",
+      "exploratory_data_analysis",
+      "ab_testing_inference",
+      "supervised_ml",
+      "unsupervised_ml",
+      "data_visualization"
+    ],
+    "skill_weights": {
+      "python_basics": 0.677,
+      "sql_basics": 0.5702,
+      "statistics_probability": 0.5362,
+      "linear_algebra": 0.509,
+      "data_wrangling_pandas": 1.0,
+      "exploratory_data_analysis": 0.9555,
+      "ab_testing_inference": 0.6119,
+      "supervised_ml": 0.6229,
+      "unsupervised_ml": 0.4897,
+      "data_visualization": 0.8532
+    }
+  },
+  {
+    "id": "ml_ai_engineer",
+    "name": "Machine Learning & AI Engineer",
+    "source_category": "data science",
+    "job_count": 105,
+    "description": "Design, train, and deploy neural networks, deep learning, NLP, computer vision, and supervised ML systems into cloud production environments with solid algorithms and linear algebra.",
+    "target_skills": [
+      "python_basics",
+      "algorithms_data_structures",
+      "statistics_probability",
+      "linear_algebra",
+      "data_wrangling_pandas",
+      "supervised_ml",
+      "neural_networks_dl",
+      "nlp_text_mining",
+      "computer_vision",
+      "mlops_deployment"
+    ],
+    "skill_weights": {
+      "python_basics": 0.6105,
+      "algorithms_data_structures": 0.6817,
+      "statistics_probability": 0.5131,
+      "linear_algebra": 0.5853,
+      "data_wrangling_pandas": 0.8117,
+      "supervised_ml": 0.8065,
+      "neural_networks_dl": 0.6946,
+      "nlp_text_mining": 0.7099,
+      "computer_vision": 0.5759,
+      "mlops_deployment": 1.0
+    }
+  },
+  {
+    "id": "data_cloud_engineer",
+    "name": "Data & Cloud Engineer",
+    "source_category": "data science",
+    "job_count": 105,
+    "description": "Architect scalable ETL data pipelines, relational databases, data warehouses, Apache Spark jobs, AWS cloud infrastructure, Linux servers, and Docker/Kubernetes containers.",
+    "target_skills": [
+      "python_basics",
+      "sql_basics",
+      "linux_fundamentals",
+      "networking_basics",
+      "relational_databases",
+      "cloud_fundamentals",
+      "aws_cloud_services",
+      "data_warehousing_etl",
+      "big_data_spark",
+      "containers_kubernetes"
+    ],
+    "skill_weights": {
+      "python_basics": 0.6942,
+      "sql_basics": 0.6043,
+      "linux_fundamentals": 0.4898,
+      "networking_basics": 0.5093,
+      "relational_databases": 0.5167,
+      "cloud_fundamentals": 0.689,
+      "aws_cloud_services": 0.6943,
+      "data_warehousing_etl": 1.0,
+      "big_data_spark": 0.7558,
+      "containers_kubernetes": 0.4288
+    }
+  },
+  {
+    "id": "cyber_security_analyst",
+    "name": "Cyber Security Analyst",
+    "source_category": "cyber security",
+    "job_count": 105,
+    "description": "Protect networks, cloud workloads, and enterprise systems via security risk management, cryptography, firewalls, Linux administration, SIEM incident response, and compliance auditing.",
+    "target_skills": [
+      "linux_fundamentals",
+      "networking_basics",
+      "security_fundamentals",
+      "cryptography_basics",
+      "network_security",
+      "risk_compliance",
+      "incident_response_siem",
+      "cloud_fundamentals",
+      "cloud_security"
+    ],
+    "skill_weights": {
+      "linux_fundamentals": 0.4258,
+      "networking_basics": 0.4327,
+      "security_fundamentals": 1.0,
+      "cryptography_basics": 0.4149,
+      "network_security": 0.7247,
+      "risk_compliance": 0.9213,
+      "incident_response_siem": 0.6902,
+      "cloud_fundamentals": 0.4503,
+      "cloud_security": 0.7538
+    }
+  }
+]

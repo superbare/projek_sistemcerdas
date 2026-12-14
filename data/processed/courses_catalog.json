@@ -1,0 +1,4370 @@
+[
+  {
+    "id": "crs_1028_identifying_monitoring_a",
+    "name": "Identifying, Monitoring, and Analyzing Risk and Incident Response and Recovery",
+    "university": "(ISC)�",
+    "difficulty": "Advanced",
+    "rating": 4.8,
+    "url": "https://www.coursera.org/learn/incident-response-recovery-risks-sscp",
+    "description": "Risk Identification, Monitoring, and Analysis: In the Risk Identification, Monitoring, and Analysis session, you will learn how to identify, measure, and control losses associated with adverse events. You will review, analyze, select, and evaluate safeguards for mitigating risk.You will learn processes for collecting information, providing methods of identifying security events, assigning priority levels, taking the ",
+    "add_skills": [
+      "incident_response_siem"
+    ],
+    "pre_skills": [
+      "linux_fundamentals",
+      "network_security"
+    ],
+    "estimated_hours": 37,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.1348,
+      "data_scientist": 0.0931,
+      "ml_ai_engineer": 0.0658,
+      "data_cloud_engineer": 0.2075,
+      "cyber_security_analyst": 0.2883
+    }
+  },
+  {
+    "id": "crs_1032_introduction_to_tcp_ip",
+    "name": "Introduction to TCP/IP",
+    "university": "Yonsei University",
+    "difficulty": "Beginner",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/tcpip",
+    "description": "You use the Internet through your PC (Personal Computer), laptop, tablet, smartpad, and smartphone every day in everything you do. Through your own PC/laptop, you can easily learn everything about the Internet, and that is what this course is focused on. In this course �Introduction to TCP/IP,� you will learn the operational functions of Internet technologies (which include IPv4, IPv6, TCP, UDP, addressing, routing, ",
+    "add_skills": [
+      "networking_basics",
+      "network_security"
+    ],
+    "pre_skills": [
+      "security_fundamentals"
+    ],
+    "estimated_hours": 16,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0289,
+      "data_scientist": 0.0286,
+      "ml_ai_engineer": 0.0231,
+      "data_cloud_engineer": 0.1385,
+      "cyber_security_analyst": 0.2161
+    }
+  },
+  {
+    "id": "crs_1033_using_probability_distri",
+    "name": "Using probability distributions for real world problems in R",
+    "university": "Coursera Project Network",
+    "difficulty": "Beginner",
+    "rating": 4.8,
+    "url": "https://www.coursera.org/learn/probability-distributions-real-world-problems-r",
+    "description": "By the end of this project, you will learn how to apply probability distributions to solve real world problems in R, a free, open-source program that you can download. You will learn how to answer real world problems using the following probability distributions � Binomial, Poisson, Normal, Exponential and Chi-square. You will also learn the various ways of visualizing these distributions of real world problems. By t",
+    "add_skills": [
+      "statistics_probability"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 22,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0933,
+      "data_scientist": 0.1184,
+      "ml_ai_engineer": 0.0958,
+      "data_cloud_engineer": 0.0869,
+      "cyber_security_analyst": 0.0383
+    }
+  },
+  {
+    "id": "crs_1040_excel_basics_for_data_an",
+    "name": "Excel Basics for Data Analysis",
+    "university": "IBM",
+    "difficulty": "Advanced",
+    "rating": 4.7,
+    "url": "https://www.coursera.org/learn/excel-basics-data-analysis-ibm",
+    "description": "This course is designed to provide you with basic working knowledge for using Excel spreadsheets for Data Analysis. It covers some of the first steps for working with spreadsheets and their usage in the process of analyzing data.  It includes plenty of videos, demos, and examples for you to learn, followed by step-by-step instructions for you to apply and practice on a live spreadsheet.  Excel is an essential tool fo",
+    "add_skills": [
+      "spreadsheet_excel",
+      "exploratory_data_analysis"
+    ],
+    "pre_skills": [
+      "data_wrangling_pandas",
+      "statistics_probability"
+    ],
+    "estimated_hours": 37,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.3216,
+      "data_scientist": 0.3105,
+      "ml_ai_engineer": 0.2164,
+      "data_cloud_engineer": 0.2326,
+      "cyber_security_analyst": 0.0807
+    }
+  },
+  {
+    "id": "crs_1054_advanced_sql_retrieval_q",
+    "name": "Advanced SQL Retrieval Queries in SQLiteStudio",
+    "university": "Coursera Project Network",
+    "difficulty": "Beginner",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/Advanced-sql-retrieval-queries-in-sqlitestudio",
+    "description": "In this course you will learn to write Advanced SQL (Structured Query Language) retrieval queries using SQLiteStudio. Retrieving data from a relational database is one of the primary methods used by application and web developers to display data and populate web pages. Since a database can be made up of a complex combination of relational tables, retrieving that data can be challenging. You can meet those challenges ",
+    "add_skills": [
+      "sql_basics",
+      "relational_databases"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 19,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.1791,
+      "data_scientist": 0.1613,
+      "ml_ai_engineer": 0.1164,
+      "data_cloud_engineer": 0.1307,
+      "cyber_security_analyst": 0.0557
+    }
+  },
+  {
+    "id": "crs_1060_symmetric_cryptography",
+    "name": "Symmetric Cryptography",
+    "university": "University of Colorado System",
+    "difficulty": "Advanced",
+    "rating": 4.5,
+    "url": "https://www.coursera.org/learn/symmetric-crypto",
+    "description": "Welcome to Symmetric Cryptography!   Symmetric cryptography relies on shared secret key to ensure message confidentiality, so that the unauthorized attackers cannot retrieve the message. The course describes substitution and transposition techniques, which were the bases for classical cryptography when the message is encoded in natural language such as English. Then, we build on product ciphers (using both substituti",
+    "add_skills": [
+      "cryptography_basics"
+    ],
+    "pre_skills": [
+      "security_fundamentals"
+    ],
+    "estimated_hours": 23,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.0338,
+      "data_scientist": 0.046,
+      "ml_ai_engineer": 0.0445,
+      "data_cloud_engineer": 0.052,
+      "cyber_security_analyst": 0.0533
+    }
+  },
+  {
+    "id": "crs_1087_managing_data_analysis",
+    "name": "Managing Data Analysis",
+    "university": "Johns Hopkins University",
+    "difficulty": "Conversant",
+    "rating": 4.5,
+    "url": "https://www.coursera.org/learn/managing-data-analysis",
+    "description": "This one-week course describes the process of analyzing data and how to manage that process. We describe the iterative nature of data analysis and the role of stating a sharp question, exploratory data analysis, inference, formal statistical modeling, interpretation, and communication. In addition, we will describe how to direct analytic activities within a team and to drive the data analysis process towards coherent",
+    "add_skills": [
+      "exploratory_data_analysis"
+    ],
+    "pre_skills": [
+      "data_wrangling_pandas",
+      "statistics_probability"
+    ],
+    "estimated_hours": 28,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.3066,
+      "data_scientist": 0.3052,
+      "ml_ai_engineer": 0.2163,
+      "data_cloud_engineer": 0.2316,
+      "cyber_security_analyst": 0.0949
+    }
+  },
+  {
+    "id": "crs_1088_statistical_inference",
+    "name": "Statistical Inference",
+    "university": "Johns Hopkins University",
+    "difficulty": "Beginner",
+    "rating": 4.0,
+    "url": "https://www.coursera.org/learn/statistical-inference",
+    "description": "Statistical inference is the process of drawing conclusions about populations or scientific truths from data. There are many modes of performing inference including statistical modeling, data oriented strategies and explicit use of designs and randomization in analyses. Furthermore, there are broad theories (frequentists, Bayesian, likelihood, design based, �) and numerous complexities (missing data, observed and uno",
+    "add_skills": [
+      "ab_testing_inference",
+      "statistics_probability"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 17,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.1129,
+      "data_scientist": 0.1359,
+      "ml_ai_engineer": 0.0975,
+      "data_cloud_engineer": 0.088,
+      "cyber_security_analyst": 0.0312
+    }
+  },
+  {
+    "id": "crs_1095_deep_neural_networks_wit",
+    "name": "Deep Neural Networks with PyTorch",
+    "university": "IBM",
+    "difficulty": "Beginner",
+    "rating": 4.3,
+    "url": "https://www.coursera.org/learn/deep-neural-networks-with-pytorch",
+    "description": "The course will teach you how to develop deep learning models using  Pytorch. The course will start with Pytorch's  tensors and Automatic differentiation package. Then each section will cover different models starting off with fundamentals such as Linear Regression, and logistic/softmax regression. Followed by  Feedforward deep neural networks, the role of different activation functions, normalization and dropout lay",
+    "add_skills": [
+      "neural_networks_dl",
+      "computer_vision"
+    ],
+    "pre_skills": [
+      "linear_algebra",
+      "supervised_ml"
+    ],
+    "estimated_hours": 18,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0394,
+      "data_scientist": 0.0893,
+      "ml_ai_engineer": 0.1631,
+      "data_cloud_engineer": 0.0646,
+      "cyber_security_analyst": 0.0259
+    }
+  },
+  {
+    "id": "crs_113_mathematics_for_machine_",
+    "name": "Mathematics for Machine Learning: Linear Algebra",
+    "university": "Imperial College London",
+    "difficulty": "Beginner",
+    "rating": 4.5,
+    "url": "https://www.coursera.org/learn/linear-algebra-machine-learning",
+    "description": "In this course on Linear Algebra we look at what linear algebra is and how it relates to vectors and matrices. Then we look through what vectors and matrices are and how to work with them, including the knotty problem of eigenvalues and eigenvectors, and how to use these to solve problems. Finally  we look at how to use these to do fun things with datasets - like how to rotate images of faces and how to extract eigen",
+    "add_skills": [
+      "linear_algebra"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 24,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0598,
+      "data_scientist": 0.1087,
+      "ml_ai_engineer": 0.1214,
+      "data_cloud_engineer": 0.0781,
+      "cyber_security_analyst": 0.0332
+    }
+  },
+  {
+    "id": "crs_1147_introduction_to_cloud_co",
+    "name": "Introduction to Cloud Computing",
+    "university": "IBM",
+    "difficulty": "Beginner",
+    "rating": 4.8,
+    "url": "https://www.coursera.org/learn/introduction-to-cloud",
+    "description": "This course introduces you to the core concepts of cloud computing. You gain the foundational knowledge required for understanding cloud computing from a business perspective as also for becoming a cloud practitioner. You understand the definition and essential characteristics of cloud computing, its history, the business case for cloud computing, and emerging technology usecases enabled by cloud. We introduce you to",
+    "add_skills": [
+      "cloud_fundamentals"
+    ],
+    "pre_skills": [
+      "linux_fundamentals"
+    ],
+    "estimated_hours": 32,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.06,
+      "data_scientist": 0.0722,
+      "ml_ai_engineer": 0.0854,
+      "data_cloud_engineer": 0.1277,
+      "cyber_security_analyst": 0.1244
+    }
+  },
+  {
+    "id": "crs_1167_data_visualization_with_",
+    "name": "Data Visualization with Python",
+    "university": "IBM",
+    "difficulty": "Beginner",
+    "rating": 4.4,
+    "url": "https://www.coursera.org/learn/python-for-data-visualization",
+    "description": "\"A picture is worth a thousand words\". We are all familiar with this expression. It especially applies when trying to explain the insight obtained from the analysis of increasingly large datasets. Data visualization plays an essential role in the representation of both small and large-scale data.  One of the key skills of a data scientist is the ability to tell a compelling story, visualizing data and findings in an ",
+    "add_skills": [
+      "data_visualization",
+      "python_basics"
+    ],
+    "pre_skills": [
+      "statistics_probability"
+    ],
+    "estimated_hours": 24,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.2868,
+      "data_scientist": 0.3189,
+      "ml_ai_engineer": 0.2387,
+      "data_cloud_engineer": 0.2247,
+      "cyber_security_analyst": 0.0683
+    }
+  },
+  {
+    "id": "crs_1205_cryptography",
+    "name": "Cryptography",
+    "university": "(ISC)�",
+    "difficulty": "Advanced",
+    "rating": 4.7,
+    "url": "https://www.coursera.org/learn/cryptography-sscp",
+    "description": "Welcome to Cryptography! Cryptography is the practice and study of techniques for securing communications in the presence of third parties. You will learn how to protect information in order to ensure its integrity, confidentiality, authenticity, and non-repudiation. You will come out with a basic understanding of cryptographic concepts and how to apply them, implement secure protocols, key management concepts, key a",
+    "add_skills": [
+      "cryptography_basics"
+    ],
+    "pre_skills": [
+      "security_fundamentals"
+    ],
+    "estimated_hours": 24,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.0646,
+      "data_scientist": 0.0528,
+      "ml_ai_engineer": 0.0362,
+      "data_cloud_engineer": 0.0877,
+      "cyber_security_analyst": 0.1121
+    }
+  },
+  {
+    "id": "crs_1288_classical_cryptosystems_",
+    "name": "Classical Cryptosystems and Core Concepts",
+    "university": "University of Colorado System",
+    "difficulty": "Intermediate",
+    "rating": 4.5,
+    "url": "https://www.coursera.org/learn/classical-cryptosystems",
+    "description": "Welcome to Introduction to Applied Cryptography.  Cryptography is an essential component of cybersecurity. The need to protect sensitive information and ensure the integrity of industrial control processes has placed a premium on cybersecurity skills in today�s information technology market.  Demand for cybersecurity jobs is expected to rise 6 million globally by 2019, with a projected shortfall of 1.5 million, accor",
+    "add_skills": [
+      "cryptography_basics"
+    ],
+    "pre_skills": [
+      "security_fundamentals"
+    ],
+    "estimated_hours": 25,
+    "access_tier": "Sertifikat Menengah",
+    "cost_index": 40,
+    "role_relevance": {
+      "data_analyst": 0.0582,
+      "data_scientist": 0.0644,
+      "ml_ai_engineer": 0.0523,
+      "data_cloud_engineer": 0.1282,
+      "cyber_security_analyst": 0.1762
+    }
+  },
+  {
+    "id": "crs_1291_introduction_to_bash_she",
+    "name": "Introduction to Bash Shell Scripting",
+    "university": "Coursera Project Network",
+    "difficulty": "Beginner",
+    "rating": 4.5,
+    "url": "https://www.coursera.org/learn/introduction-to-bash-shell-scripting",
+    "description": "This course will help those new to shells and shell scripting to build a foundation with the Bash shell. We'll learn several Bash shell commands that will allow you to navigate and use the shell for everyday tasks. We will also write a Bash shell script that will back up a directory and email the compressed file, a culmination of all the commands we�ll cover. We will cover:  Not only will you gain the knowledge to cu",
+    "add_skills": [
+      "linux_fundamentals"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 25,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0475,
+      "data_scientist": 0.061,
+      "ml_ai_engineer": 0.0596,
+      "data_cloud_engineer": 0.0649,
+      "cyber_security_analyst": 0.0563
+    }
+  },
+  {
+    "id": "crs_1321_cloud_security_basics",
+    "name": "Cloud Security Basics",
+    "university": "University of Minnesota",
+    "difficulty": "Advanced",
+    "rating": 4.7,
+    "url": "https://www.coursera.org/learn/cloud-security-basics",
+    "description": "This course introduces you to cybersecurity for the cloud. We'll learn and apply classic security techniques to today�s cloud security problems. We start with a deceptively simple and secure web service and address the problems arising as we improve it. We�ll analyze recent cloud security vulnerabilities using standard, systematic techniques. We�ll build our own web service case studies and construct security solutio",
+    "add_skills": [
+      "cloud_security",
+      "cloud_fundamentals"
+    ],
+    "pre_skills": [
+      "linux_fundamentals",
+      "security_fundamentals"
+    ],
+    "estimated_hours": 19,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.0448,
+      "data_scientist": 0.0597,
+      "ml_ai_engineer": 0.0653,
+      "data_cloud_engineer": 0.2364,
+      "cyber_security_analyst": 0.3488
+    }
+  },
+  {
+    "id": "crs_1343_managing_security_in_goo",
+    "name": "Managing Security in Google Cloud Platform",
+    "university": "Google Cloud",
+    "difficulty": "Beginner",
+    "rating": 4.7,
+    "url": "https://www.coursera.org/learn/managing-security-in-google-cloud-platform",
+    "description": "This self-paced training course gives participants broad study of security controls and techniques on Google Cloud Platform.  Through recorded lectures, demonstrations, and hands-on labs, participants explore and deploy the components of a secure GCP solution, including Cloud Identity, the GCP Resource Manager, Cloud IAM, Google Virtual Private Cloud firewalls, Google Cloud Load balancing, Cloud CDN, Cloud Storage ac",
+    "add_skills": [
+      "cloud_security",
+      "cloud_fundamentals"
+    ],
+    "pre_skills": [
+      "linux_fundamentals",
+      "security_fundamentals"
+    ],
+    "estimated_hours": 31,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0744,
+      "data_scientist": 0.088,
+      "ml_ai_engineer": 0.0918,
+      "data_cloud_engineer": 0.2103,
+      "cyber_security_analyst": 0.2592
+    }
+  },
+  {
+    "id": "crs_1353_big_data_capstone_projec",
+    "name": "Big Data - Capstone Project",
+    "university": "University of California San Diego",
+    "difficulty": "Advanced",
+    "rating": 4.2,
+    "url": "https://www.coursera.org/learn/big-data-project",
+    "description": "Welcome to the Capstone Project for Big Data! In this culminating project, you will build a big data ecosystem using tools and methods form the earlier courses in this specialization. You will analyze a data set simulating big data generated from a large number of users who are playing our imaginary game \"Catch the Pink Flamingo\". During the five week Capstone Project, you will walk through the typical big data scien",
+    "add_skills": [
+      "big_data_spark"
+    ],
+    "pre_skills": [
+      "data_warehousing_etl",
+      "data_wrangling_pandas"
+    ],
+    "estimated_hours": 30,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.204,
+      "data_scientist": 0.219,
+      "ml_ai_engineer": 0.1572,
+      "data_cloud_engineer": 0.1637,
+      "cyber_security_analyst": 0.0558
+    }
+  },
+  {
+    "id": "crs_1373_cyber_threat_intelligenc",
+    "name": "Cyber Threat Intelligence",
+    "university": "IBM",
+    "difficulty": "Advanced",
+    "rating": 4.8,
+    "url": "https://www.coursera.org/learn/ibm-cyber-threat-intelligence",
+    "description": "This course gives you the background needed to gain Cybersecurity skills as part of the Cybersecurity Security Analyst Professional Certificate program.   You will understand network defensive tactics, define network access control and use network monitoring tools. You will understand data protection risks and explore mobile endpoint protection. Finally you will recognize various scanning technologies, application se",
+    "add_skills": [
+      "incident_response_siem",
+      "network_security"
+    ],
+    "pre_skills": [
+      "linux_fundamentals",
+      "networking_basics",
+      "security_fundamentals"
+    ],
+    "estimated_hours": 32,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.1255,
+      "data_scientist": 0.113,
+      "ml_ai_engineer": 0.0785,
+      "data_cloud_engineer": 0.2651,
+      "cyber_security_analyst": 0.3595
+    }
+  },
+  {
+    "id": "crs_1374_palo_alto_networks_cyber",
+    "name": "Palo Alto Networks Cybersecurity Essentials I",
+    "university": "Palo Alto Networks",
+    "difficulty": "Advanced",
+    "rating": 4.7,
+    "url": "https://www.coursera.org/learn/cybersecurity-essentials-1",
+    "description": "Palo Alto Networks Cybersecurity Essentials I  Course Description:  Essentials I provides the student with a partial understanding of the fundamental tenants of cybersecurity and covers the general security concepts involved in maintaining a secure network computing environment. Students will partially learn the nature and scope of today�s cybersecurity challenges, strategies for network defense, as well as detailed ",
+    "add_skills": [
+      "security_fundamentals",
+      "cryptography_basics"
+    ],
+    "pre_skills": [
+      "networking_basics"
+    ],
+    "estimated_hours": 25,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.0637,
+      "data_scientist": 0.0656,
+      "ml_ai_engineer": 0.0564,
+      "data_cloud_engineer": 0.2025,
+      "cyber_security_analyst": 0.3094
+    }
+  },
+  {
+    "id": "crs_1389_foundations_for_big_data",
+    "name": "Foundations for Big Data Analysis with SQL",
+    "university": "Cloudera",
+    "difficulty": "Intermediate",
+    "rating": 4.8,
+    "url": "https://www.coursera.org/learn/foundations-big-data-analysis-sql",
+    "description": "In this course, you'll get a big-picture view of using SQL for big data, starting with an overview of data, database systems, and the common querying language (SQL). Then you'll learn the characteristics of big data and SQL tools for working on big data platforms. You'll also install an exercise environment (virtual machine) to be used through the specialization courses, and you'll have an opportunity to do some init",
+    "add_skills": [
+      "big_data_spark",
+      "sql_basics"
+    ],
+    "pre_skills": [
+      "data_warehousing_etl",
+      "data_wrangling_pandas"
+    ],
+    "estimated_hours": 35,
+    "access_tier": "Sertifikat Menengah",
+    "cost_index": 40,
+    "role_relevance": {
+      "data_analyst": 0.2429,
+      "data_scientist": 0.2466,
+      "ml_ai_engineer": 0.1872,
+      "data_cloud_engineer": 0.1966,
+      "cyber_security_analyst": 0.0906
+    }
+  },
+  {
+    "id": "crs_13_python_programming_essen",
+    "name": "Python Programming Essentials",
+    "university": "Rice University",
+    "difficulty": "Beginner",
+    "rating": 4.8,
+    "url": "https://www.coursera.org/learn/python-programming",
+    "description": "This course will introduce you to the wonderful world of Python programming!  We'll learn about the essential elements of programming and how to construct basic Python programs. We will cover expressions, variables, functions, logic, and conditionals, which are foundational concepts in computer programming. We will also teach you how to use Python modules, which enable you to benefit from the vast array of functional",
+    "add_skills": [
+      "python_basics"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 31,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0679,
+      "data_scientist": 0.0905,
+      "ml_ai_engineer": 0.0843,
+      "data_cloud_engineer": 0.077,
+      "cyber_security_analyst": 0.0534
+    }
+  },
+  {
+    "id": "crs_1403_information_visualizatio",
+    "name": "Information Visualization: Foundations",
+    "university": "New York University",
+    "difficulty": "Intermediate",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/information-visualization-fundamentals",
+    "description": "The main goal of this specialization is to provide the knowledge and practical skills necessary to develop a strong foundation on information visualization and to design and develop Advanced applications for visual data analysis.  This course aims at introducing fundamental knowledge for information visualization. The main goal is to provide the students with the necessary �vocabulary� to describe visualizations in a",
+    "add_skills": [
+      "data_visualization"
+    ],
+    "pre_skills": [
+      "statistics_probability"
+    ],
+    "estimated_hours": 24,
+    "access_tier": "Sertifikat Menengah",
+    "cost_index": 40,
+    "role_relevance": {
+      "data_analyst": 0.1409,
+      "data_scientist": 0.1359,
+      "ml_ai_engineer": 0.1089,
+      "data_cloud_engineer": 0.1196,
+      "cyber_security_analyst": 0.0815
+    }
+  },
+  {
+    "id": "crs_143_penetration_testing_inci",
+    "name": "Penetration Testing, Incident Response and Forensics",
+    "university": "IBM",
+    "difficulty": "Beginner",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/ibm-penetration-testing-incident-response-forensics",
+    "description": "This course gives you the background needed to gain Cybersecurity skills as part of the Cybersecurity Security Analyst Professional Certificate program.   You will learn about the different phases of penetration testing, how to gather data for your penetration test and popular penetration testing tools.  Furthermore, you will learn the phases of an incident response, important documentation to collect, and the compon",
+    "add_skills": [
+      "incident_response_siem"
+    ],
+    "pre_skills": [
+      "linux_fundamentals",
+      "network_security"
+    ],
+    "estimated_hours": 26,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0822,
+      "data_scientist": 0.076,
+      "ml_ai_engineer": 0.061,
+      "data_cloud_engineer": 0.1523,
+      "cyber_security_analyst": 0.197
+    }
+  },
+  {
+    "id": "crs_1440_pandas_python_library_fo",
+    "name": "Pandas Python Library for Beginners in Data Science",
+    "university": "Coursera Project Network",
+    "difficulty": "Beginner",
+    "rating": 4.4,
+    "url": "https://www.coursera.org/learn/pandas-python-library-beginners-data-science",
+    "description": "Note 1: As a beginner you are not yet ready to work with real world data. So real world data is not used in this project.  Note2 : If you are already familiar with pandas and want to work with real world data, check out the intermediate course here: https://www.coursera.org/projects/intermediate-pandas-python-library-data-science   Note 3: Pandas is not used for development. It was designed purely for data manipulati",
+    "add_skills": [
+      "data_wrangling_pandas"
+    ],
+    "pre_skills": [
+      "python_basics"
+    ],
+    "estimated_hours": 32,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.2081,
+      "data_scientist": 0.2439,
+      "ml_ai_engineer": 0.1969,
+      "data_cloud_engineer": 0.1825,
+      "cyber_security_analyst": 0.0768
+    }
+  },
+  {
+    "id": "crs_1470_an_intuitive_introductio",
+    "name": "An Intuitive Introduction to Probability",
+    "university": "University of Zurich",
+    "difficulty": "Intermediate",
+    "rating": 4.8,
+    "url": "https://www.coursera.org/learn/introductiontoprobability",
+    "description": "This course will provide you with a basic, intuitive and practical introduction into Probability Theory. You will be able to learn how to apply Probability Theory in different scenarios and you will earn a \"toolbox\" of methods to deal with uncertainty in your daily life.   The course is split in 5 modules. In each module you will first have an easy introduction into the topic, which will serve as a basis to further d",
+    "add_skills": [
+      "statistics_probability"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 24,
+    "access_tier": "Sertifikat Menengah",
+    "cost_index": 40,
+    "role_relevance": {
+      "data_analyst": 0.0495,
+      "data_scientist": 0.061,
+      "ml_ai_engineer": 0.0561,
+      "data_cloud_engineer": 0.0496,
+      "cyber_security_analyst": 0.0287
+    }
+  },
+  {
+    "id": "crs_1472_dimensionality_reduction",
+    "name": "Dimensionality Reduction using an Autoencoder in Python",
+    "university": "Coursera Project Network",
+    "difficulty": "Beginner",
+    "rating": 4.5,
+    "url": "https://www.coursera.org/learn/dimensionality-reduction-autoencoder-python",
+    "description": "In this 1-hour long project, you will learn how to generate your own high-dimensional dummy dataset. You will then learn how to preprocess it effectively before training a baseline PCA model. You will learn the theory behind the autoencoder, and how to train one in scikit-learn. You will also learn how to extract the encoder portion of it to reduce dimensionality of your input data. In the course of this project, you",
+    "add_skills": [
+      "unsupervised_ml",
+      "supervised_ml"
+    ],
+    "pre_skills": [
+      "data_wrangling_pandas",
+      "linear_algebra",
+      "statistics_probability"
+    ],
+    "estimated_hours": 16,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0769,
+      "data_scientist": 0.1189,
+      "ml_ai_engineer": 0.1318,
+      "data_cloud_engineer": 0.0858,
+      "cyber_security_analyst": 0.0358
+    }
+  },
+  {
+    "id": "crs_14_creating_dashboards_and_",
+    "name": "Creating Dashboards and Storytelling with Tableau",
+    "university": "University of California, Davis",
+    "difficulty": "Advanced",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/dataviz-dashboards",
+    "description": "Leveraging the visualizations you created in the previous course, Visual Analytics with Tableau, you will create dashboards that help you identify the story within your data, and you will discover how to use Storypoints to create a powerful story to leave a lasting impression with your audience.  You will balance the goals of your stakeholders with the needs of your end-users, and be able to structure and organize yo",
+    "add_skills": [
+      "bi_dashboards",
+      "data_visualization"
+    ],
+    "pre_skills": [
+      "sql_basics",
+      "statistics_probability"
+    ],
+    "estimated_hours": 23,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.179,
+      "data_scientist": 0.1775,
+      "ml_ai_engineer": 0.1169,
+      "data_cloud_engineer": 0.1393,
+      "cyber_security_analyst": 0.0478
+    }
+  },
+  {
+    "id": "crs_1503_nlp_twitter_sentiment_an",
+    "name": "NLP: Twitter Sentiment Analysis",
+    "university": "Coursera Project Network",
+    "difficulty": "Beginner",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/twitter-sentiment-analysis",
+    "description": "In this hands-on project, we will train a Naive Bayes classifier to predict sentiment from thousands of Twitter tweets. This project could be practically used by any company with social media presence to automatically predict customer's sentiment (i.e.: whether their customers are happy or not). The process could be done automatically without having humans manually review thousands of tweets and customer reviews.   N",
+    "add_skills": [
+      "nlp_text_mining"
+    ],
+    "pre_skills": [
+      "neural_networks_dl",
+      "supervised_ml"
+    ],
+    "estimated_hours": 14,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0961,
+      "data_scientist": 0.1328,
+      "ml_ai_engineer": 0.1463,
+      "data_cloud_engineer": 0.1072,
+      "cyber_security_analyst": 0.0509
+    }
+  },
+  {
+    "id": "crs_1519_the_foundations_of_cyber",
+    "name": "The Foundations of Cybersecurity",
+    "university": "University System of Georgia",
+    "difficulty": "Intermediate",
+    "rating": 4.8,
+    "url": "https://www.coursera.org/learn/foundations-cybersecurity",
+    "description": "In order to manage the cybersecurity function business, you must first understand its language and its environment.  This course covers the foundations of cybersecurity, including threats and vulnerabilities as well as the tools, technologies, and strategies used to manage it.  After completing this course, a learner will be able to: ?\\tDefine key concepts and terminology in Cybersecurity ?\\tIdentify threats to cyber",
+    "add_skills": [
+      "security_fundamentals",
+      "incident_response_siem"
+    ],
+    "pre_skills": [
+      "linux_fundamentals",
+      "network_security",
+      "networking_basics"
+    ],
+    "estimated_hours": 17,
+    "access_tier": "Sertifikat Menengah",
+    "cost_index": 40,
+    "role_relevance": {
+      "data_analyst": 0.0675,
+      "data_scientist": 0.0621,
+      "ml_ai_engineer": 0.0425,
+      "data_cloud_engineer": 0.2015,
+      "cyber_security_analyst": 0.3059
+    }
+  },
+  {
+    "id": "crs_1537_the_bits_and_bytes_of_co",
+    "name": "The Bits and Bytes of Computer Networking",
+    "university": "Google",
+    "difficulty": "Conversant",
+    "rating": 4.7,
+    "url": "https://www.coursera.org/learn/computer-networking",
+    "description": "This course is designed to provide a full overview of computer networking. We�ll cover everything from the fundamentals of modern networking technologies and protocols to an overview of the cloud to practical applications and network troubleshooting.   By the end of this course, you�ll be able to: ? describe computer networks in terms of a five-layer model ? understand all of the standard protocols involved with TCP/",
+    "add_skills": [
+      "networking_basics",
+      "cloud_fundamentals"
+    ],
+    "pre_skills": [
+      "linux_fundamentals"
+    ],
+    "estimated_hours": 17,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0436,
+      "data_scientist": 0.0533,
+      "ml_ai_engineer": 0.0708,
+      "data_cloud_engineer": 0.0821,
+      "cyber_security_analyst": 0.0828
+    }
+  },
+  {
+    "id": "crs_1575_algorithms_part_ii",
+    "name": "Algorithms, Part II",
+    "university": "Princeton University",
+    "difficulty": "Intermediate",
+    "rating": 4.9,
+    "url": "https://www.coursera.org/learn/algorithms-part2",
+    "description": "This course covers the essential information that every serious programmer needs to know about algorithms and data structures, with emphasis on applications and scientific performance analysis of Java implementations. Part I covers elementary data structures, sorting, and searching algorithms. Part II focuses on graph- and string-processing algorithms.  All the features of this course are available for free.  It does",
+    "add_skills": [
+      "algorithms_data_structures"
+    ],
+    "pre_skills": [
+      "python_basics"
+    ],
+    "estimated_hours": 15,
+    "access_tier": "Sertifikat Menengah",
+    "cost_index": 40,
+    "role_relevance": {
+      "data_analyst": 0.1052,
+      "data_scientist": 0.1244,
+      "ml_ai_engineer": 0.1134,
+      "data_cloud_engineer": 0.0917,
+      "cyber_security_analyst": 0.0397
+    }
+  },
+  {
+    "id": "crs_1605_international_security_m",
+    "name": "International Security Management",
+    "university": "Erasmus University Rotterdam",
+    "difficulty": "Beginner",
+    "rating": 4.7,
+    "url": "https://www.coursera.org/learn/international-security-management",
+    "description": "In this MOOC you will learn about the colorful and diverse international security landscape, and gain insights into challenging topics including Open Source Intelligence, serious organised crime and illicit trade. You will also meet stakeholders from different sectors and backgrounds. We recorded our videos at different locations in Europe to also give you an insight into the original environment of our contributing ",
+    "add_skills": [
+      "risk_compliance"
+    ],
+    "pre_skills": [
+      "security_fundamentals"
+    ],
+    "estimated_hours": 16,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0727,
+      "data_scientist": 0.0754,
+      "ml_ai_engineer": 0.0554,
+      "data_cloud_engineer": 0.1747,
+      "cyber_security_analyst": 0.2552
+    }
+  },
+  {
+    "id": "crs_1631_ai_workflow_feature_engi",
+    "name": "AI Workflow: Feature Engineering and Bias Detection",
+    "university": "IBM",
+    "difficulty": "Intermediate",
+    "rating": 4.5,
+    "url": "https://www.coursera.org/learn/ibm-ai-workflow-feature-engineering-bias-detection",
+    "description": "This is the third course in the IBM AI Enterprise Workflow Certification specialization.��� You are STRONGLY encouraged to complete these courses in order as they are not individual independent courses, but part of a workflow where each course builds on the previous ones.��  Course 3 introduces you to the next stage of the workflow for our hypothetical media company.� In this stage of work you will learn best practic",
+    "add_skills": [
+      "unsupervised_ml",
+      "nlp_text_mining"
+    ],
+    "pre_skills": [
+      "linear_algebra",
+      "neural_networks_dl",
+      "supervised_ml"
+    ],
+    "estimated_hours": 35,
+    "access_tier": "Sertifikat Menengah",
+    "cost_index": 40,
+    "role_relevance": {
+      "data_analyst": 0.1552,
+      "data_scientist": 0.2313,
+      "ml_ai_engineer": 0.2576,
+      "data_cloud_engineer": 0.1713,
+      "cyber_security_analyst": 0.072
+    }
+  },
+  {
+    "id": "crs_1663_predict_employee_turnove",
+    "name": "Predict Employee Turnover with scikit-learn",
+    "university": "Coursera Project Network",
+    "difficulty": "Beginner",
+    "rating": 4.4,
+    "url": "https://www.coursera.org/learn/employee-turnover-scikit-learn",
+    "description": "Welcome to this project-based course on Predicting Employee Turnover with Decision Trees and Random Forests using scikit-learn. In this project, you will use Python and scikit-learn to grow decision trees and random forests, and apply them to an important business problem. Additionally, you will learn to interpret decision trees and random forest models using feature importance plots. Leverage Jupyter widgets to buil",
+    "add_skills": [
+      "supervised_ml"
+    ],
+    "pre_skills": [
+      "data_wrangling_pandas",
+      "statistics_probability"
+    ],
+    "estimated_hours": 22,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0711,
+      "data_scientist": 0.1057,
+      "ml_ai_engineer": 0.1239,
+      "data_cloud_engineer": 0.0871,
+      "cyber_security_analyst": 0.0481
+    }
+  },
+  {
+    "id": "crs_1674_python_basics",
+    "name": "Python Basics",
+    "university": "University of Michigan",
+    "difficulty": "Beginner",
+    "rating": 4.8,
+    "url": "https://www.coursera.org/learn/python-basics",
+    "description": "This course introduces the basics of Python 3, including conditional execution and iteration as control structures, and strings and lists as data structures. You'll program an on-screen Turtle to draw pretty pictures. You'll also learn to draw reference diagrams as a way to reason about program executions, which will help to build up your debugging skills. The course has no prerequisites. It will cover Chapters 1-9 o",
+    "add_skills": [
+      "python_basics"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 20,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0674,
+      "data_scientist": 0.0874,
+      "ml_ai_engineer": 0.0745,
+      "data_cloud_engineer": 0.0713,
+      "cyber_security_analyst": 0.0404
+    }
+  },
+  {
+    "id": "crs_1715_information_security_con",
+    "name": "Information Security: Context and Introduction",
+    "university": "University of London",
+    "difficulty": "Beginner",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/information-security-data",
+    "description": "In this course you will explore information security through some introductory material and gain an appreciation of the scope and context around the subject. This includes a brief introduction to cryptography, security management and network and computer security that allows you to begin the journey into the study of information security and develop your appreciation of some key information security concepts.  The co",
+    "add_skills": [
+      "security_fundamentals",
+      "network_security"
+    ],
+    "pre_skills": [
+      "networking_basics"
+    ],
+    "estimated_hours": 25,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0672,
+      "data_scientist": 0.0665,
+      "ml_ai_engineer": 0.0469,
+      "data_cloud_engineer": 0.293,
+      "cyber_security_analyst": 0.4945
+    }
+  },
+  {
+    "id": "crs_1782_matrix_algebra_for_engin",
+    "name": "Matrix Algebra for Engineers",
+    "university": "The Hong Kong University of Science and Technology",
+    "difficulty": "Beginner",
+    "rating": 4.8,
+    "url": "https://www.coursera.org/learn/matrix-algebra-engineers",
+    "description": "This course is all about matrices, and concisely covers the linear algebra that an engineer should know.   The mathematics in this course is presented at the level of an Advanced high school student, but typically students should take this course after completing a university-level single variable calculus course.  There are no derivatives or integrals in this course, but students are expected to have attained a suff",
+    "add_skills": [
+      "linear_algebra"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 21,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0252,
+      "data_scientist": 0.0403,
+      "ml_ai_engineer": 0.0511,
+      "data_cloud_engineer": 0.0355,
+      "cyber_security_analyst": 0.0278
+    }
+  },
+  {
+    "id": "crs_1802_the_business_of_cybersec",
+    "name": "The Business of Cybersecurity Capstone",
+    "university": "University System of Georgia",
+    "difficulty": "Advanced",
+    "rating": 4.8,
+    "url": "https://www.coursera.org/learn/business-of-cybersecurity-capstone",
+    "description": "This course intends to make the student familiar with information security management. When you have finished with this course you will know more about:   � Governance: including the mission, roles and responsibilities of the InfoSec governance function, and the strategic planning process and InfoSec�s role in the organization�s strategic planning effort. � You will understand the various types of InfoSec policies an",
+    "add_skills": [
+      "risk_compliance",
+      "security_fundamentals"
+    ],
+    "pre_skills": [
+      "networking_basics"
+    ],
+    "estimated_hours": 21,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.0817,
+      "data_scientist": 0.0725,
+      "ml_ai_engineer": 0.0471,
+      "data_cloud_engineer": 0.259,
+      "cyber_security_analyst": 0.4304
+    }
+  },
+  {
+    "id": "crs_1813_asymmetric_cryptography_",
+    "name": "Asymmetric Cryptography and Key Management",
+    "university": "University of Colorado System",
+    "difficulty": "Advanced",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/asymmetric-crypto",
+    "description": "Welcome to Asymmetric Cryptography and Key Management!   In asymmetric cryptography or public-key cryptography, the sender and the receiver use a pair of public-private keys, as opposed to the same symmetric key, and therefore their cryptographic operations are asymmetric. This course will first review the principles of asymmetric cryptography and describe how the use of the pair of keys can provide different securit",
+    "add_skills": [
+      "cryptography_basics"
+    ],
+    "pre_skills": [
+      "security_fundamentals"
+    ],
+    "estimated_hours": 30,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.0397,
+      "data_scientist": 0.0415,
+      "ml_ai_engineer": 0.0266,
+      "data_cloud_engineer": 0.0728,
+      "cyber_security_analyst": 0.0986
+    }
+  },
+  {
+    "id": "crs_1816_developing_data_products",
+    "name": "Developing Data Products",
+    "university": "Johns Hopkins University",
+    "difficulty": "Conversant",
+    "rating": 4.5,
+    "url": "https://www.coursera.org/learn/data-products",
+    "description": "A data product is the production output from a statistical analysis. Data products automate complex analysis tasks or use technology to expand the utility of a data informed model, algorithm or inference. This course covers the basics of creating data products using Shiny, R packages, and interactive graphics. The course will focus on the statistical fundamentals of creating a data product that can be used to tell a ",
+    "add_skills": [
+      "data_visualization",
+      "exploratory_data_analysis"
+    ],
+    "pre_skills": [
+      "data_wrangling_pandas",
+      "statistics_probability"
+    ],
+    "estimated_hours": 14,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.2614,
+      "data_scientist": 0.2905,
+      "ml_ai_engineer": 0.1944,
+      "data_cloud_engineer": 0.203,
+      "cyber_security_analyst": 0.0567
+    }
+  },
+  {
+    "id": "crs_1830_data_analysis_with_pytho",
+    "name": "Data Analysis with Python",
+    "university": "IBM",
+    "difficulty": "Conversant",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/data-analysis-with-python",
+    "description": "Learn how to analyze data using Python. This course will take you from the basics of Python to exploring many different types of data. You will learn how to prepare data for analysis, perform simple statistical analysis, create meaningful data visualizations, predict future trends from data, and more!  Topics covered:  1) Importing Datasets 2) Cleaning the Data 3) Data frame manipulation 4) Summarizing the Data 5) Bu",
+    "add_skills": [
+      "ab_testing_inference",
+      "python_basics"
+    ],
+    "pre_skills": [
+      "statistics_probability"
+    ],
+    "estimated_hours": 26,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.267,
+      "data_scientist": 0.3126,
+      "ml_ai_engineer": 0.2656,
+      "data_cloud_engineer": 0.2135,
+      "cyber_security_analyst": 0.0551
+    }
+  },
+  {
+    "id": "crs_186_achieving_advanced_insig",
+    "name": "Achieving Advanced Insights with BigQuery",
+    "university": "Google Cloud",
+    "difficulty": "Advanced",
+    "rating": 4.7,
+    "url": "https://www.coursera.org/learn/gcp-Advanced-insights-bigquery",
+    "description": "The third course in this specialization is Achieving Advanced Insights with BigQuery. Here we will build on your growing knowledge of SQL as we dive into Advanced functions and how to break apart a complex query into manageable steps.   We will cover the internal architecture of BigQuery (column-based sharded storage) and Advanced SQL topics like nested and repeated fields through the use of Arrays and Structs. Lastl",
+    "add_skills": [
+      "data_warehousing_etl",
+      "sql_basics"
+    ],
+    "pre_skills": [
+      "python_basics",
+      "relational_databases"
+    ],
+    "estimated_hours": 22,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.1041,
+      "data_scientist": 0.1077,
+      "ml_ai_engineer": 0.0904,
+      "data_cloud_engineer": 0.1064,
+      "cyber_security_analyst": 0.0595
+    }
+  },
+  {
+    "id": "crs_1874_distributed_computing_wi",
+    "name": "Distributed Computing with Spark SQL",
+    "university": "University of California, Davis",
+    "difficulty": "Beginner",
+    "rating": 4.2,
+    "url": "https://www.coursera.org/learn/spark-sql",
+    "description": "This course is for students with SQL experience and now want to take the next step in gaining familiarity with distributed computing using Spark. Students will gain an understanding of when to use Spark and how Spark as an engine uniquely combines Data and AI technologies at scale. The four modules build on one another and by the end of the course the student will understand: Spark architecture, Spark DataFrame, opti",
+    "add_skills": [
+      "big_data_spark"
+    ],
+    "pre_skills": [
+      "data_warehousing_etl",
+      "data_wrangling_pandas"
+    ],
+    "estimated_hours": 28,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.1213,
+      "data_scientist": 0.1727,
+      "ml_ai_engineer": 0.1777,
+      "data_cloud_engineer": 0.1252,
+      "cyber_security_analyst": 0.0373
+    }
+  },
+  {
+    "id": "crs_1908_ai_workflow_enterprise_m",
+    "name": "AI Workflow: Enterprise Model Deployment",
+    "university": "IBM",
+    "difficulty": "Advanced",
+    "rating": 4.2,
+    "url": "https://www.coursera.org/learn/ibm-ai-workflow-machine-learning-model-deployment",
+    "description": "This is the fifth course in the IBM AI Enterprise Workflow Certification specialization.�� You are STRONGLY encouraged to complete these courses in order as they are not individual independent courses, but part of a workflow where each course builds on the previous ones.  This course introduces you to an area that few data scientists are able to experience: Deploying models for use in large enterprises.� Apache Spark",
+    "add_skills": [
+      "mlops_deployment",
+      "supervised_ml"
+    ],
+    "pre_skills": [
+      "cloud_fundamentals",
+      "data_wrangling_pandas",
+      "statistics_probability"
+    ],
+    "estimated_hours": 37,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.1136,
+      "data_scientist": 0.1996,
+      "ml_ai_engineer": 0.2416,
+      "data_cloud_engineer": 0.1489,
+      "cyber_security_analyst": 0.0654
+    }
+  },
+  {
+    "id": "crs_1939_data_structures_and_perf",
+    "name": "Data Structures and Performance",
+    "university": "University of California San Diego",
+    "difficulty": "Beginner",
+    "rating": 4.8,
+    "url": "https://www.coursera.org/learn/data-structures-optimizing-performance",
+    "description": "How do Java programs deal with vast quantities of data? Many of the data structures and algorithms that work with introductory toy examples break when applications process real, large data sets.  Efficiency is critical, but how do we achieve it, and how do we even measure it?  This is an intermediate Java course. We recommend this course to learners who have previous experience in software development or a background",
+    "add_skills": [
+      "algorithms_data_structures"
+    ],
+    "pre_skills": [
+      "python_basics"
+    ],
+    "estimated_hours": 30,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.2063,
+      "data_scientist": 0.2243,
+      "ml_ai_engineer": 0.1794,
+      "data_cloud_engineer": 0.1775,
+      "cyber_security_analyst": 0.0845
+    }
+  },
+  {
+    "id": "crs_194_excel_skills_for_busines",
+    "name": "Excel Skills for Business: Intermediate II",
+    "university": "Macquarie University",
+    "difficulty": "Beginner",
+    "rating": 4.8,
+    "url": "https://www.coursera.org/learn/excel-intermediate-2",
+    "description": "Spreadsheet software remains one of the most ubiquitous pieces of software used in workplaces across the world. Learning to confidently operate this software means adding a highly valuable asset to your employability portfolio. In this third course of our Excel specialization Excel Skills for Business you will delve deeper into some of the most powerful features Excel has to offer. When you have successfully complete",
+    "add_skills": [
+      "spreadsheet_excel"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 22,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.1346,
+      "data_scientist": 0.1257,
+      "ml_ai_engineer": 0.0954,
+      "data_cloud_engineer": 0.1109,
+      "cyber_security_analyst": 0.0634
+    }
+  },
+  {
+    "id": "crs_1965_algorithmic_toolbox",
+    "name": "Algorithmic Toolbox",
+    "university": "University of California San Diego",
+    "difficulty": "Beginner",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/algorithmic-toolbox",
+    "description": "The course covers basic algorithmic techniques and ideas for computational problems arising frequently in practical applications: sorting and searching, divide and conquer, greedy algorithms, dynamic programming. We will learn a lot of theory: how to sort data and how it helps for searching; how to break a large problem into pieces and solve them recursively; when it makes sense to proceed greedily; how dynamic progr",
+    "add_skills": [
+      "algorithms_data_structures"
+    ],
+    "pre_skills": [
+      "python_basics"
+    ],
+    "estimated_hours": 15,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0564,
+      "data_scientist": 0.089,
+      "ml_ai_engineer": 0.0972,
+      "data_cloud_engineer": 0.068,
+      "cyber_security_analyst": 0.0367
+    }
+  },
+  {
+    "id": "crs_2006_database_management_esse",
+    "name": "Database Management Essentials",
+    "university": "University of Colorado System",
+    "difficulty": "Advanced",
+    "rating": 4.5,
+    "url": "https://www.coursera.org/learn/database-management",
+    "description": "Database Management Essentials provides the foundation you need for a career in database development, data warehousing, or business intelligence, as well as for the entire Data Warehousing for Business Intelligence specialization. In this course, you will create relational databases, write SQL statements to extract information to satisfy business reporting requests, create entity relationship diagrams (ERDs) to desig",
+    "add_skills": [
+      "relational_databases",
+      "sql_basics"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 23,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.1646,
+      "data_scientist": 0.1359,
+      "ml_ai_engineer": 0.1049,
+      "data_cloud_engineer": 0.115,
+      "cyber_security_analyst": 0.06
+    }
+  },
+  {
+    "id": "crs_2025_strategic_management_be_",
+    "name": "Strategic management: Be competitive",
+    "university": "Macquarie University",
+    "difficulty": "Advanced",
+    "rating": 4.8,
+    "url": "https://www.coursera.org/learn/strategic-management-be-competitive",
+    "description": "The ability to think strategically in today�s global, high-tech business environment is critical to ensuring your organisation survives � and grows � into the future. By breaking down business strategy and value creation to its essential elements, you�ll develop your strategic thinking skills. And through structured learning activities including video lectures, quizzes, discussion prompts and written assessments you�",
+    "add_skills": [
+      "linear_algebra"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 23,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.101,
+      "data_scientist": 0.1027,
+      "ml_ai_engineer": 0.0909,
+      "data_cloud_engineer": 0.1021,
+      "cyber_security_analyst": 0.0786
+    }
+  },
+  {
+    "id": "crs_2073_python_data_analysis",
+    "name": "Python Data Analysis",
+    "university": "Rice University",
+    "difficulty": "Advanced",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/python-analysis",
+    "description": "This course will continue the introduction to Python programming that started with Python Programming Essentials and Python Data Representations.  We'll learn about reading, storing, and processing tabular data, which are common tasks.  We will also teach you about CSV files and Python's support for reading and writing them.  CSV files are a generic, plain text file format that allows you to exchange tabular data bet",
+    "add_skills": [
+      "python_basics"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 27,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.1555,
+      "data_scientist": 0.1748,
+      "ml_ai_engineer": 0.1338,
+      "data_cloud_engineer": 0.1293,
+      "cyber_security_analyst": 0.0514
+    }
+  },
+  {
+    "id": "crs_2076_creating_new_bigquery_da",
+    "name": "Creating New BigQuery Datasets and Visualizing Insights",
+    "university": "Google Cloud",
+    "difficulty": "Conversant",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/gcp-creating-bigquery-datasets-visualizing-insights",
+    "description": "This is the second course in the Data to Insights specialization. Here we will cover how to ingest new external datasets into BigQuery and  visualize them with Google Data Studio. We will also cover intermediate SQL concepts like multi-table JOINs and UNIONs which will allow you to analyze data across multiple data sources.  Note: Even if you have a background in SQL, there are BigQuery specifics (like handling query",
+    "add_skills": [
+      "data_warehousing_etl",
+      "sql_basics"
+    ],
+    "pre_skills": [
+      "python_basics",
+      "relational_databases"
+    ],
+    "estimated_hours": 17,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.1719,
+      "data_scientist": 0.1846,
+      "ml_ai_engineer": 0.1372,
+      "data_cloud_engineer": 0.1513,
+      "cyber_security_analyst": 0.0604
+    }
+  },
+  {
+    "id": "crs_2080_fitting_statistical_mode",
+    "name": "Fitting Statistical Models to Data with Python",
+    "university": "University of Michigan",
+    "difficulty": "Beginner",
+    "rating": 4.4,
+    "url": "https://www.coursera.org/learn/fitting-statistical-models-data-python",
+    "description": "In this course, we will expand our exploration of statistical inference techniques by focusing on the science and art of fitting statistical models to data. We will build on the concepts presented in the Statistical Inference course (Course 2) to emphasize the importance of connecting research questions to our data analysis methods. We will also focus on various modeling objectives, including making inference about r",
+    "add_skills": [
+      "ab_testing_inference",
+      "python_basics"
+    ],
+    "pre_skills": [
+      "statistics_probability"
+    ],
+    "estimated_hours": 25,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.1796,
+      "data_scientist": 0.2336,
+      "ml_ai_engineer": 0.1993,
+      "data_cloud_engineer": 0.1512,
+      "cyber_security_analyst": 0.0452
+    }
+  },
+  {
+    "id": "crs_2086_exploratory_data_analysi",
+    "name": "Exploratory Data Analysis With Python and Pandas",
+    "university": "Coursera Project Network",
+    "difficulty": "Beginner",
+    "rating": 4.7,
+    "url": "https://www.coursera.org/learn/exploratory-data-analysis-python-pandas",
+    "description": "In this 2-hour long project-based course, you will learn how to perform Exploratory Data Analysis (EDA) in Python. You will use external Python packages such as Pandas, Numpy, Matplotlib, Seaborn etc. to conduct univariate analysis, bivariate analysis, correlation analysis and identify and handle duplicate/missing data.  Note: This course works best for learners who are based in the North America region. We�re curren",
+    "add_skills": [
+      "data_wrangling_pandas",
+      "exploratory_data_analysis"
+    ],
+    "pre_skills": [
+      "python_basics",
+      "statistics_probability"
+    ],
+    "estimated_hours": 13,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.2006,
+      "data_scientist": 0.2088,
+      "ml_ai_engineer": 0.1534,
+      "data_cloud_engineer": 0.151,
+      "cyber_security_analyst": 0.0464
+    }
+  },
+  {
+    "id": "crs_20_multiple_regression_anal",
+    "name": "Multiple Regression Analysis in Public Health",
+    "university": "Johns Hopkins University",
+    "difficulty": "Intermediate",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/multiple-regression-analysis-public-health",
+    "description": "Biostatistics is the application of statistical reasoning to the life sciences, and it's the key to unlocking the data gathered by researchers and the evidence presented in the scientific public health literature. In this course, you'll extend simple regression to the prediction of a single outcome of interest on the basis of multiple variables. Along the way, you'll be introduced to a variety of methods, and you'll ",
+    "add_skills": [
+      "ab_testing_inference",
+      "supervised_ml"
+    ],
+    "pre_skills": [
+      "data_wrangling_pandas",
+      "statistics_probability"
+    ],
+    "estimated_hours": 18,
+    "access_tier": "Sertifikat Menengah",
+    "cost_index": 40,
+    "role_relevance": {
+      "data_analyst": 0.1029,
+      "data_scientist": 0.1116,
+      "ml_ai_engineer": 0.094,
+      "data_cloud_engineer": 0.0805,
+      "cyber_security_analyst": 0.0349
+    }
+  },
+  {
+    "id": "crs_210_matrix_methods",
+    "name": "Matrix Methods",
+    "university": "University of Minnesota",
+    "difficulty": "Intermediate",
+    "rating": 4.2,
+    "url": "https://www.coursera.org/learn/matrix-methods",
+    "description": "Mathematical Matrix Methods lie at the root of most methods of machine learning and data analysis of tabular data.  Learn the basics of Matrix Methods, including matrix-matrix multiplication, solving linear equations, orthogonality, and best least squares approximation.   Discover the Singular Value Decomposition that plays a fundamental role in dimensionality reduction, Principal Component Analysis, and noise reduct",
+    "add_skills": [
+      "linear_algebra"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 16,
+    "access_tier": "Sertifikat Menengah",
+    "cost_index": 40,
+    "role_relevance": {
+      "data_analyst": 0.059,
+      "data_scientist": 0.0786,
+      "ml_ai_engineer": 0.086,
+      "data_cloud_engineer": 0.0577,
+      "cyber_security_analyst": 0.022
+    }
+  },
+  {
+    "id": "crs_2121_building_modern_python_a",
+    "name": "Building Modern Python Applications on AWS",
+    "university": "Amazon Web Services",
+    "difficulty": "Advanced",
+    "rating": 4.3,
+    "url": "https://www.coursera.org/learn/building-modern-python-applications-on-aws",
+    "description": "In modern cloud native application development, it�s oftentimes the goal to build out serverless architectures that are scalable, are highly available, and are fully managed. This means less operational overhead for you and your business, and more focusing on the applications and business specific projects that differentiate you in your marketplace. In this course, we will be covering how to build a modern, greenfiel",
+    "add_skills": [
+      "aws_cloud_services"
+    ],
+    "pre_skills": [
+      "cloud_fundamentals",
+      "networking_basics"
+    ],
+    "estimated_hours": 37,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.0584,
+      "data_scientist": 0.0775,
+      "ml_ai_engineer": 0.0852,
+      "data_cloud_engineer": 0.0938,
+      "cyber_security_analyst": 0.0724
+    }
+  },
+  {
+    "id": "crs_2129_aws_fundamentals_going_c",
+    "name": "AWS Fundamentals: Going Cloud-Native",
+    "university": "Amazon Web Services",
+    "difficulty": "Beginner",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/aws-fundamentals-going-cloud-native",
+    "description": "This course will introduce you to Amazon Web Services (AWS) core services and infrastructure. Through demonstrations you'll learn how to use and configure AWS services to deploy and host a cloud-native application.   Early in the course, your AWS instructors will discuss how the AWS cloud infrastructure is built, walk you through Amazon Elastic Compute Cloud (Amazon EC2) and Amazon Lightsail compute services. They'll",
+    "add_skills": [
+      "aws_cloud_services",
+      "cloud_fundamentals"
+    ],
+    "pre_skills": [
+      "linux_fundamentals",
+      "networking_basics"
+    ],
+    "estimated_hours": 31,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0421,
+      "data_scientist": 0.0475,
+      "ml_ai_engineer": 0.064,
+      "data_cloud_engineer": 0.0938,
+      "cyber_security_analyst": 0.0948
+    }
+  },
+  {
+    "id": "crs_212_hierarchical_clustering_",
+    "name": "Hierarchical Clustering: Customer Segmentation",
+    "university": "Coursera Project Network",
+    "difficulty": "Advanced",
+    "rating": 4.2,
+    "url": "https://www.coursera.org/learn/hierarchical-clustering-customer-segmentation",
+    "description": "In this 1-hour long project-based course,  you will learn how to use Python to implement a Hierarchical Clustering algorithm, which is also known as hierarchical cluster analysis. This type of algorithm groups objects of similar behavior into groups or clusters. The output of this model is a set of visualized clusters, where each cluster is distinct from each other cluster, and the objects within each cluster are bro",
+    "add_skills": [
+      "unsupervised_ml"
+    ],
+    "pre_skills": [
+      "linear_algebra",
+      "supervised_ml"
+    ],
+    "estimated_hours": 31,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.0731,
+      "data_scientist": 0.1249,
+      "ml_ai_engineer": 0.1547,
+      "data_cloud_engineer": 0.0923,
+      "cyber_security_analyst": 0.0397
+    }
+  },
+  {
+    "id": "crs_2133_supervised_learning_regr",
+    "name": "Supervised Learning: Regression",
+    "university": "IBM",
+    "difficulty": "Advanced",
+    "rating": 5.0,
+    "url": "https://www.coursera.org/learn/supervised-learning-regression",
+    "description": "This course introduces you to one of the main types of modelling families of supervised Machine Learning: Regression. You will learn how to train regression models to predict continuous outcomes and how to use error metrics to compare across different models. This course also walks you through best practices, including train and test splits, and regularization techniques.   By the end of this course you should be abl",
+    "add_skills": [
+      "supervised_ml"
+    ],
+    "pre_skills": [
+      "data_wrangling_pandas",
+      "statistics_probability"
+    ],
+    "estimated_hours": 30,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.1115,
+      "data_scientist": 0.1763,
+      "ml_ai_engineer": 0.2051,
+      "data_cloud_engineer": 0.1234,
+      "cyber_security_analyst": 0.0469
+    }
+  },
+  {
+    "id": "crs_213_applied_plotting_chartin",
+    "name": "Applied Plotting, Charting & Data Representation in Python",
+    "university": "University of Michigan",
+    "difficulty": "Advanced",
+    "rating": 4.3,
+    "url": "https://www.coursera.org/learn/python-plotting",
+    "description": "This course will introduce the learner to information visualization basics, with a focus on reporting and charting using the matplotlib library. The course will start with a design and information literacy perspective, touching on what makes a good and bad visualization, and what statistical measures translate into in terms of visualizations. The second week will focus on the technology used to make visualizations in",
+    "add_skills": [
+      "data_visualization",
+      "python_basics"
+    ],
+    "pre_skills": [
+      "statistics_probability"
+    ],
+    "estimated_hours": 28,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.1876,
+      "data_scientist": 0.2179,
+      "ml_ai_engineer": 0.1747,
+      "data_cloud_engineer": 0.1553,
+      "cyber_security_analyst": 0.06
+    }
+  },
+  {
+    "id": "crs_2146_convolutional_neural_net",
+    "name": "Convolutional Neural Networks",
+    "university": "DeepLearning.AI",
+    "difficulty": "Beginner",
+    "rating": 4.8,
+    "url": "https://www.coursera.org/learn/convolutional-neural-networks",
+    "description": "This course will teach you how to build convolutional neural networks and apply it to image data. Thanks to deep learning, computer vision is working far better than just two years ago, and this is enabling numerous exciting applications ranging from safe autonomous driving, to accurate face recognition, to automatic reading of radiology images.   You will: - Understand how to build a convolutional neural network, in",
+    "add_skills": [
+      "computer_vision",
+      "neural_networks_dl"
+    ],
+    "pre_skills": [
+      "linear_algebra",
+      "supervised_ml"
+    ],
+    "estimated_hours": 18,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0707,
+      "data_scientist": 0.1019,
+      "ml_ai_engineer": 0.1364,
+      "data_cloud_engineer": 0.08,
+      "cyber_security_analyst": 0.0393
+    }
+  },
+  {
+    "id": "crs_214_deploy_models_with_tenso",
+    "name": "Deploy Models with TensorFlow Serving and Flask",
+    "university": "Coursera Project Network",
+    "difficulty": "Beginner",
+    "rating": 4.5,
+    "url": "https://www.coursera.org/learn/deploy-models-tensorflow-serving-flask",
+    "description": "In this 2-hour long project-based course, you will learn how to deploy TensorFlow models using TensorFlow Serving and Docker, and you will create a simple web application with Flask which will serve as an interface to get predictions from the served TensorFlow model.  This course runs on Coursera's hands-on project platform called Rhyme. On Rhyme, you do projects in a hands-on manner in your browser. You will get ins",
+    "add_skills": [
+      "mlops_deployment"
+    ],
+    "pre_skills": [
+      "cloud_fundamentals",
+      "supervised_ml"
+    ],
+    "estimated_hours": 25,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0575,
+      "data_scientist": 0.0918,
+      "ml_ai_engineer": 0.1023,
+      "data_cloud_engineer": 0.0789,
+      "cyber_security_analyst": 0.0445
+    }
+  },
+  {
+    "id": "crs_2175_the_raspberry_pi_platfor",
+    "name": "The Raspberry Pi Platform and Python Programming for the Raspberry Pi",
+    "university": "University of California, Irvine",
+    "difficulty": "Intermediate",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/raspberry-pi-platform",
+    "description": "The Raspberry Pi is a small, affordable single-board computer that you will use to design and develop fun and practical IoT devices while learning programming and computer hardware. In addition, you will learn how to set up up the Raspberry Pi environment, get a Linux operating system running, and write and execute some basic Python code on the Raspberry Pi. You will also learn how to use Python-based IDE (integrated",
+    "add_skills": [
+      "python_basics"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 18,
+    "access_tier": "Sertifikat Menengah",
+    "cost_index": 40,
+    "role_relevance": {
+      "data_analyst": 0.0252,
+      "data_scientist": 0.0361,
+      "ml_ai_engineer": 0.038,
+      "data_cloud_engineer": 0.0331,
+      "cyber_security_analyst": 0.0256
+    }
+  },
+  {
+    "id": "crs_2180_the_grc_approach_to_mana",
+    "name": "The GRC Approach to Managing Cybersecurity",
+    "university": "University System of Georgia",
+    "difficulty": "Advanced",
+    "rating": 4.8,
+    "url": "https://www.coursera.org/learn/grc-approach-to-managing-cybersecurity",
+    "description": "Managing cybersecurity is about managing risk, specifically the risk to information assets of valued by an organization.  This course examines the role of Governance, Risk Management, and Compliance (GRC) as part of the Cybersecurity management process, including key functions of planning, policies, and the administration of technologies to support the protection of critical information assets.  In this course, a lea",
+    "add_skills": [
+      "risk_compliance",
+      "security_fundamentals"
+    ],
+    "pre_skills": [
+      "networking_basics"
+    ],
+    "estimated_hours": 24,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.1016,
+      "data_scientist": 0.0719,
+      "ml_ai_engineer": 0.049,
+      "data_cloud_engineer": 0.1895,
+      "cyber_security_analyst": 0.2916
+    }
+  },
+  {
+    "id": "crs_2234_tensorflow_for_ai_neural",
+    "name": "TensorFlow for AI: Neural Network Representation",
+    "university": "Coursera Project Network",
+    "difficulty": "Intermediate",
+    "rating": 5.0,
+    "url": "https://www.coursera.org/learn/tensorflow-for-ai-neural-network-representation",
+    "description": "This guided project course is part of the \"Tensorflow for AI\" series, and this series presents material that builds on the first course of DeepLearning.AI TensorFlow Developer Professional Certificate, which will help learners reinforce their skills and build more projects with Tensorflow.  In this 1.5-hour long project-based course, you will learn practically how to work on a deep learning task in the real world and",
+    "add_skills": [
+      "neural_networks_dl"
+    ],
+    "pre_skills": [
+      "linear_algebra",
+      "supervised_ml"
+    ],
+    "estimated_hours": 28,
+    "access_tier": "Sertifikat Menengah",
+    "cost_index": 40,
+    "role_relevance": {
+      "data_analyst": 0.0509,
+      "data_scientist": 0.092,
+      "ml_ai_engineer": 0.1331,
+      "data_cloud_engineer": 0.0741,
+      "cyber_security_analyst": 0.0411
+    }
+  },
+  {
+    "id": "crs_2242_introduction_to_docker_b",
+    "name": "Introduction to Docker: Build Your Own Portfolio Site",
+    "university": "Coursera Project Network",
+    "difficulty": "Beginner",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/introduction-to-docker-build-portfolio-site",
+    "description": "In this 1-hour long project-based course on Introduction to Docker: Build your own portfolio website, you will learn how to use Docker on the command line and create your own portfolio website from a Bootstrap template in a Docker container. You will get to explore and demystify the Docker landscape and see how Docker works by using it.   You will learn many fundamental concepts which will help you progress in your c",
+    "add_skills": [
+      "containers_kubernetes"
+    ],
+    "pre_skills": [
+      "cloud_fundamentals",
+      "linux_fundamentals"
+    ],
+    "estimated_hours": 26,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0438,
+      "data_scientist": 0.0555,
+      "ml_ai_engineer": 0.0619,
+      "data_cloud_engineer": 0.0624,
+      "cyber_security_analyst": 0.0515
+    }
+  },
+  {
+    "id": "crs_2282_introduction_to_artifici",
+    "name": "Introduction to Artificial Intelligence (AI)",
+    "university": "IBM",
+    "difficulty": "Conversant",
+    "rating": 4.7,
+    "url": "https://www.coursera.org/learn/introduction-to-ai",
+    "description": "In this course you will learn what Artificial Intelligence (AI) is, explore use cases and applications of AI, understand AI concepts and terms like machine learning, deep learning and neural networks. You will be exposed to various issues and concerns surrounding AI such as ethics and bias, & jobs, and get advice from experts about learning and starting a career in AI.  You will also demonstrate AI in action with a m",
+    "add_skills": [
+      "computer_vision",
+      "neural_networks_dl"
+    ],
+    "pre_skills": [
+      "linear_algebra",
+      "supervised_ml"
+    ],
+    "estimated_hours": 17,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0489,
+      "data_scientist": 0.1238,
+      "ml_ai_engineer": 0.1823,
+      "data_cloud_engineer": 0.086,
+      "cyber_security_analyst": 0.0374
+    }
+  },
+  {
+    "id": "crs_2323_unsupervised_machine_lea",
+    "name": "Unsupervised Machine Learning for Customer Market Segmentation",
+    "university": "Coursera Project Network",
+    "difficulty": "Beginner",
+    "rating": 4.8,
+    "url": "https://www.coursera.org/learn/machine-learning-for-customer-segmentation",
+    "description": "In this hands-on guided project, we will train unsupervised machine learning algorithms to perform customer market segmentation. Market segmentation is crucial for marketers since it enables them to launch targeted ad marketing campaigns that are tailored to customer's specific needs.   Note: This course works best for learners who are based in the North America region. We�re currently working on providing the same e",
+    "add_skills": [
+      "unsupervised_ml"
+    ],
+    "pre_skills": [
+      "linear_algebra",
+      "supervised_ml"
+    ],
+    "estimated_hours": 12,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0778,
+      "data_scientist": 0.1311,
+      "ml_ai_engineer": 0.1621,
+      "data_cloud_engineer": 0.0995,
+      "cyber_security_analyst": 0.0462
+    }
+  },
+  {
+    "id": "crs_2338_ai_workflow_data_analysi",
+    "name": "AI Workflow: Data Analysis and Hypothesis Testing",
+    "university": "IBM",
+    "difficulty": "Advanced",
+    "rating": 4.2,
+    "url": "https://www.coursera.org/learn/ibm-ai-workflow-data-analysis-hypothesis-testing",
+    "description": "This is the second course in the IBM AI Enterprise Workflow Certification specialization.� You are STRONGLY encouraged to complete these courses in order as they are not individual independent courses, but part of a workflow where each course builds on the previous ones.��  In this course you will begin your work for a hypothetical streaming media company by doing exploratory data analysis (EDA).� Best practices for ",
+    "add_skills": [
+      "statistics_probability",
+      "data_visualization"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 37,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.1835,
+      "data_scientist": 0.2307,
+      "ml_ai_engineer": 0.213,
+      "data_cloud_engineer": 0.1737,
+      "cyber_security_analyst": 0.0778
+    }
+  },
+  {
+    "id": "crs_2370_algorithms_part_i",
+    "name": "Algorithms, Part I",
+    "university": "Princeton University",
+    "difficulty": "Beginner",
+    "rating": 4.8,
+    "url": "https://www.coursera.org/learn/algorithms-part1",
+    "description": "This course covers the essential information that every serious programmer needs to know about algorithms and data structures, with emphasis on applications and scientific performance analysis of Java implementations. Part I covers elementary data structures, sorting, and searching algorithms. Part II focuses on graph- and string-processing algorithms.  All the features of this course are available for free.  It does",
+    "add_skills": [
+      "algorithms_data_structures"
+    ],
+    "pre_skills": [
+      "python_basics"
+    ],
+    "estimated_hours": 12,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0854,
+      "data_scientist": 0.1038,
+      "ml_ai_engineer": 0.0986,
+      "data_cloud_engineer": 0.0777,
+      "cyber_security_analyst": 0.0369
+    }
+  },
+  {
+    "id": "crs_2376_structured_query_languag",
+    "name": "Structured Query Language (SQL) using SAS",
+    "university": "SAS",
+    "difficulty": "Advanced",
+    "rating": 5.0,
+    "url": "https://www.coursera.org/learn/sas-sql",
+    "description": "Course Description In this course, you learn about Structured Query Language (SQL) and how it can be used in SAS programs to create reports and query your data.     �By the end of this course, a learner will be able to�� ?\\tQuery and subset data. ?\\tSummarize and present data. ?\\tCombine tables using joins and set operators. ?\\tCreate and modify tables and views. ?\\tCreate data-driven macro variables using a query. ?",
+    "add_skills": [
+      "sql_basics"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 18,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.2005,
+      "data_scientist": 0.1933,
+      "ml_ai_engineer": 0.126,
+      "data_cloud_engineer": 0.1435,
+      "cyber_security_analyst": 0.0382
+    }
+  },
+  {
+    "id": "crs_2397_machine_learning_for_dat",
+    "name": "Machine Learning for Data Analysis",
+    "university": "Wesleyan University",
+    "difficulty": "Intermediate",
+    "rating": 4.2,
+    "url": "https://www.coursera.org/learn/machine-learning-data-analysis",
+    "description": "Are you interested in predicting future outcomes using your data? This course helps you do just that! Machine learning is the process of developing, testing, and applying predictive algorithms to achieve this goal. Make sure to familiarize yourself with course 3 of this specialization before diving into these machine learning concepts. Building on Course 3, which introduces students to integral supervised machine lea",
+    "add_skills": [
+      "supervised_ml"
+    ],
+    "pre_skills": [
+      "data_wrangling_pandas",
+      "statistics_probability"
+    ],
+    "estimated_hours": 20,
+    "access_tier": "Sertifikat Menengah",
+    "cost_index": 40,
+    "role_relevance": {
+      "data_analyst": 0.107,
+      "data_scientist": 0.1998,
+      "ml_ai_engineer": 0.2578,
+      "data_cloud_engineer": 0.132,
+      "cyber_security_analyst": 0.0377
+    }
+  },
+  {
+    "id": "crs_2400_introduction_to_deep_lea",
+    "name": "Introduction to Deep Learning & Neural Networks with Keras",
+    "university": "IBM",
+    "difficulty": "Beginner",
+    "rating": 4.7,
+    "url": "https://www.coursera.org/learn/introduction-to-deep-learning-with-keras",
+    "description": "Looking to start a career in Deep Learning? Look no further. This course will introduce you to the field of deep learning and help you answer many questions that people are asking nowadays, like what is deep learning, and how do deep learning models compare to artificial neural networks? You will learn about the different deep learning models and build your first deep learning model using the Keras library.  After co",
+    "add_skills": [
+      "neural_networks_dl",
+      "computer_vision"
+    ],
+    "pre_skills": [
+      "linear_algebra",
+      "supervised_ml"
+    ],
+    "estimated_hours": 19,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0308,
+      "data_scientist": 0.0809,
+      "ml_ai_engineer": 0.1563,
+      "data_cloud_engineer": 0.0595,
+      "cyber_security_analyst": 0.0221
+    }
+  },
+  {
+    "id": "crs_2421_basic_statistics",
+    "name": "Basic Statistics",
+    "university": "University of Amsterdam",
+    "difficulty": "Advanced",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/basic-statistics",
+    "description": "Understanding statistics is essential to understand research in the social and behavioral sciences. In this course you will learn the basics of statistics; not just how to calculate them, but also how to evaluate them. This course will also prepare you for the next course in the specialization - the course Inferential Statistics.   In the first part of the course we will discuss methods of descriptive statistics. You",
+    "add_skills": [
+      "statistics_probability"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 33,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.0927,
+      "data_scientist": 0.1173,
+      "ml_ai_engineer": 0.0915,
+      "data_cloud_engineer": 0.0794,
+      "cyber_security_analyst": 0.036
+    }
+  },
+  {
+    "id": "crs_2433_natural_language_process",
+    "name": "Natural Language Processing with Classification and Vector Spaces",
+    "university": "DeepLearning.AI",
+    "difficulty": "Beginner",
+    "rating": 4.4,
+    "url": "https://www.coursera.org/learn/classification-vector-spaces-in-nlp",
+    "description": "In Course 1 of the Natural Language Processing Specialization, offered by deeplearning.ai, you will:        a) Perform sentiment analysis of tweets using logistic regression and then na�ve Bayes,  b) Use vector space models to discover relationships between words and use PCA to reduce the dimensionality of the vector space and visualize those relationships, and c) Write a simple English to French translation algorith",
+    "add_skills": [
+      "nlp_text_mining"
+    ],
+    "pre_skills": [
+      "neural_networks_dl",
+      "supervised_ml"
+    ],
+    "estimated_hours": 25,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0577,
+      "data_scientist": 0.1086,
+      "ml_ai_engineer": 0.159,
+      "data_cloud_engineer": 0.0774,
+      "cyber_security_analyst": 0.0319
+    }
+  },
+  {
+    "id": "crs_2466_containerization_using_d",
+    "name": "Containerization Using Docker",
+    "university": "Coursera Project Network",
+    "difficulty": "Advanced",
+    "rating": 5.0,
+    "url": "https://www.coursera.org/learn/containerization-using-docker",
+    "description": "Welcome to \"Containerization using Docker\".   In this guided project you will learn how to use Docker to create a customised image of your application using Dockerfiles, enable data persistence and will also learn various methods to share your Docker images. Also, the task-based approach that we follow in our guided project will get you a better understanding of basic commands in Docker that comes very handy while wo",
+    "add_skills": [
+      "containers_kubernetes"
+    ],
+    "pre_skills": [
+      "cloud_fundamentals",
+      "linux_fundamentals"
+    ],
+    "estimated_hours": 25,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.0713,
+      "data_scientist": 0.0934,
+      "ml_ai_engineer": 0.0927,
+      "data_cloud_engineer": 0.0878,
+      "cyber_security_analyst": 0.0645
+    }
+  },
+  {
+    "id": "crs_2490_introduction_to_clinical",
+    "name": "Introduction to Clinical Data Science",
+    "university": "University of Colorado System",
+    "difficulty": "Advanced",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/introduction-clinical-data-science",
+    "description": "This course will prepare you to complete all parts of the Clinical Data Science Specialization. In this course you will learn how clinical data are generated, the format of these data, and the ethical and legal restrictions on these data. You will also learn enough SQL and R programming skills to be able to complete the entire Specialization - even if you are a beginner programmer. While you are taking this course yo",
+    "add_skills": [
+      "data_warehousing_etl",
+      "exploratory_data_analysis"
+    ],
+    "pre_skills": [
+      "data_wrangling_pandas",
+      "python_basics",
+      "relational_databases",
+      "statistics_probability"
+    ],
+    "estimated_hours": 24,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.2613,
+      "data_scientist": 0.268,
+      "ml_ai_engineer": 0.1774,
+      "data_cloud_engineer": 0.1859,
+      "cyber_security_analyst": 0.0491
+    }
+  },
+  {
+    "id": "crs_2506_querying_databases_using",
+    "name": "Querying Databases Using SQL SELECT statement",
+    "university": "Coursera Project Network",
+    "difficulty": "Advanced",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/querying-databases-using-sql-select-statement",
+    "description": "In this 2-hour long project-based course, you will learn how to retrieve data from tables in a database using SQL SELECT statement. In addition, this project will expose you to how to use different SQL operators together with the WHERE clause to set conditions on tables in a database for database manipulation. In order to reinforce the use of SQL SELECT statement to query a database for database insights, you will wo",
+    "add_skills": [
+      "sql_basics",
+      "relational_databases"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 24,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.2045,
+      "data_scientist": 0.176,
+      "ml_ai_engineer": 0.1151,
+      "data_cloud_engineer": 0.1362,
+      "cyber_security_analyst": 0.0444
+    }
+  },
+  {
+    "id": "crs_2514_intermediate_pandas_pyth",
+    "name": "Intermediate Pandas Python Library for Data Science",
+    "university": "Coursera Project Network",
+    "difficulty": "Beginner",
+    "rating": 4.4,
+    "url": "https://www.coursera.org/learn/intermediate-pandas-python-library-data-science",
+    "description": "Note : Pandas is not used for development. So you will not build anything during the course of this project.   This guided project is for those who are familiar with pandas for data analysis, but want to really harness the power of pandas by learning more complex operations.  By the end of this project, you will learn how to handle structured data using pandas, like a pro.   Special Features:  1) Work with real-world",
+    "add_skills": [
+      "data_wrangling_pandas"
+    ],
+    "pre_skills": [
+      "python_basics"
+    ],
+    "estimated_hours": 25,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.1688,
+      "data_scientist": 0.218,
+      "ml_ai_engineer": 0.206,
+      "data_cloud_engineer": 0.1633,
+      "cyber_security_analyst": 0.0679
+    }
+  },
+  {
+    "id": "crs_2525_it_security_defense_agai",
+    "name": "IT Security: Defense against the digital dark arts",
+    "university": "Google",
+    "difficulty": "Beginner",
+    "rating": 4.7,
+    "url": "https://www.coursera.org/learn/it-security",
+    "description": "This course covers a wide variety of IT security concepts, tools, and best practices. It introduces threats and attacks and the many ways they can show up. We�ll give you some background of encryption algorithms and how they�re used to safeguard data. Then, we�ll dive into the three As of information security: authentication, authorization, and accounting. We�ll also cover network security solutions, ranging from fir",
+    "add_skills": [
+      "security_fundamentals",
+      "network_security"
+    ],
+    "pre_skills": [
+      "networking_basics"
+    ],
+    "estimated_hours": 22,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0768,
+      "data_scientist": 0.0811,
+      "ml_ai_engineer": 0.0701,
+      "data_cloud_engineer": 0.2986,
+      "cyber_security_analyst": 0.4598
+    }
+  },
+  {
+    "id": "crs_2538_introduction_to_structur",
+    "name": "Introduction to Structured Query Language (SQL)",
+    "university": "University of Michigan",
+    "difficulty": "Conversant",
+    "rating": 4.7,
+    "url": "https://www.coursera.org/learn/intro-sql",
+    "description": "In this course, you'll walk through installation steps for installing a text editor, installing MAMP or XAMPP (or equivalent) and creating a MySql Database. You'll learn about single table queries and the basic syntax of the SQL language, as well as database design with multiple tables, foreign keys, and the JOIN operation. Lastly, you'll learn to model many-to-many relationships like those needed to represent users,",
+    "add_skills": [
+      "sql_basics",
+      "relational_databases"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 13,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0943,
+      "data_scientist": 0.0774,
+      "ml_ai_engineer": 0.0666,
+      "data_cloud_engineer": 0.0684,
+      "cyber_security_analyst": 0.0322
+    }
+  },
+  {
+    "id": "crs_2546_explore_stock_prices_wit",
+    "name": "Explore stock prices with Spark SQL",
+    "university": "Coursera Project Network",
+    "difficulty": "Beginner",
+    "rating": 4.4,
+    "url": "https://www.coursera.org/learn/data-exploration-spark-sql",
+    "description": "In this 1-hour long project-based course, you will learn how to interact with a Spark cluster using Jupyter notebook and how to start a Spark application.   You will learn how to utilize Spark Resisilent Distributed Datasets and Spark Data Frames to explore a dataset. We will load a dataset into our Spark program, and perform analysis on it by using Actions, Transformations,  Spark DataFrame API and Spark SQL.   You ",
+    "add_skills": [
+      "big_data_spark"
+    ],
+    "pre_skills": [
+      "data_warehousing_etl",
+      "data_wrangling_pandas"
+    ],
+    "estimated_hours": 15,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0954,
+      "data_scientist": 0.1122,
+      "ml_ai_engineer": 0.0822,
+      "data_cloud_engineer": 0.0842,
+      "cyber_security_analyst": 0.0258
+    }
+  },
+  {
+    "id": "crs_254_introduction_to_data_ana",
+    "name": "Introduction to Data Analysis Using Excel",
+    "university": "Rice University",
+    "difficulty": "Beginner",
+    "rating": 4.7,
+    "url": "https://www.coursera.org/learn/excel-data-analysis",
+    "description": "The use of Excel is widespread in the industry. It is a very powerful data analysis tool and almost all big and small businesses use Excel in their day to day functioning. This is an introductory course in the use of Excel and is designed to give you a working knowledge of Excel with the aim of getting to use it for more advance topics in Business Statistics later. The course is designed keeping in mind two kinds of ",
+    "add_skills": [
+      "spreadsheet_excel"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 32,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.1812,
+      "data_scientist": 0.1549,
+      "ml_ai_engineer": 0.1018,
+      "data_cloud_engineer": 0.1211,
+      "cyber_security_analyst": 0.0448
+    }
+  },
+  {
+    "id": "crs_2558_cybersecurity_compliance",
+    "name": "Cybersecurity Compliance Framework & System Administration",
+    "university": "IBM",
+    "difficulty": "Beginner",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/cybersecurity-compliance-framework-system-administration",
+    "description": "This course gives you the background needed to understand the key cybersecurity compliance and industry standards.  This knowledge will be important for you to learn no matter what cybersecurity role you would like to acquire or have within an organization.   You will learn the basic commands for user and server administration as it relates to security. You will need this skill to be able to understand vulnerabilitie",
+    "add_skills": [
+      "risk_compliance",
+      "security_fundamentals"
+    ],
+    "pre_skills": [
+      "networking_basics"
+    ],
+    "estimated_hours": 22,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0987,
+      "data_scientist": 0.0671,
+      "ml_ai_engineer": 0.0503,
+      "data_cloud_engineer": 0.2526,
+      "cyber_security_analyst": 0.3893
+    }
+  },
+  {
+    "id": "crs_2575_aws_fundamentals_buildin",
+    "name": "AWS Fundamentals: Building Serverless Applications",
+    "university": "Amazon Web Services",
+    "difficulty": "Beginner",
+    "rating": 4.7,
+    "url": "https://www.coursera.org/learn/aws-fundamentals-building-serverless-applications",
+    "description": "This course will introduce you to Amazon Web Services (AWS) serverless architecture. Through demonstrations and hands-on exercises you'll learn skills in building and deploying serverless solutions.   Using real-world examples of a serverless website and chat bot, you'll build upon your existing knowledge of the AWS cloud to take advantage of the benefits of modern architectures for greater agility, innovation, and l",
+    "add_skills": [
+      "aws_cloud_services",
+      "cloud_fundamentals"
+    ],
+    "pre_skills": [
+      "linux_fundamentals",
+      "networking_basics"
+    ],
+    "estimated_hours": 24,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0495,
+      "data_scientist": 0.0619,
+      "ml_ai_engineer": 0.0785,
+      "data_cloud_engineer": 0.0885,
+      "cyber_security_analyst": 0.075
+    }
+  },
+  {
+    "id": "crs_2587_digital_footprint",
+    "name": "Digital Footprint",
+    "university": "The University of Edinburgh",
+    "difficulty": "Conversant",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/digital-footprint",
+    "description": "If I Googled you, what would I find?  As we move around the online world we leave tracks and traces of our activity all the time: social media accounts, tagged images, professional presences, scraps of text, but also many artefacts we don't always realise we are leaving behind, or that others leave about us.    In this course you will hear from a range of experts and you will have an opportunity to explore and reflec",
+    "add_skills": [
+      "incident_response_siem"
+    ],
+    "pre_skills": [
+      "linux_fundamentals",
+      "network_security"
+    ],
+    "estimated_hours": 27,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0511,
+      "data_scientist": 0.0587,
+      "ml_ai_engineer": 0.0539,
+      "data_cloud_engineer": 0.0668,
+      "cyber_security_analyst": 0.0572
+    }
+  },
+  {
+    "id": "crs_2602_ai_workflow_ai_in_produc",
+    "name": "AI Workflow: AI in Production",
+    "university": "IBM",
+    "difficulty": "Advanced",
+    "rating": 4.2,
+    "url": "https://www.coursera.org/learn/ibm-ai-workflow-ai-production",
+    "description": "This is the sixth course in the IBM AI Enterprise Workflow Certification specialization.�� You are STRONGLY encouraged to complete these courses in order as they are not individual independent courses, but part of a workflow where each course builds on the previous ones.����  This course focuses on models in production at a hypothetical streaming media company.� There is an introduction to IBM Watson Machine Learning",
+    "add_skills": [
+      "mlops_deployment",
+      "containers_kubernetes"
+    ],
+    "pre_skills": [
+      "cloud_fundamentals",
+      "linux_fundamentals",
+      "supervised_ml"
+    ],
+    "estimated_hours": 37,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.1032,
+      "data_scientist": 0.1711,
+      "ml_ai_engineer": 0.2082,
+      "data_cloud_engineer": 0.1291,
+      "cyber_security_analyst": 0.0656
+    }
+  },
+  {
+    "id": "crs_2618_qualitative_data_analysi",
+    "name": "Qualitative Data Analysis with MAXQDA Software",
+    "university": "Emory University",
+    "difficulty": "Intermediate",
+    "rating": 5.0,
+    "url": "https://www.coursera.org/learn/qualitative-data-analysis-with-maxqda-software",
+    "description": "This course will introduce you to MAXQDA software for easier data analysis during the qualitative research process. You'll explore how to do memos, variables, segmentation, coding, and data reduction techniques all in this course!",
+    "add_skills": [
+      "exploratory_data_analysis"
+    ],
+    "pre_skills": [
+      "data_wrangling_pandas",
+      "statistics_probability"
+    ],
+    "estimated_hours": 12,
+    "access_tier": "Sertifikat Menengah",
+    "cost_index": 40,
+    "role_relevance": {
+      "data_analyst": 0.1597,
+      "data_scientist": 0.1669,
+      "ml_ai_engineer": 0.1198,
+      "data_cloud_engineer": 0.1144,
+      "cyber_security_analyst": 0.0364
+    }
+  },
+  {
+    "id": "crs_2628_risk_in_modern_society",
+    "name": "Risk in Modern Society",
+    "university": "Universiteit Leiden",
+    "difficulty": "Intermediate",
+    "rating": 4.8,
+    "url": "https://www.coursera.org/learn/risk-in-modern-society",
+    "description": "Risk has become one of the defining features of modern society. Almost daily, we are preoccupied with assessing, discussing, or preventing a wide variety of risks. It is a cornerstone notion for businesses and organizations, but also for nation states and their many levels of government. And even for individuals, risk and the avoidance or embracing thereof, is a key theme.  The course Risk in Modern Society sheds lig",
+    "add_skills": [
+      "risk_compliance"
+    ],
+    "pre_skills": [
+      "security_fundamentals"
+    ],
+    "estimated_hours": 26,
+    "access_tier": "Sertifikat Menengah",
+    "cost_index": 40,
+    "role_relevance": {
+      "data_analyst": 0.0517,
+      "data_scientist": 0.0554,
+      "ml_ai_engineer": 0.0392,
+      "data_cloud_engineer": 0.1456,
+      "cyber_security_analyst": 0.2313
+    }
+  },
+  {
+    "id": "crs_2656_unordered_data_structure",
+    "name": "Unordered Data Structures",
+    "university": "University of Illinois at Urbana-Champaign",
+    "difficulty": "Advanced",
+    "rating": 4.7,
+    "url": "https://www.coursera.org/learn/cs-fundamentals-3",
+    "description": "The Unordered Data Structures course covers the data structures and algorithms needed to implement hash tables, disjoint sets and graphs. These fundamental data structures are useful for unordered data. For example, a hash table provides immediate access to data indexed by an arbitrary key value, that could be a number (such as a memory address for cached memory), a URL (such as for a web cache) or a dictionary. Grap",
+    "add_skills": [
+      "algorithms_data_structures"
+    ],
+    "pre_skills": [
+      "python_basics"
+    ],
+    "estimated_hours": 24,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.1401,
+      "data_scientist": 0.1547,
+      "ml_ai_engineer": 0.127,
+      "data_cloud_engineer": 0.1089,
+      "cyber_security_analyst": 0.0329
+    }
+  },
+  {
+    "id": "crs_2667_operating_systems_and_yo",
+    "name": "Operating Systems and You: Becoming a Power User",
+    "university": "Google",
+    "difficulty": "Conversant",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/os-power-user",
+    "description": "In this course -- through a combination of video lectures, demonstrations, and hands-on practice -- you�ll learn about the main components of an operating system and how to perform critical tasks like managing software and users, and configuring hardware.   By the end of this course you�ll be able to: ? navigate the Windows and Linux filesystems using a graphical user interface and command line interpreter ? set up u",
+    "add_skills": [
+      "linux_fundamentals"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 19,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0899,
+      "data_scientist": 0.0846,
+      "ml_ai_engineer": 0.0691,
+      "data_cloud_engineer": 0.1134,
+      "cyber_security_analyst": 0.1215
+    }
+  },
+  {
+    "id": "crs_2673_build_a_database_from_a_",
+    "name": "Build a Database from a Relational Model",
+    "university": "Coursera Project Network",
+    "difficulty": "Beginner",
+    "rating": 4.8,
+    "url": "https://www.coursera.org/learn/build-a-database-from-a-relational-model",
+    "description": "In this course you will interpret the components of a relational data model, convert that model into a relational database, and then test the database design. The process of database design begins with requirements analysis to determine who will use the new database and how it will be used. The results of the detailed analysis are recorded in an Entity Relationship Diagram (ERD), which documents entities and their at",
+    "add_skills": [
+      "relational_databases"
+    ],
+    "pre_skills": [
+      "sql_basics"
+    ],
+    "estimated_hours": 22,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.1378,
+      "data_scientist": 0.112,
+      "ml_ai_engineer": 0.0917,
+      "data_cloud_engineer": 0.0924,
+      "cyber_security_analyst": 0.0464
+    }
+  },
+  {
+    "id": "crs_267_encryption_and_decryptio",
+    "name": "Encryption And Decryption Using C++",
+    "university": "Coursera Project Network",
+    "difficulty": "Beginner",
+    "rating": 5.0,
+    "url": "https://www.coursera.org/learn/encryption-and-decrytion-using-cpp",
+    "description": "In this 2-hour long project-based course, you will  (learn basics of cryptography,  build basic encryption application).  we will learn basics of encryption and decryption techniques and gain basic related cryptography  knowledge and by the end of this project you will be able to create an encryption application.    Note: This course works best for learners who are based in the North America region. We�re currently w",
+    "add_skills": [
+      "cryptography_basics"
+    ],
+    "pre_skills": [
+      "security_fundamentals"
+    ],
+    "estimated_hours": 13,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0424,
+      "data_scientist": 0.0603,
+      "ml_ai_engineer": 0.0533,
+      "data_cloud_engineer": 0.0833,
+      "cyber_security_analyst": 0.0911
+    }
+  },
+  {
+    "id": "crs_2687_foundations_of_data_scie",
+    "name": "Foundations of Data Science: K-Means Clustering in Python",
+    "university": "University of London",
+    "difficulty": "Conversant",
+    "rating": 4.7,
+    "url": "https://www.coursera.org/learn/data-science-k-means-clustering-python",
+    "description": "Organisations all around the world are using data to predict behaviours and extract valuable real-world insights to inform decisions. Managing and analysing big data has become an essential part of modern finance, retail, marketing, social science, development and research, medicine and government.  This MOOC, designed by an academic team from Goldsmiths, University of London, will quickly introduce you to the core c",
+    "add_skills": [
+      "data_wrangling_pandas",
+      "unsupervised_ml"
+    ],
+    "pre_skills": [
+      "linear_algebra",
+      "python_basics",
+      "supervised_ml"
+    ],
+    "estimated_hours": 22,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.2222,
+      "data_scientist": 0.2836,
+      "ml_ai_engineer": 0.234,
+      "data_cloud_engineer": 0.1927,
+      "cyber_security_analyst": 0.0556
+    }
+  },
+  {
+    "id": "crs_2710_essential_google_cloud_i",
+    "name": "Essential Google Cloud Infrastructure: Foundation",
+    "university": "Google Cloud",
+    "difficulty": "Conversant",
+    "rating": 4.7,
+    "url": "https://www.coursera.org/learn/gcp-infrastructure-foundation",
+    "description": "This accelerated on-demand course introduces participants to the comprehensive and flexible infrastructure and platform services provided by Google Cloud with a focus on Compute Engine. Through a combination of video lectures, demos, and hands-on labs, participants explore and deploy solution elements, including infrastructure components such as networks, virtual machines and applications services. You will learn how",
+    "add_skills": [
+      "cloud_fundamentals"
+    ],
+    "pre_skills": [
+      "linux_fundamentals"
+    ],
+    "estimated_hours": 33,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.062,
+      "data_scientist": 0.0781,
+      "ml_ai_engineer": 0.0955,
+      "data_cloud_engineer": 0.1166,
+      "cyber_security_analyst": 0.0932
+    }
+  },
+  {
+    "id": "crs_2717_hypothesis_testing_in_pu",
+    "name": "Hypothesis Testing in Public Health",
+    "university": "Johns Hopkins University",
+    "difficulty": "Intermediate",
+    "rating": 4.8,
+    "url": "https://www.coursera.org/learn/hypothesis-testing-public-health",
+    "description": "Biostatistics is an essential skill for every public health researcher because it provides a set of precise methods for extracting meaningful conclusions from data. In this second course of the Biostatistics in Public Health Specialization, you'll learn to evaluate sample variability and apply statistical hypothesis testing methods. Along the way, you'll perform calculations and interpret real-world data from the pub",
+    "add_skills": [
+      "statistics_probability"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 16,
+    "access_tier": "Sertifikat Menengah",
+    "cost_index": 40,
+    "role_relevance": {
+      "data_analyst": 0.077,
+      "data_scientist": 0.0916,
+      "ml_ai_engineer": 0.0673,
+      "data_cloud_engineer": 0.0643,
+      "cyber_security_analyst": 0.0352
+    }
+  },
+  {
+    "id": "crs_2719_palo_alto_networks_cyber",
+    "name": "Palo Alto Networks Cybersecurity Gateway I",
+    "university": "Palo Alto Networks",
+    "difficulty": "Beginner",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/cybersecurity-gateway-1",
+    "description": "PaloAlto Networks Gateway 1   Gateway 1 Course Description: Gateway Part I  provides the student with a partial understanding of the fundamental tenants of networking and covers the general concepts involved in maintaining a secure network computing environment. Upon successful completion of this course, students will be able to partially examine and describe general networking fundamentals,  and also implement basic",
+    "add_skills": [
+      "networking_basics"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 19,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.048,
+      "data_scientist": 0.0485,
+      "ml_ai_engineer": 0.0483,
+      "data_cloud_engineer": 0.0904,
+      "cyber_security_analyst": 0.1157
+    }
+  },
+  {
+    "id": "crs_2726_exploratory_data_analysi",
+    "name": "Exploratory Data Analysis with MATLAB",
+    "university": "MathWorks",
+    "difficulty": "Beginner",
+    "rating": 4.8,
+    "url": "https://www.coursera.org/learn/exploratory-data-analysis-matlab",
+    "description": "In this course, you will learn to think like a data scientist and ask questions of your data.  You will use interactive features in MATLAB to extract subsets of data and to compute statistics on groups of related data. You will learn to use  MATLAB to automatically generate code so you can learn syntax as you explore.  You will also use interactive documents, called live scripts,  to capture the steps of your analysi",
+    "add_skills": [
+      "exploratory_data_analysis",
+      "data_visualization"
+    ],
+    "pre_skills": [
+      "data_wrangling_pandas",
+      "statistics_probability"
+    ],
+    "estimated_hours": 28,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.2648,
+      "data_scientist": 0.2844,
+      "ml_ai_engineer": 0.2096,
+      "data_cloud_engineer": 0.2065,
+      "cyber_security_analyst": 0.0756
+    }
+  },
+  {
+    "id": "crs_273_python_data_structures",
+    "name": "Python Data Structures",
+    "university": "University of Michigan",
+    "difficulty": "Conversant",
+    "rating": 4.8,
+    "url": "https://www.coursera.org/learn/python-data",
+    "description": "This course will introduce the core data structures of the Python programming language. We will move past the basics of procedural programming and explore how we can use the Python built-in data structures such as lists, dictionaries, and tuples to perform increasingly complex data analysis. This course will cover Chapters 6-10 of the textbook �Python for Everybody�.  This course covers Python 3.",
+    "add_skills": [
+      "python_basics",
+      "algorithms_data_structures"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 13,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.1461,
+      "data_scientist": 0.1634,
+      "ml_ai_engineer": 0.1202,
+      "data_cloud_engineer": 0.113,
+      "cyber_security_analyst": 0.0346
+    }
+  },
+  {
+    "id": "crs_2762_big_data_analysis_with_s",
+    "name": "Big Data Analysis with Scala and Spark",
+    "university": "�cole Polytechnique F�d�rale de Lausanne",
+    "difficulty": "Beginner",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/scala-spark-big-data",
+    "description": "Manipulating big data distributed over a cluster using functional concepts is rampant in industry, and is arguably one of the first widespread industrial uses of functional ideas. This is evidenced by the popularity of MapReduce and Hadoop, and most recently Apache Spark, a fast, in-memory distributed collections framework written in Scala. In this course, we'll see how the data parallel paradigm can be extended to t",
+    "add_skills": [
+      "big_data_spark"
+    ],
+    "pre_skills": [
+      "data_warehousing_etl",
+      "data_wrangling_pandas"
+    ],
+    "estimated_hours": 29,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.1146,
+      "data_scientist": 0.1337,
+      "ml_ai_engineer": 0.1157,
+      "data_cloud_engineer": 0.1039,
+      "cyber_security_analyst": 0.0455
+    }
+  },
+  {
+    "id": "crs_2768_tensorflow_serving_with_",
+    "name": "TensorFlow Serving with Docker for Model Deployment",
+    "university": "Coursera Project Network",
+    "difficulty": "Advanced",
+    "rating": 4.9,
+    "url": "https://www.coursera.org/learn/tensorflow-serving-docker-model-deployment",
+    "description": "This is a hands-on, guided project on deploying deep learning models using TensorFlow Serving with Docker. In this 1.5 hour long project, you will train and export TensorFlow models for text classification, learn how to deploy models with TF Serving and Docker in 90 seconds, and build simple gRPC and REST-based clients in Python for model inference.  With the worldwide adoption of machine learning and AI by organizat",
+    "add_skills": [
+      "mlops_deployment",
+      "neural_networks_dl"
+    ],
+    "pre_skills": [
+      "cloud_fundamentals",
+      "linear_algebra",
+      "supervised_ml"
+    ],
+    "estimated_hours": 29,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.083,
+      "data_scientist": 0.1576,
+      "ml_ai_engineer": 0.213,
+      "data_cloud_engineer": 0.1155,
+      "cyber_security_analyst": 0.0502
+    }
+  },
+  {
+    "id": "crs_2772_relational_database_supp",
+    "name": "Relational Database Support for Data Warehouses",
+    "university": "University of Colorado System",
+    "difficulty": "Advanced",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/dwrelational",
+    "description": "Relational Database Support for Data Warehouses is the third course in the Data Warehousing for Business Intelligence specialization. In this course, you'll use analytical elements of SQL for answering business intelligence questions. You'll learn features of relational database management systems for managing summary data commonly used in business intelligence reporting. Because of the importance and difficulty of m",
+    "add_skills": [
+      "data_warehousing_etl",
+      "relational_databases"
+    ],
+    "pre_skills": [
+      "python_basics",
+      "sql_basics"
+    ],
+    "estimated_hours": 20,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.2441,
+      "data_scientist": 0.2272,
+      "ml_ai_engineer": 0.1621,
+      "data_cloud_engineer": 0.1718,
+      "cyber_security_analyst": 0.0596
+    }
+  },
+  {
+    "id": "crs_277_applied_text_mining_in_p",
+    "name": "Applied Text Mining in Python",
+    "university": "University of Michigan",
+    "difficulty": "Advanced",
+    "rating": 4.0,
+    "url": "https://www.coursera.org/learn/python-text-mining",
+    "description": "This course will introduce the learner to text mining and text manipulation basics. The course begins with an understanding of how text is handled by python, the structure of text both to the machine and to humans, and an overview of the nltk framework for manipulating text. The second week focuses on common manipulation needs, including regular expressions (searching for text), cleaning text, and preparing text for ",
+    "add_skills": [
+      "nlp_text_mining",
+      "python_basics"
+    ],
+    "pre_skills": [
+      "neural_networks_dl",
+      "supervised_ml"
+    ],
+    "estimated_hours": 24,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.0886,
+      "data_scientist": 0.1277,
+      "ml_ai_engineer": 0.1447,
+      "data_cloud_engineer": 0.0873,
+      "cyber_security_analyst": 0.0267
+    }
+  },
+  {
+    "id": "crs_2780_simple_nearest_neighbors",
+    "name": "Simple Nearest Neighbors Regression and Classification",
+    "university": "Coursera Project Network",
+    "difficulty": "Beginner",
+    "rating": 5.0,
+    "url": "https://www.coursera.org/learn/simple-nearest-neighbors-regression-and-classification",
+    "description": "In this 2-hour long project-based course, we will explore the basic principles behind the K-Nearest Neighbors algorithm, as well as learn how to implement KNN for decision making in Python.   A simple, easy-to-implement supervised machine learning algorithm that can be used to solve both classification and regression problems is the k-nearest neighbors (KNN) algorithm. The fundamental principle is that you enter a kn",
+    "add_skills": [
+      "supervised_ml"
+    ],
+    "pre_skills": [
+      "data_wrangling_pandas",
+      "statistics_probability"
+    ],
+    "estimated_hours": 22,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.1161,
+      "data_scientist": 0.1716,
+      "ml_ai_engineer": 0.1804,
+      "data_cloud_engineer": 0.1224,
+      "cyber_security_analyst": 0.0459
+    }
+  },
+  {
+    "id": "crs_2791_real_time_cyber_threat_d",
+    "name": "Real-Time Cyber Threat Detection and Mitigation",
+    "university": "New York University",
+    "difficulty": "Advanced",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/real-time-cyber-threat-detection",
+    "description": "This course introduces real-time cyber security techniques and methods in the context of the TCP/IP protocol suites. Explanation of some basic TCP/IP security hacks is used to introduce the need for network security solutions such as stateless and stateful firewalls. Learners will be introduced to the techniques used to design and configure firewall solutions such as packet filters and proxies to protect enterprise a",
+    "add_skills": [
+      "network_security"
+    ],
+    "pre_skills": [
+      "networking_basics",
+      "security_fundamentals"
+    ],
+    "estimated_hours": 22,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.0399,
+      "data_scientist": 0.0508,
+      "ml_ai_engineer": 0.0606,
+      "data_cloud_engineer": 0.2028,
+      "cyber_security_analyst": 0.3018
+    }
+  },
+  {
+    "id": "crs_2811_fundamentals_of_kubernet",
+    "name": "Fundamentals of Kubernetes Deployment",
+    "university": "LearnQuest",
+    "difficulty": "Beginner",
+    "rating": 4.4,
+    "url": "https://www.coursera.org/learn/kubernetes-deployment",
+    "description": "This course is designed to give you a deeper understanding of Kubernetes.   Over the next few weeks, you'll learn about several features of Kubernetes, the Kubernetes Architecture, how to create clusters, and different installation configurations. We'll also explore deployments and how they are scaled, updated, and rolled back. We will discuss clusters, pods, and nodes, and dive into Persistent Volumes as well as Kub",
+    "add_skills": [
+      "containers_kubernetes"
+    ],
+    "pre_skills": [
+      "cloud_fundamentals",
+      "linux_fundamentals"
+    ],
+    "estimated_hours": 14,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0132,
+      "data_scientist": 0.0224,
+      "ml_ai_engineer": 0.034,
+      "data_cloud_engineer": 0.03,
+      "cyber_security_analyst": 0.0248
+    }
+  },
+  {
+    "id": "crs_2822_aws_fundamentals_migrati",
+    "name": "AWS Fundamentals: Migrating to the Cloud",
+    "university": "Amazon Web Services",
+    "difficulty": "Intermediate",
+    "rating": 4.5,
+    "url": "https://www.coursera.org/learn/aws-fundamentals-cloud-migration",
+    "description": "This four week course focuses on migrating workloads to AWS.  We will focus on �analyzing your current environment,�planning your migration,�AWS services that are commonly used during your migration,�and the actual migration steps.�   Hands-on labs are available, though not required for this class.  Access to the labs is limited to paid enrolled students.  You can audit this  course without taking the labs.  As we di",
+    "add_skills": [
+      "aws_cloud_services",
+      "cloud_fundamentals"
+    ],
+    "pre_skills": [
+      "linux_fundamentals",
+      "networking_basics"
+    ],
+    "estimated_hours": 20,
+    "access_tier": "Sertifikat Menengah",
+    "cost_index": 40,
+    "role_relevance": {
+      "data_analyst": 0.0695,
+      "data_scientist": 0.0717,
+      "ml_ai_engineer": 0.0766,
+      "data_cloud_engineer": 0.116,
+      "cyber_security_analyst": 0.1108
+    }
+  },
+  {
+    "id": "crs_2837_smart_analytics_machine_",
+    "name": "Smart Analytics, Machine Learning, and AI on GCP",
+    "university": "Google Cloud",
+    "difficulty": "Beginner",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/smart-analytics-machine-learning-ai-gcp",
+    "description": "Incorporating machine learning into data pipelines increases the ability of businesses to extract insights from their data. This course covers several ways machine learning can be included in data pipelines on Google Cloud Platform depending on the level of customization required. For little to no customization, this course covers AutoML. For more tailored machine learning capabilities, this course introduces AI Plat",
+    "add_skills": [
+      "data_warehousing_etl",
+      "cloud_fundamentals"
+    ],
+    "pre_skills": [
+      "linux_fundamentals",
+      "python_basics",
+      "relational_databases"
+    ],
+    "estimated_hours": 24,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0871,
+      "data_scientist": 0.1535,
+      "ml_ai_engineer": 0.2028,
+      "data_cloud_engineer": 0.1438,
+      "cyber_security_analyst": 0.0721
+    }
+  },
+  {
+    "id": "crs_286_command_line_in_linux",
+    "name": "Command Line in Linux",
+    "university": "Coursera Project Network",
+    "difficulty": "Beginner",
+    "rating": 4.5,
+    "url": "https://www.coursera.org/learn/command-line-linux",
+    "description": "Linux is a popular operating system that is based on the Unix operating system. It has many distributions which have different interfaces for installing software, different user interfaces, and so on. One thing all of the �distros� have in common is that they all have a command line interface, or terminal. In fact, sometimes there is no user interface except the terminal itself. A Linux server running a web applicati",
+    "add_skills": [
+      "linux_fundamentals"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 22,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0405,
+      "data_scientist": 0.048,
+      "ml_ai_engineer": 0.0345,
+      "data_cloud_engineer": 0.0603,
+      "cyber_security_analyst": 0.0604
+    }
+  },
+  {
+    "id": "crs_2873_introduction_to_relation",
+    "name": "Introduction to Relational Database and SQL",
+    "university": "Coursera Project Network",
+    "difficulty": "Beginner",
+    "rating": 4.5,
+    "url": "https://www.coursera.org/learn/introduction-to-relational-database-and-sql",
+    "description": "In this guided project, you will get hands-on experience working with a relational database using MySQL Workbench from Oracle. The basic knowledge you learn will allow you to work with any other relational database.  At the end of this project, you will be able to create a billing report and a club member roster.",
+    "add_skills": [
+      "relational_databases"
+    ],
+    "pre_skills": [
+      "sql_basics"
+    ],
+    "estimated_hours": 11,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0913,
+      "data_scientist": 0.0695,
+      "ml_ai_engineer": 0.0575,
+      "data_cloud_engineer": 0.0628,
+      "cyber_security_analyst": 0.0348
+    }
+  },
+  {
+    "id": "crs_2889_retrieve_data_with_multi",
+    "name": "Retrieve Data with Multiple-Table SQL Queries",
+    "university": "Coursera Project Network",
+    "difficulty": "Beginner",
+    "rating": 4.7,
+    "url": "https://www.coursera.org/learn/multiple-table-sql-queries",
+    "description": "In this course you will be introduced to two methods of writing SQL queries that retrieve data from two or more tables. Since one of the functions of a database is to store data in an organized format, many databases are made up of multiple tables. Often, the data output required from the database is made up of data from more than one table. For example, the data that populates a student transcript might come from th",
+    "add_skills": [
+      "sql_basics",
+      "relational_databases"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 23,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.204,
+      "data_scientist": 0.1801,
+      "ml_ai_engineer": 0.119,
+      "data_cloud_engineer": 0.1426,
+      "cyber_security_analyst": 0.062
+    }
+  },
+  {
+    "id": "crs_2897_getting_started_with_goo",
+    "name": "Getting Started with Google Kubernetes Engine",
+    "university": "Google Cloud",
+    "difficulty": "Conversant",
+    "rating": 4.4,
+    "url": "https://www.coursera.org/learn/google-kubernetes-engine",
+    "description": "This one-week, accelerated online class equips students to containerize workloads in Docker containers, deploy them to Kubernetes clusters provided by Google Kubernetes Engine, and scale those workloads to handle increased traffic.  Students also learn how to continuously deploy new code in a Kubernetes cluster to provide application updates.  At the end of the course, you will be able to: � Understand container basi",
+    "add_skills": [
+      "containers_kubernetes",
+      "cloud_fundamentals"
+    ],
+    "pre_skills": [
+      "linux_fundamentals"
+    ],
+    "estimated_hours": 27,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0471,
+      "data_scientist": 0.0524,
+      "ml_ai_engineer": 0.0565,
+      "data_cloud_engineer": 0.0737,
+      "cyber_security_analyst": 0.0639
+    }
+  },
+  {
+    "id": "crs_2916_linux_for_developers",
+    "name": "Linux for Developers",
+    "university": "The Linux Foundation",
+    "difficulty": "Advanced",
+    "rating": 4.4,
+    "url": "https://www.coursera.org/learn/linux-for-developers",
+    "description": "In course 1 we talked about open source software and the motivation and methods of using it. In course 2, we will introduce you to Linux systems, and help you feel comfortable working at the command line:  What Linux is Linux history How to separate the kernel from the entire operating system Making contributions to the kernel Graphical system, and how it works Working at the command line Filesystem layout, partition",
+    "add_skills": [
+      "linux_fundamentals"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 21,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.0575,
+      "data_scientist": 0.067,
+      "ml_ai_engineer": 0.0578,
+      "data_cloud_engineer": 0.0758,
+      "cyber_security_analyst": 0.0715
+    }
+  },
+  {
+    "id": "crs_2925_managing_network_securit",
+    "name": "Managing Network Security",
+    "university": "University System of Georgia",
+    "difficulty": "Advanced",
+    "rating": 4.7,
+    "url": "https://www.coursera.org/learn/managing-network-cybersecurity",
+    "description": "Almost every organization uses computer networks to share their information and to support their business operations. When we allow network access to data  it is exposed to threats from inside and outside of the organization.  This course examines the threats associated with using internal and external networks and how to manage the protection of information when it�s accessible via networks.  In this course, a learn",
+    "add_skills": [
+      "network_security"
+    ],
+    "pre_skills": [
+      "networking_basics",
+      "security_fundamentals"
+    ],
+    "estimated_hours": 22,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.0998,
+      "data_scientist": 0.0919,
+      "ml_ai_engineer": 0.0642,
+      "data_cloud_engineer": 0.2409,
+      "cyber_security_analyst": 0.3434
+    }
+  },
+  {
+    "id": "crs_2931_machine_learning_foundat",
+    "name": "Machine Learning Foundations: A Case Study Approach",
+    "university": "University of Washington",
+    "difficulty": "Conversant",
+    "rating": 4.5,
+    "url": "https://www.coursera.org/learn/ml-foundations",
+    "description": "Do you have data and wonder what it can tell you?  Do you need a deeper understanding of the core ways in which machine learning can improve your business?  Do you want to be able to converse with specialists about anything from regression and classification to deep learning and recommender systems?  In this course, you will get hands-on experience with machine learning from a series of practical case-studies.  At th",
+    "add_skills": [
+      "supervised_ml"
+    ],
+    "pre_skills": [
+      "data_wrangling_pandas",
+      "statistics_probability"
+    ],
+    "estimated_hours": 33,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.1104,
+      "data_scientist": 0.2028,
+      "ml_ai_engineer": 0.2712,
+      "data_cloud_engineer": 0.1461,
+      "cyber_security_analyst": 0.0584
+    }
+  },
+  {
+    "id": "crs_2935_google_cloud_platform_fu",
+    "name": "Google Cloud Platform Fundamentals: Core Infrastructure",
+    "university": "Google Cloud",
+    "difficulty": "Conversant",
+    "rating": 4.7,
+    "url": "https://www.coursera.org/learn/gcp-fundamentals",
+    "description": "This course introduces you to important concepts and terminology for working with Google Cloud Platform (GCP). You learn about, and compare, many of the computing and storage services available in Google Cloud Platform, including Google App Engine, Google Compute Engine, Google Kubernetes Engine, Google Cloud Storage, Google Cloud SQL, and BigQuery. You learn about important resource and policy management tools, such",
+    "add_skills": [
+      "cloud_fundamentals"
+    ],
+    "pre_skills": [
+      "linux_fundamentals"
+    ],
+    "estimated_hours": 25,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0544,
+      "data_scientist": 0.0662,
+      "ml_ai_engineer": 0.0793,
+      "data_cloud_engineer": 0.0917,
+      "cyber_security_analyst": 0.0633
+    }
+  },
+  {
+    "id": "crs_2937_cybersecurity_and_its_te",
+    "name": "Cybersecurity and Its Ten Domains",
+    "university": "University System of Georgia",
+    "difficulty": "Conversant",
+    "rating": 4.1,
+    "url": "https://www.coursera.org/learn/cyber-security-domain",
+    "description": "This course is designed to introduce students, working professionals and the community to the exciting field of cybersecurity. Throughout the MOOC, participants will engage in community discourse and online interaction. Participants will gain knowledge and understanding of cybersecurity and its domains. They will engage with expertly produced videos, gain insight from industry experts, participate in knowledge assess",
+    "add_skills": [
+      "security_fundamentals",
+      "network_security",
+      "risk_compliance"
+    ],
+    "pre_skills": [
+      "networking_basics"
+    ],
+    "estimated_hours": 26,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0947,
+      "data_scientist": 0.0916,
+      "ml_ai_engineer": 0.0758,
+      "data_cloud_engineer": 0.286,
+      "cyber_security_analyst": 0.4388
+    }
+  },
+  {
+    "id": "crs_2952_aws_fundamentals_address",
+    "name": "AWS Fundamentals: Addressing Security Risk",
+    "university": "Amazon Web Services",
+    "difficulty": "Intermediate",
+    "rating": 4.3,
+    "url": "https://www.coursera.org/learn/aws-fundamentals-addressing-security-risk",
+    "description": "Welcome to AWS Fundamentals: Addressing Security Risk!  This course will give you an overview of security best practices when developing and managing applications on AWS. The course, created by AWS experts and delivered by AWS Solutions Architects, uses video lectures, hands-on exercise guides, demonstrations, and quizzes to dive deep on concepts about security on AWS. You will learn about the concept of �least privi",
+    "add_skills": [
+      "aws_cloud_services",
+      "cloud_security"
+    ],
+    "pre_skills": [
+      "cloud_fundamentals",
+      "networking_basics",
+      "security_fundamentals"
+    ],
+    "estimated_hours": 23,
+    "access_tier": "Sertifikat Menengah",
+    "cost_index": 40,
+    "role_relevance": {
+      "data_analyst": 0.0437,
+      "data_scientist": 0.0549,
+      "ml_ai_engineer": 0.0694,
+      "data_cloud_engineer": 0.1559,
+      "cyber_security_analyst": 0.2038
+    }
+  },
+  {
+    "id": "crs_2968_introduction_to_numerica",
+    "name": "Introduction to numerical analysis",
+    "university": "National Research University Higher School of Economics",
+    "difficulty": "Conversant",
+    "rating": 4.7,
+    "url": "https://www.coursera.org/learn/intro-to-numerical-analysis",
+    "description": "Numerical computations historically play a crucial role in natural sciences and engineering. These days however, it�s not only traditional �hard sciences�: whether you do digital humanities or biotechnology, whether you design novel materials or build artificial intelligence systems, virtually any quantitative work involves some amount of numerical computing .  These days, you hardly ever implement the whole computat",
+    "add_skills": [
+      "linear_algebra"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 33,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.049,
+      "data_scientist": 0.0648,
+      "ml_ai_engineer": 0.0703,
+      "data_cloud_engineer": 0.0593,
+      "cyber_security_analyst": 0.0436
+    }
+  },
+  {
+    "id": "crs_2973_image_compression_with_k",
+    "name": "Image Compression with K-Means Clustering",
+    "university": "Coursera Project Network",
+    "difficulty": "Beginner",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/scikit-learn-k-means-clustering-image-compression",
+    "description": "In this project, you will apply the k-means clustering unsupervised learning algorithm using scikit-learn and Python to build an image compression application with interactive controls. By the end of this 45-minute long project, you will be competent in pre-processing high-resolution image data for k-means clustering, conducting basic exploratory data analysis (EDA) and data visualization, applying a computationally ",
+    "add_skills": [
+      "unsupervised_ml",
+      "supervised_ml"
+    ],
+    "pre_skills": [
+      "data_wrangling_pandas",
+      "linear_algebra",
+      "statistics_probability"
+    ],
+    "estimated_hours": 28,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.1077,
+      "data_scientist": 0.1451,
+      "ml_ai_engineer": 0.1517,
+      "data_cloud_engineer": 0.1161,
+      "cyber_security_analyst": 0.0519
+    }
+  },
+  {
+    "id": "crs_2995_everyday_excel_part_1",
+    "name": "Everyday Excel, Part 1",
+    "university": "University of Colorado Boulder",
+    "difficulty": "Beginner",
+    "rating": 4.7,
+    "url": "https://www.coursera.org/learn/everyday-excel-part-1",
+    "description": "\"Everyday Excel, Part 1\" is aimed at learners who are seeking to learn Excel from the ground up.  No experience with Excel is necessary.  While this course is meant for beginners of Excel, Advanced users will undoubtedly pick up new skills and tools.  This course is the first part of a three-part series and Specialization that focuses on teaching introductory through very Advanced techniques and tools in Excel.  In t",
+    "add_skills": [
+      "spreadsheet_excel"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 27,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.1488,
+      "data_scientist": 0.1301,
+      "ml_ai_engineer": 0.0957,
+      "data_cloud_engineer": 0.1099,
+      "cyber_security_analyst": 0.0568
+    }
+  },
+  {
+    "id": "crs_301_database_design_and_diag",
+    "name": "Database Design and Diagramming in Dia",
+    "university": "Coursera Project Network",
+    "difficulty": "Beginner",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/database-design-and-diagramming-in-dia",
+    "description": "In this course you will be introduced to the process of designing a database. The old saying about a picture being worth a thousand words rings true in the database design process. Database designers document their designs using diagrams. To document your basic design, you will use a diagramming tool called �Dia�. You will review user requirements to identify the categories of data that will need to be included in th",
+    "add_skills": [
+      "relational_databases"
+    ],
+    "pre_skills": [
+      "sql_basics"
+    ],
+    "estimated_hours": 20,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.12,
+      "data_scientist": 0.0943,
+      "ml_ai_engineer": 0.0688,
+      "data_cloud_engineer": 0.0854,
+      "cyber_security_analyst": 0.0563
+    }
+  },
+  {
+    "id": "crs_3022_improving_your_statistic",
+    "name": "Improving your statistical inferences",
+    "university": "Eindhoven University of Technology",
+    "difficulty": "Beginner",
+    "rating": 4.8,
+    "url": "https://www.coursera.org/learn/statistical-inferences",
+    "description": "This course aims to help you to draw better statistical inferences from empirical research. First, we will discuss how to correctly interpret p-values, effect sizes, confidence intervals, Bayes Factors, and likelihood ratios, and how these statistics answer different questions you might be interested in. Then, you will learn how to design experiments where the false positive rate is controlled, and how to decide upon",
+    "add_skills": [
+      "ab_testing_inference",
+      "statistics_probability"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 32,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.1092,
+      "data_scientist": 0.1435,
+      "ml_ai_engineer": 0.1121,
+      "data_cloud_engineer": 0.0987,
+      "cyber_security_analyst": 0.0453
+    }
+  },
+  {
+    "id": "crs_3043_software_defined_network",
+    "name": "Software Defined Networking",
+    "university": "The University of Chicago",
+    "difficulty": "Advanced",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/sdn",
+    "description": "In this course, you will learn about software defined networking and how it is changing the way communications networks are managed, maintained, and secured.",
+    "add_skills": [
+      "networking_basics"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 13,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.0482,
+      "data_scientist": 0.0583,
+      "ml_ai_engineer": 0.0511,
+      "data_cloud_engineer": 0.0844,
+      "cyber_security_analyst": 0.0986
+    }
+  },
+  {
+    "id": "crs_3044_networking_and_security_",
+    "name": "Networking and Security Architecture with VMware NSX",
+    "university": "VMware",
+    "difficulty": "Intermediate",
+    "rating": 4.8,
+    "url": "https://www.coursera.org/learn/networking-security-architecture-vmware-nsx",
+    "description": "This 8 week online course equips learners with the basics of network virtualization with VMware NSX.  To get the most of this course, you should have familiarity with generic IT concepts of routing, switching, firewalling, disaster recovery, business continuity, cloud and security.  At the end of the course, you will be able to: �\\tUnderstand network virtualization basics �\\tDescribe NSX business value and use cases ",
+    "add_skills": [
+      "networking_basics",
+      "cloud_fundamentals"
+    ],
+    "pre_skills": [
+      "linux_fundamentals"
+    ],
+    "estimated_hours": 25,
+    "access_tier": "Sertifikat Menengah",
+    "cost_index": 40,
+    "role_relevance": {
+      "data_analyst": 0.0536,
+      "data_scientist": 0.0586,
+      "ml_ai_engineer": 0.0524,
+      "data_cloud_engineer": 0.1375,
+      "cyber_security_analyst": 0.1642
+    }
+  },
+  {
+    "id": "crs_3061_getting_started_with_ten",
+    "name": "Getting started with TensorFlow 2",
+    "university": "Imperial College London",
+    "difficulty": "Advanced",
+    "rating": 4.9,
+    "url": "https://www.coursera.org/learn/getting-started-with-tensor-flow2",
+    "description": "Welcome to this course on Getting started with TensorFlow 2!  In this course you will learn a complete end-to-end workflow for developing deep learning models with Tensorflow, from building, training, evaluating and predicting with models using the Sequential API, validating your models and including regularisation, implementing callbacks, and saving and loading models.   You will put concepts that you learn about in",
+    "add_skills": [
+      "neural_networks_dl",
+      "computer_vision"
+    ],
+    "pre_skills": [
+      "linear_algebra",
+      "supervised_ml"
+    ],
+    "estimated_hours": 37,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.0791,
+      "data_scientist": 0.126,
+      "ml_ai_engineer": 0.1796,
+      "data_cloud_engineer": 0.1006,
+      "cyber_security_analyst": 0.055
+    }
+  },
+  {
+    "id": "crs_3063_first_steps_in_linear_al",
+    "name": "First Steps in Linear Algebra for Machine Learning",
+    "university": "National Research University Higher School of Economics",
+    "difficulty": "Beginner",
+    "rating": 4.3,
+    "url": "https://www.coursera.org/learn/first-steps-in-linear-algebra-for-machine-learning",
+    "description": "The main goal of the course is to explain the main concepts of linear algebra that are used in data analysis and machine learning. Another goal is to improve the student�s practical skills of using linear algebra methods in machine learning and data analysis. You will learn the fundamentals of working with data in vector and matrix form, acquire skills for solving systems of linear algebraic equations and finding the",
+    "add_skills": [
+      "linear_algebra"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 21,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0686,
+      "data_scientist": 0.0965,
+      "ml_ai_engineer": 0.1075,
+      "data_cloud_engineer": 0.0661,
+      "cyber_security_analyst": 0.0226
+    }
+  },
+  {
+    "id": "crs_3066_visualizing_citibike_tri",
+    "name": "Visualizing Citibike Trips with Tableau",
+    "university": "Coursera Project Network",
+    "difficulty": "Beginner",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/visualizing-citibike-trips-tableau",
+    "description": "In this 1-hour long project-based course, you will learn the basics of using Tableau Public software to visualize Citibike Trips Dataset. By the end of this project, you will have created a few visualizations and a collection of visualizations called a dashboard.  Note: This course works best for learners who are based in the North America region. We�re currently working on providing the same experience in other regi",
+    "add_skills": [
+      "bi_dashboards"
+    ],
+    "pre_skills": [
+      "data_visualization",
+      "sql_basics"
+    ],
+    "estimated_hours": 12,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.133,
+      "data_scientist": 0.1391,
+      "ml_ai_engineer": 0.0987,
+      "data_cloud_engineer": 0.1156,
+      "cyber_security_analyst": 0.0601
+    }
+  },
+  {
+    "id": "crs_3089_data_modeling_and_regres",
+    "name": "Data Modeling and Regression Analysis in Business",
+    "university": "University of Illinois at Urbana-Champaign",
+    "difficulty": "Advanced",
+    "rating": 4.3,
+    "url": "https://www.coursera.org/learn/data-modeling-regression-analysis-business",
+    "description": "The course will begin with what is familiar to many business managers and those who have taken the first two courses in this specialization. The first set of tools will explore data description, statistical inference, and regression. We will�extend these concepts to other statistical methods used for prediction when the response variable is categorical such as win-don�t win an auction. In the next segment, students w",
+    "add_skills": [
+      "ab_testing_inference",
+      "unsupervised_ml"
+    ],
+    "pre_skills": [
+      "linear_algebra",
+      "statistics_probability",
+      "supervised_ml"
+    ],
+    "estimated_hours": 20,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.1255,
+      "data_scientist": 0.1448,
+      "ml_ai_engineer": 0.1205,
+      "data_cloud_engineer": 0.1093,
+      "cyber_security_analyst": 0.0495
+    }
+  },
+  {
+    "id": "crs_3104_architecting_with_google",
+    "name": "Architecting with Google Kubernetes Engine: Production",
+    "university": "Google Cloud",
+    "difficulty": "Intermediate",
+    "rating": 4.7,
+    "url": "https://www.coursera.org/learn/deploying-secure-kubernetes-containers-in-production",
+    "description": "In this course, \"Architecting with Google Kubernetes Engine: Production,\" you'll learn about Kubernetes and Google Kubernetes Engine (GKE) security; logging and monitoring; and using GCP managed storage and database services from within GKE.  This course is part of a specialization focused on building efficient computing infrastructures using Kubernetes and GKE. The specialization introduces participants to deploying",
+    "add_skills": [
+      "data_warehousing_etl",
+      "cloud_fundamentals"
+    ],
+    "pre_skills": [
+      "linux_fundamentals",
+      "python_basics",
+      "relational_databases"
+    ],
+    "estimated_hours": 23,
+    "access_tier": "Sertifikat Menengah",
+    "cost_index": 40,
+    "role_relevance": {
+      "data_analyst": 0.0605,
+      "data_scientist": 0.068,
+      "ml_ai_engineer": 0.0726,
+      "data_cloud_engineer": 0.1159,
+      "cyber_security_analyst": 0.122
+    }
+  },
+  {
+    "id": "crs_313_introduction_to_big_data",
+    "name": "Introduction to Big Data",
+    "university": "University of California San Diego",
+    "difficulty": "Conversant",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/big-data-introduction",
+    "description": "Interested in increasing your knowledge of the Big Data landscape?  This course is for those new to data science and interested in understanding why the Big Data Era has come to be.  It is for those who want to become conversant with the terminology and the core concepts behind big data problems, applications, and systems.  It is for those who want to start thinking about how Big Data might be useful in their busines",
+    "add_skills": [
+      "big_data_spark",
+      "exploratory_data_analysis"
+    ],
+    "pre_skills": [
+      "data_warehousing_etl",
+      "data_wrangling_pandas",
+      "statistics_probability"
+    ],
+    "estimated_hours": 33,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.2362,
+      "data_scientist": 0.2524,
+      "ml_ai_engineer": 0.1831,
+      "data_cloud_engineer": 0.1938,
+      "cyber_security_analyst": 0.0872
+    }
+  },
+  {
+    "id": "crs_316_tcp_ip_and_advanced_topi",
+    "name": "TCP/IP and Advanced Topics",
+    "university": "University of Colorado System",
+    "difficulty": "Advanced",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/tcp-ip-Advanced",
+    "description": "In this course, we give an in-depth study of the TCP/IP protocols. We examine the details of how IP enables communications across a collection of networks. We pay particular attention to the hierarchical structure of IP addresses and explain their role in ensuring scalability of the Internet. The role of address prefixes and the uses of masks are explained in details. We review in details about TCP three-way handshak",
+    "add_skills": [
+      "networking_basics"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 19,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.0528,
+      "data_scientist": 0.055,
+      "ml_ai_engineer": 0.0459,
+      "data_cloud_engineer": 0.0934,
+      "cyber_security_analyst": 0.1087
+    }
+  },
+  {
+    "id": "crs_317_natural_language_process",
+    "name": "Natural Language Processing with Probabilistic Models",
+    "university": "DeepLearning.AI",
+    "difficulty": "Beginner",
+    "rating": 4.7,
+    "url": "https://www.coursera.org/learn/probabilistic-models-in-nlp",
+    "description": "In Course 2 of the Natural Language Processing Specialization, offered by deeplearning.ai, you will: a) Create a simple auto-correct algorithm using minimum edit distance and dynamic programming, b) Apply the Viterbi Algorithm for part-of-speech (POS) tagging, which is important for computational linguistics, c) Write a better auto-complete algorithm using an N-gram language model, and  d) Write your own Word2Vec mod",
+    "add_skills": [
+      "nlp_text_mining"
+    ],
+    "pre_skills": [
+      "neural_networks_dl",
+      "supervised_ml"
+    ],
+    "estimated_hours": 24,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0639,
+      "data_scientist": 0.1267,
+      "ml_ai_engineer": 0.1873,
+      "data_cloud_engineer": 0.0882,
+      "cyber_security_analyst": 0.0354
+    }
+  },
+  {
+    "id": "crs_325_data_science_math_skills",
+    "name": "Data Science Math Skills",
+    "university": "Duke University",
+    "difficulty": "Conversant",
+    "rating": 4.4,
+    "url": "https://www.coursera.org/learn/datasciencemathskills",
+    "description": "Data science courses contain math�no avoiding that! This course is designed to teach learners the basic math you will need in order to be successful in almost any data science math course and was created for learners who have basic math skills but may not have taken algebra or pre-calculus. Data Science Math Skills introduces the core math that data science is built upon, with no extra complexity, introducing unfamil",
+    "add_skills": [
+      "statistics_probability"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 32,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.1474,
+      "data_scientist": 0.173,
+      "ml_ai_engineer": 0.128,
+      "data_cloud_engineer": 0.1206,
+      "cyber_security_analyst": 0.0411
+    }
+  },
+  {
+    "id": "crs_328_linux_tools_for_develope",
+    "name": "Linux Tools for Developers",
+    "university": "The Linux Foundation",
+    "difficulty": "Advanced",
+    "rating": 4.5,
+    "url": "https://www.coursera.org/learn/linux-tools-for-developers",
+    "description": "Course 3 is a continuation of the previous course, and will focus on teaching you how to work with tools you need to do your everyday work. The course begins by introducing you to numerous essential command line tools that are used daily. Then, it focuses on bash scripting - you will learn how to construct scripts and how to do very complicated tasks in an automated way. The course looks at files and filesystems and ",
+    "add_skills": [
+      "linux_fundamentals"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 24,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.0545,
+      "data_scientist": 0.0618,
+      "ml_ai_engineer": 0.0514,
+      "data_cloud_engineer": 0.0693,
+      "cyber_security_analyst": 0.0622
+    }
+  },
+  {
+    "id": "crs_32_cryptography_and_hashing",
+    "name": "Cryptography and Hashing Overview",
+    "university": "University of California, Irvine",
+    "difficulty": "Conversant",
+    "rating": 4.7,
+    "url": "https://www.coursera.org/learn/crypto-hashing",
+    "description": "Continue learning about blockchain technology by diving into the nature of ownership and how the blockchain is one way to approach decentralized transaction handling. This course also demystifies cryptography and hashing, which are critical for authenticating users and guaranteeing transaction privacy.  This course requires the purchase of two books for the completion of assignments:  Drescher, D. (2017). Blockchain ",
+    "add_skills": [
+      "cryptography_basics"
+    ],
+    "pre_skills": [
+      "security_fundamentals"
+    ],
+    "estimated_hours": 14,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0272,
+      "data_scientist": 0.0354,
+      "ml_ai_engineer": 0.0354,
+      "data_cloud_engineer": 0.0402,
+      "cyber_security_analyst": 0.0357
+    }
+  },
+  {
+    "id": "crs_335_introduction_to_probabil",
+    "name": "Introduction to Probability and Data with R",
+    "university": "Duke University",
+    "difficulty": "Advanced",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/probability-intro",
+    "description": "This course introduces you to sampling and exploring data, as well as basic probability theory and Bayes' rule. You will examine various types of sampling methods, and discuss how such methods can impact the scope of inference. A variety of exploratory data analysis techniques will be covered, including numeric summary statistics and basic data visualization. You will be guided through installing and using R and RStu",
+    "add_skills": [
+      "exploratory_data_analysis",
+      "statistics_probability"
+    ],
+    "pre_skills": [
+      "data_wrangling_pandas"
+    ],
+    "estimated_hours": 21,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.1962,
+      "data_scientist": 0.2174,
+      "ml_ai_engineer": 0.1656,
+      "data_cloud_engineer": 0.147,
+      "cyber_security_analyst": 0.0403
+    }
+  },
+  {
+    "id": "crs_353_production_machine_learn",
+    "name": "Production Machine Learning Systems",
+    "university": "Google Cloud",
+    "difficulty": "Beginner",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/gcp-production-ml-systems",
+    "description": "In the second course of this specialization, we will dive into the components and best practices of a high-performing ML system in production environments.   Prerequisites: Basic SQL, familiarity with Python and TensorFlow",
+    "add_skills": [
+      "mlops_deployment",
+      "supervised_ml"
+    ],
+    "pre_skills": [
+      "cloud_fundamentals",
+      "data_wrangling_pandas",
+      "statistics_probability"
+    ],
+    "estimated_hours": 9,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.1086,
+      "data_scientist": 0.1789,
+      "ml_ai_engineer": 0.2344,
+      "data_cloud_engineer": 0.1512,
+      "cyber_security_analyst": 0.0683
+    }
+  },
+  {
+    "id": "crs_359_computational_vision",
+    "name": "Computational Vision",
+    "university": "University of Colorado Boulder",
+    "difficulty": "Intermediate",
+    "rating": 4.1,
+    "url": "https://www.coursera.org/learn/mind-machine-computational-vision",
+    "description": "In this course, we will expand on vision as a cognitive problem space and explore models that address various vision tasks. We will then explore how the boundaries of these problems lead to a more complex analysis of the mind and the brain and how these explorations lead to more complex computational models of understanding.",
+    "add_skills": [
+      "computer_vision",
+      "neural_networks_dl"
+    ],
+    "pre_skills": [
+      "linear_algebra",
+      "supervised_ml"
+    ],
+    "estimated_hours": 14,
+    "access_tier": "Sertifikat Menengah",
+    "cost_index": 40,
+    "role_relevance": {
+      "data_analyst": 0.0514,
+      "data_scientist": 0.0871,
+      "ml_ai_engineer": 0.1381,
+      "data_cloud_engineer": 0.0727,
+      "cyber_security_analyst": 0.0429
+    }
+  },
+  {
+    "id": "crs_364_getting_started_with_pow",
+    "name": "Getting Started with Power BI Desktop",
+    "university": "Coursera Project Network",
+    "difficulty": "Conversant",
+    "rating": 4.7,
+    "url": "https://www.coursera.org/learn/power-bi-desktop",
+    "description": "In this 2-hour long project-based course, you will learn the basics of using Power BI Desktop software. We will do this by analyzing data on credit card defaults with Power BI Desktop. Power BI Desktop is a free Business Intelligence application from Microsoft that lets you load, transform, and visualize data. You can create interactive reports and dashboards quite easily, and quickly. We will learn some of the basic",
+    "add_skills": [
+      "spreadsheet_excel",
+      "bi_dashboards"
+    ],
+    "pre_skills": [
+      "data_visualization",
+      "sql_basics"
+    ],
+    "estimated_hours": 21,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.1633,
+      "data_scientist": 0.1384,
+      "ml_ai_engineer": 0.1047,
+      "data_cloud_engineer": 0.1165,
+      "cyber_security_analyst": 0.0475
+    }
+  },
+  {
+    "id": "crs_412_detecting_and_mitigating",
+    "name": "Detecting and Mitigating Cyber Threats and Attacks",
+    "university": "University of Colorado System",
+    "difficulty": "Intermediate",
+    "rating": 4.7,
+    "url": "https://www.coursera.org/learn/detecting-cyber-attacks",
+    "description": "Computer attacks and data breaches are inevitable.  It seems like every day a data breach occurs and the victims of the data breach suffer.  Their information is stolen or posted online.  The company�s or businesses who had the breach go on, learn a little from the attack, and just give credit monitoring out as if nothing happened.  What if you could help prevent a data breach in your organization?  This is the third",
+    "add_skills": [
+      "network_security",
+      "risk_compliance"
+    ],
+    "pre_skills": [
+      "networking_basics",
+      "security_fundamentals"
+    ],
+    "estimated_hours": 29,
+    "access_tier": "Sertifikat Menengah",
+    "cost_index": 40,
+    "role_relevance": {
+      "data_analyst": 0.1268,
+      "data_scientist": 0.1297,
+      "ml_ai_engineer": 0.0992,
+      "data_cloud_engineer": 0.226,
+      "cyber_security_analyst": 0.2706
+    }
+  },
+  {
+    "id": "crs_413_programming_for_everybod",
+    "name": "Programming for Everybody (Getting Started with Python)",
+    "university": "University of Michigan",
+    "difficulty": "Conversant",
+    "rating": 4.8,
+    "url": "https://www.coursera.org/learn/python",
+    "description": "This course aims to teach everyone the basics of programming computers using Python. We cover the basics of how one constructs a program from a series of simple instructions in Python.  The course has no pre-requisites and avoids all but the simplest mathematics. Anyone with moderate computer experience should be able to master the materials in this course. This course will cover Chapters 1-5 of the textbook �Python ",
+    "add_skills": [
+      "python_basics"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 16,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.039,
+      "data_scientist": 0.0645,
+      "ml_ai_engineer": 0.0603,
+      "data_cloud_engineer": 0.0487,
+      "cyber_security_analyst": 0.0278
+    }
+  },
+  {
+    "id": "crs_426_cloud_computing_basics_c",
+    "name": "Cloud Computing Basics (Cloud 101)",
+    "university": "LearnQuest",
+    "difficulty": "Intermediate",
+    "rating": 4.5,
+    "url": "https://www.coursera.org/learn/cloud-computing-basics",
+    "description": "Welcome to Cloud Computing Basics (Cloud 101).   Over the next few weeks, we will discuss the basics of Cloud computing: what it is, what it supports, and how it is delivered. We will delve into storage services, Cloud economics, levels of managed infrastructure, and Azure services. We will also explore different deployment models of Cloud computing, as well as several hosting scenarios. Last but not least, we will c",
+    "add_skills": [
+      "cloud_fundamentals"
+    ],
+    "pre_skills": [
+      "linux_fundamentals"
+    ],
+    "estimated_hours": 17,
+    "access_tier": "Sertifikat Menengah",
+    "cost_index": 40,
+    "role_relevance": {
+      "data_analyst": 0.0258,
+      "data_scientist": 0.0418,
+      "ml_ai_engineer": 0.0651,
+      "data_cloud_engineer": 0.0783,
+      "cyber_security_analyst": 0.0631
+    }
+  },
+  {
+    "id": "crs_452_business_intelligence_co",
+    "name": "Business Intelligence Concepts, Tools, and Applications",
+    "university": "University of Colorado System",
+    "difficulty": "Advanced",
+    "rating": 4.3,
+    "url": "https://www.coursera.org/learn/business-intelligence-tools",
+    "description": "This is the fourth course in the Data Warehouse for Business Intelligence specialization. Ideally, the courses should be taken in sequence.  In this course, you will gain the knowledge and skills for using data warehouses for business intelligence purposes and for working as a business intelligence developer. You�ll have the opportunity to work with large data sets in a data warehouse environment and will learn the u",
+    "add_skills": [
+      "bi_dashboards"
+    ],
+    "pre_skills": [
+      "data_visualization",
+      "sql_basics"
+    ],
+    "estimated_hours": 27,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.2271,
+      "data_scientist": 0.2383,
+      "ml_ai_engineer": 0.1749,
+      "data_cloud_engineer": 0.1943,
+      "cyber_security_analyst": 0.0872
+    }
+  },
+  {
+    "id": "crs_478_tableau_public_for_proje",
+    "name": "Tableau Public for Project Management and Beyond",
+    "university": "Coursera Project Network",
+    "difficulty": "Intermediate",
+    "rating": 4.8,
+    "url": "https://www.coursera.org/learn/tableau-public-for-project-management-and-beyond",
+    "description": "Now more than ever, people need access to data to gain insights and make quick business decisions. Some of the world's top organizations choose Tableau to help teams organize, visualize, and analyze data to drive better results while saving time and reducing costs. Adding Tableau Public to your skillset will put you ahead of the curve in the current job market, aid in professional growth, and yield better business re",
+    "add_skills": [
+      "bi_dashboards"
+    ],
+    "pre_skills": [
+      "data_visualization",
+      "sql_basics"
+    ],
+    "estimated_hours": 24,
+    "access_tier": "Sertifikat Menengah",
+    "cost_index": 40,
+    "role_relevance": {
+      "data_analyst": 0.1648,
+      "data_scientist": 0.1735,
+      "ml_ai_engineer": 0.1286,
+      "data_cloud_engineer": 0.148,
+      "cyber_security_analyst": 0.0808
+    }
+  },
+  {
+    "id": "crs_482_fundamentals_of_visualiz",
+    "name": "Fundamentals of Visualization with Tableau",
+    "university": "University of California, Davis",
+    "difficulty": "Beginner",
+    "rating": 4.4,
+    "url": "https://www.coursera.org/learn/data-visualization-tableau",
+    "description": "In this first course of this specialization, you will discover what data visualization is, and how we can use it to better see and understand data. Using Tableau, we�ll examine the fundamental concepts of data visualization and explore the Tableau interface, identifying and applying the various tools Tableau has to offer. By the end of the course you will be able to prepare and import data into Tableau and explain th",
+    "add_skills": [
+      "bi_dashboards",
+      "data_visualization"
+    ],
+    "pre_skills": [
+      "sql_basics",
+      "statistics_probability"
+    ],
+    "estimated_hours": 20,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.222,
+      "data_scientist": 0.2218,
+      "ml_ai_engineer": 0.1499,
+      "data_cloud_engineer": 0.164,
+      "cyber_security_analyst": 0.0429
+    }
+  },
+  {
+    "id": "crs_483_building_modern_java_app",
+    "name": "Building Modern Java Applications on AWS",
+    "university": "Amazon Web Services",
+    "difficulty": "Advanced",
+    "rating": 4.0,
+    "url": "https://www.coursera.org/learn/building-modern-java-applications-on-aws",
+    "description": "In modern cloud native application development, it�s oftentimes the goal to build out serverless architectures that are scalable, are highly available, and are fully managed. This means less operational overhead for you and your business, and more focusing on the applications and business specific projects that differentiate you in your marketplace. In this course, we will be covering how to build a modern, greenfiel",
+    "add_skills": [
+      "aws_cloud_services"
+    ],
+    "pre_skills": [
+      "cloud_fundamentals",
+      "networking_basics"
+    ],
+    "estimated_hours": 37,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.0584,
+      "data_scientist": 0.0767,
+      "ml_ai_engineer": 0.0843,
+      "data_cloud_engineer": 0.0939,
+      "cyber_security_analyst": 0.0731
+    }
+  },
+  {
+    "id": "crs_495_performing_data_definiti",
+    "name": "Performing Data Definition and Manipulation in SQL",
+    "university": "Coursera Project Network",
+    "difficulty": "Beginner",
+    "rating": 4.7,
+    "url": "https://www.coursera.org/learn/performing-data-definition-and-manipulation-in-sql",
+    "description": "In this 2-hour long project-based course, you will learn how to use SQL data definition statements for various data definition tasks and how to use SQL data manipulation statements for data manipulation tasks such as updating records in a table. In addition, you will learn how to upload a CSV file into a database using PostgreSQL.",
+    "add_skills": [
+      "data_wrangling_pandas",
+      "sql_basics"
+    ],
+    "pre_skills": [
+      "python_basics"
+    ],
+    "estimated_hours": 11,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.1872,
+      "data_scientist": 0.1807,
+      "ml_ai_engineer": 0.1207,
+      "data_cloud_engineer": 0.1272,
+      "cyber_security_analyst": 0.0284
+    }
+  },
+  {
+    "id": "crs_537_cloud_applications",
+    "name": "Cloud Applications",
+    "university": "Georgia Institute of Technology",
+    "difficulty": "Advanced",
+    "rating": 4.0,
+    "url": "https://www.coursera.org/learn/cloud-app",
+    "description": "This course provides an introduction to the development and support for Cloud-native applications, more specifically it delves into best practices of developing applications; migrating on premise applications to the cloud; the basic building blocks and properties expected from Cloud applications. The course also provide highlights of some novel cloud applications, including geo-distributed computations.",
+    "add_skills": [
+      "cloud_fundamentals"
+    ],
+    "pre_skills": [
+      "linux_fundamentals"
+    ],
+    "estimated_hours": 16,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.032,
+      "data_scientist": 0.0476,
+      "ml_ai_engineer": 0.0611,
+      "data_cloud_engineer": 0.0855,
+      "cyber_security_analyst": 0.0732
+    }
+  },
+  {
+    "id": "crs_551_network_security_databas",
+    "name": "Network Security & Database Vulnerabilities",
+    "university": "IBM",
+    "difficulty": "Beginner",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/network-security-database-vulnerabilities",
+    "description": "This course gives you the background needed to understand basic network security.  You will learn the about Local Area Networks, TCP/IP, the OSI Framework and routing basics.  You will learn how networking affects security systems within an organization.  You will learn the network components that guard an organization from cybersecurity attacks.  In addition to networking, you will learn about database vulnerabiliti",
+    "add_skills": [
+      "network_security"
+    ],
+    "pre_skills": [
+      "networking_basics",
+      "security_fundamentals"
+    ],
+    "estimated_hours": 20,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.114,
+      "data_scientist": 0.0908,
+      "ml_ai_engineer": 0.0623,
+      "data_cloud_engineer": 0.2511,
+      "cyber_security_analyst": 0.3565
+    }
+  },
+  {
+    "id": "crs_574_exploratory_data_analysi",
+    "name": "Exploratory Data Analysis",
+    "university": "Johns Hopkins University",
+    "difficulty": "Conversant",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/exploratory-data-analysis",
+    "description": "This course covers the essential exploratory techniques for summarizing data. These techniques are typically applied before formal modeling commences and can help inform the development of more complex statistical models. Exploratory techniques are also important for eliminating or sharpening potential hypotheses about the world that can be addressed by the data. We will cover in detail the plotting systems in R as w",
+    "add_skills": [
+      "exploratory_data_analysis",
+      "data_visualization"
+    ],
+    "pre_skills": [
+      "data_wrangling_pandas",
+      "statistics_probability"
+    ],
+    "estimated_hours": 15,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.252,
+      "data_scientist": 0.2734,
+      "ml_ai_engineer": 0.2078,
+      "data_cloud_engineer": 0.1872,
+      "cyber_security_analyst": 0.0492
+    }
+  },
+  {
+    "id": "crs_597_information_visualizatio",
+    "name": "Information Visualization: Applied Perception",
+    "university": "New York University",
+    "difficulty": "Advanced",
+    "rating": 4.7,
+    "url": "https://www.coursera.org/learn/information-visualization-applied-perception",
+    "description": "This module aims at introducing fundamental concepts of visual perception applied to information visualization. These concepts help the student ideate and evaluate visualization designs in terms of how well they leverage the capabilities of the human perceptual machinery.",
+    "add_skills": [
+      "data_visualization"
+    ],
+    "pre_skills": [
+      "statistics_probability"
+    ],
+    "estimated_hours": 14,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.1314,
+      "data_scientist": 0.1392,
+      "ml_ai_engineer": 0.1144,
+      "data_cloud_engineer": 0.1205,
+      "cyber_security_analyst": 0.0713
+    }
+  },
+  {
+    "id": "crs_622_sequence_models",
+    "name": "Sequence Models",
+    "university": "DeepLearning.AI",
+    "difficulty": "Conversant",
+    "rating": 4.8,
+    "url": "https://www.coursera.org/learn/nlp-sequence-models",
+    "description": "This course will teach you how to build models for natural language, audio, and other sequence data. Thanks to deep learning, sequence algorithms are working far better than just two years ago, and this is enabling numerous exciting applications in speech recognition, music synthesis, chatbots, machine translation, natural language understanding, and many others.   You will: - Understand how to build and train Recurr",
+    "add_skills": [
+      "neural_networks_dl",
+      "nlp_text_mining"
+    ],
+    "pre_skills": [
+      "linear_algebra",
+      "supervised_ml"
+    ],
+    "estimated_hours": 22,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0678,
+      "data_scientist": 0.1238,
+      "ml_ai_engineer": 0.1736,
+      "data_cloud_engineer": 0.0919,
+      "cyber_security_analyst": 0.0416
+    }
+  },
+  {
+    "id": "crs_631_visual_perception_for_se",
+    "name": "Visual Perception for Self-Driving Cars",
+    "university": "University of Toronto",
+    "difficulty": "Beginner",
+    "rating": 4.5,
+    "url": "https://www.coursera.org/learn/visual-perception-self-driving-cars",
+    "description": "Welcome to Visual Perception for Self-Driving Cars, the third course in University of Toronto�s Self-Driving Cars Specialization.  This course will introduce you to the main perception tasks in autonomous driving, static and dynamic object detection, and will survey common computer vision methods for robotic perception.  By the end of this course, you will be able to work with the pinhole camera model, perform intrin",
+    "add_skills": [
+      "computer_vision",
+      "neural_networks_dl"
+    ],
+    "pre_skills": [
+      "linear_algebra",
+      "supervised_ml"
+    ],
+    "estimated_hours": 26,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0565,
+      "data_scientist": 0.0799,
+      "ml_ai_engineer": 0.098,
+      "data_cloud_engineer": 0.0709,
+      "cyber_security_analyst": 0.0507
+    }
+  },
+  {
+    "id": "crs_725_architecting_with_google",
+    "name": "Architecting with Google Kubernetes Engine: Workloads",
+    "university": "Google Cloud",
+    "difficulty": "Intermediate",
+    "rating": 4.7,
+    "url": "https://www.coursera.org/learn/deploying-workloads-google-kubernetes-engine-gke",
+    "description": "In this course, \"Architecting with Google Kubernetes Engine: Workloads,\" you learn about performing Kubernetes operations; creating and managing deployments; the tools of GKE networking; and how to give your Kubernetes workloads persistent storage.  This course is part of a specialization focused on building efficient computing infrastructures using Kubernetes and GKE. The specialization introduces participants to de",
+    "add_skills": [
+      "containers_kubernetes",
+      "cloud_fundamentals"
+    ],
+    "pre_skills": [
+      "linux_fundamentals"
+    ],
+    "estimated_hours": 23,
+    "access_tier": "Sertifikat Menengah",
+    "cost_index": 40,
+    "role_relevance": {
+      "data_analyst": 0.0507,
+      "data_scientist": 0.0616,
+      "ml_ai_engineer": 0.0645,
+      "data_cloud_engineer": 0.0937,
+      "cyber_security_analyst": 0.0922
+    }
+  },
+  {
+    "id": "crs_736_sequence_models_for_time",
+    "name": "Sequence Models for Time Series and Natural Language Processing",
+    "university": "Google Cloud",
+    "difficulty": "Intermediate",
+    "rating": 4.3,
+    "url": "https://www.coursera.org/learn/sequence-models-tensorflow-gcp",
+    "description": "This course is an introduction to sequence models and their applications, including an overview of sequence model architectures and how to handle inputs of variable length.  � Predict future values of a time-series � Classify free form text � Address time-series and text problems with recurrent neural networks � Choose between RNNs/LSTMs and simpler models � Train and reuse word embeddings in text problems  You will ",
+    "add_skills": [
+      "nlp_text_mining"
+    ],
+    "pre_skills": [
+      "neural_networks_dl",
+      "supervised_ml"
+    ],
+    "estimated_hours": 19,
+    "access_tier": "Sertifikat Menengah",
+    "cost_index": 40,
+    "role_relevance": {
+      "data_analyst": 0.072,
+      "data_scientist": 0.1182,
+      "ml_ai_engineer": 0.1615,
+      "data_cloud_engineer": 0.0888,
+      "cyber_security_analyst": 0.0406
+    }
+  },
+  {
+    "id": "crs_74_create_a_database_with_t",
+    "name": "Create a Database with the Modeling Tool in MySQL Workbench",
+    "university": "Coursera Project Network",
+    "difficulty": "Intermediate",
+    "rating": 4.7,
+    "url": "https://www.coursera.org/learn/create-database-with-modeling-tool-mysql-workbench",
+    "description": "In this course you will use the Modeling and Design Tool in MySQL Workbench to design and create a multiple-table relational database. As a DBMS (database management system), MySQL is used by many organizations for managing a variety of types and sizes of databases. MySQL Workbench acts as an integrated development environment allowing users to work with relational databases using a visual user interface rather than ",
+    "add_skills": [
+      "relational_databases"
+    ],
+    "pre_skills": [
+      "sql_basics"
+    ],
+    "estimated_hours": 21,
+    "access_tier": "Sertifikat Menengah",
+    "cost_index": 40,
+    "role_relevance": {
+      "data_analyst": 0.1085,
+      "data_scientist": 0.087,
+      "ml_ai_engineer": 0.0729,
+      "data_cloud_engineer": 0.0792,
+      "cyber_security_analyst": 0.0494
+    }
+  },
+  {
+    "id": "crs_796_docker_essentials_buildi",
+    "name": "Docker Essentials & Building a Containerized Web Application",
+    "university": "Coursera Project Network",
+    "difficulty": "Beginner",
+    "rating": 4.8,
+    "url": "https://www.coursera.org/learn/docker-container-essentials-web-app",
+    "description": "This is a 2-hour long project-based course and the most comprehensive one about Docker Containers. By the end of this project, you will have packaged, built, and deployed a static web application using Docker. Along the way, you will also learn the essential concepts and commands about Docker containers. Apart from demystifying the Docker landscape, it'll prepare you with hands-on experience for building and containe",
+    "add_skills": [
+      "containers_kubernetes"
+    ],
+    "pre_skills": [
+      "cloud_fundamentals",
+      "linux_fundamentals"
+    ],
+    "estimated_hours": 20,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0494,
+      "data_scientist": 0.064,
+      "ml_ai_engineer": 0.0664,
+      "data_cloud_engineer": 0.0727,
+      "cyber_security_analyst": 0.0634
+    }
+  },
+  {
+    "id": "crs_803_machine_learning_algorit",
+    "name": "Machine Learning Algorithms: Supervised Learning Tip to Tail",
+    "university": "Alberta Machine Intelligence Institute",
+    "difficulty": "Intermediate",
+    "rating": 4.7,
+    "url": "https://www.coursera.org/learn/machine-learning-classification-algorithms",
+    "description": "This course takes you from understanding the fundamentals of a machine learning project. Learners will understand and implement supervised learning techniques on real case studies to analyze business case scenarios where decision trees, k-nearest neighbours and support vector machines are optimally used. Learners will also gain skills to contrast the practical consequences of different data preparation steps and desc",
+    "add_skills": [
+      "supervised_ml"
+    ],
+    "pre_skills": [
+      "data_wrangling_pandas",
+      "statistics_probability"
+    ],
+    "estimated_hours": 22,
+    "access_tier": "Sertifikat Menengah",
+    "cost_index": 40,
+    "role_relevance": {
+      "data_analyst": 0.0788,
+      "data_scientist": 0.1628,
+      "ml_ai_engineer": 0.2212,
+      "data_cloud_engineer": 0.1063,
+      "cyber_security_analyst": 0.0365
+    }
+  },
+  {
+    "id": "crs_817_security_operations_and_",
+    "name": "Security Operations and Administration",
+    "university": "(ISC)�",
+    "difficulty": "Advanced",
+    "rating": 4.7,
+    "url": "https://www.coursera.org/learn/security-operations-administration-sscp",
+    "description": "Security operations and administration is the task of identifying an organization's information assets and the documentation needed for policy implementation, standards, procedures, and guidelines to ensure confidentiality, integrity, and availability. You will understand the process necessary for working with management and information owners, custodians, and users so that proper data classifications are defined. Th",
+    "add_skills": [
+      "incident_response_siem"
+    ],
+    "pre_skills": [
+      "linux_fundamentals",
+      "network_security"
+    ],
+    "estimated_hours": 37,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.1137,
+      "data_scientist": 0.09,
+      "ml_ai_engineer": 0.0557,
+      "data_cloud_engineer": 0.312,
+      "cyber_security_analyst": 0.4911
+    }
+  },
+  {
+    "id": "crs_825_image_understanding_with",
+    "name": "Image Understanding with TensorFlow on GCP",
+    "university": "Google Cloud",
+    "difficulty": "Advanced",
+    "rating": 4.6,
+    "url": "https://www.coursera.org/learn/image-understanding-tensorflow-gcp",
+    "description": "This is the third course of the Advanced Machine Learning on GCP specialization. In this course, We will take a look at different strategies for building an image classifier using convolutional neural networks. We'll improve the model's accuracy with augmentation, feature extraction, and fine-tuning hyperparameters while trying to avoid overfitting our data. We will also look at practical issues that arise, for examp",
+    "add_skills": [
+      "computer_vision",
+      "supervised_ml"
+    ],
+    "pre_skills": [
+      "data_wrangling_pandas",
+      "neural_networks_dl",
+      "statistics_probability"
+    ],
+    "estimated_hours": 22,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.1064,
+      "data_scientist": 0.1736,
+      "ml_ai_engineer": 0.2188,
+      "data_cloud_engineer": 0.1274,
+      "cyber_security_analyst": 0.0471
+    }
+  },
+  {
+    "id": "crs_831_introduction_to_computer",
+    "name": "Introduction to Computer Vision with Watson and OpenCV",
+    "university": "IBM",
+    "difficulty": "Beginner",
+    "rating": 4.2,
+    "url": "https://www.coursera.org/learn/introduction-computer-vision-watson-opencv",
+    "description": "Computer Vision is one of the most exciting fields in Machine Learning and AI. It has applications in many industries such as self-driving cars, robotics, augmented reality, face detection in law enforcement agencies. In this beginner-friendly course you will understand about computer vision, and will learn about its various applications across many industries.  As part of this course you will utilize Python, Watson ",
+    "add_skills": [
+      "computer_vision"
+    ],
+    "pre_skills": [
+      "neural_networks_dl"
+    ],
+    "estimated_hours": 22,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0636,
+      "data_scientist": 0.1171,
+      "ml_ai_engineer": 0.1694,
+      "data_cloud_engineer": 0.0964,
+      "cyber_security_analyst": 0.0529
+    }
+  },
+  {
+    "id": "crs_835_the_unix_workbench",
+    "name": "The Unix Workbench",
+    "university": "Johns Hopkins University",
+    "difficulty": "Intermediate",
+    "rating": 4.7,
+    "url": "https://www.coursera.org/learn/unix",
+    "description": "Unix forms a foundation that is often very helpful for accomplishing other goals you might have for you and your computer, whether that goal is running a business, writing a book, curing disease, or creating the next great app. The means to these goals are sometimes carried out by writing software. Software can�t be mined out of the ground, nor can software seeds be planted in spring to harvest by autumn. Software is",
+    "add_skills": [
+      "linux_fundamentals"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 35,
+    "access_tier": "Sertifikat Menengah",
+    "cost_index": 40,
+    "role_relevance": {
+      "data_analyst": 0.0495,
+      "data_scientist": 0.0741,
+      "ml_ai_engineer": 0.0746,
+      "data_cloud_engineer": 0.0719,
+      "cyber_security_analyst": 0.0492
+    }
+  },
+  {
+    "id": "crs_884_performing_data_aggregat",
+    "name": "Performing Data Aggregation using SQL Aggregate Functions",
+    "university": "Coursera Project Network",
+    "difficulty": "Intermediate",
+    "rating": 4.8,
+    "url": "https://www.coursera.org/learn/performing-data-aggregation-using-sql-aggregate-functions",
+    "description": "In this 2-hour long project-based course, you will learn how to retrieve data from tables in a database using SQL SELECT statement with SQL Aggregate functions. The aggregate functions we will consider in this project are COUNT, SUM, MIN, MAX and AVG. Aggregate functions are used to summarize data from rows of a table into a single value. In addition, you will learn how to set conditions on the output of an aggregate",
+    "add_skills": [
+      "sql_basics"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 25,
+    "access_tier": "Sertifikat Menengah",
+    "cost_index": 40,
+    "role_relevance": {
+      "data_analyst": 0.189,
+      "data_scientist": 0.1705,
+      "ml_ai_engineer": 0.1101,
+      "data_cloud_engineer": 0.1325,
+      "cyber_security_analyst": 0.0432
+    }
+  },
+  {
+    "id": "crs_896_customer_centric_it_stra",
+    "name": "Customer-Centric IT Strategy",
+    "university": "University of Virginia",
+    "difficulty": "Intermediate",
+    "rating": 4.5,
+    "url": "https://www.coursera.org/learn/uva-darden-customer-centric-it-strategy",
+    "description": "Now more than ever, corporations are investing heavily in IT. The quality of these investments affect the daily work of millions, yet it�s not uncommon to see industry surveys where the failure rates for IT projects is over 50%. It�s possible to do better and it�s possible to do so consistently. In this two-week course, we�ll step through major challenges within corporate IT and how to address them with the disciplin",
+    "add_skills": [
+      "spreadsheet_excel"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 24,
+    "access_tier": "Sertifikat Menengah",
+    "cost_index": 40,
+    "role_relevance": {
+      "data_analyst": 0.1179,
+      "data_scientist": 0.1189,
+      "ml_ai_engineer": 0.104,
+      "data_cloud_engineer": 0.128,
+      "cyber_security_analyst": 0.1066
+    }
+  },
+  {
+    "id": "crs_897_neural_networks_and_deep",
+    "name": "Neural Networks and Deep Learning",
+    "university": "DeepLearning.AI",
+    "difficulty": "Beginner",
+    "rating": 4.9,
+    "url": "https://www.coursera.org/learn/neural-networks-deep-learning",
+    "description": "If you want to break into cutting-edge AI, this course will help you do so. Deep learning engineers are highly sought after, and mastering deep learning will give you numerous new career opportunities. Deep learning is also a new \"superpower\" that will let you build AI systems that just weren't possible a few years ago.   In this course, you will learn the foundations of deep learning. When you finish this class, you",
+    "add_skills": [
+      "neural_networks_dl"
+    ],
+    "pre_skills": [
+      "linear_algebra",
+      "supervised_ml"
+    ],
+    "estimated_hours": 24,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.0604,
+      "data_scientist": 0.1098,
+      "ml_ai_engineer": 0.1697,
+      "data_cloud_engineer": 0.0897,
+      "cyber_security_analyst": 0.0494
+    }
+  },
+  {
+    "id": "crs_919_information_visualizatio",
+    "name": "Information Visualization: Advanced Techniques",
+    "university": "New York University",
+    "difficulty": "Advanced",
+    "rating": 4.8,
+    "url": "https://www.coursera.org/learn/information-visualization-Advanced-techniques",
+    "description": "This course aims to introduce learners to Advanced visualization techniques beyond the basic charts covered in Information Visualization: Fundamentals. These techniques are organized around data types to cover advance methods for: temporal and spatial data, networks and trees and textual data. In this module we also teach learners how to develop innovative techniques in D3.js.  Learning Goals Goal: Analyze the design",
+    "add_skills": [
+      "data_visualization"
+    ],
+    "pre_skills": [
+      "statistics_probability"
+    ],
+    "estimated_hours": 24,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.1669,
+      "data_scientist": 0.184,
+      "ml_ai_engineer": 0.1579,
+      "data_cloud_engineer": 0.1417,
+      "cyber_security_analyst": 0.0629
+    }
+  },
+  {
+    "id": "crs_945_introduction_to_data_sci",
+    "name": "Introduction to Data Science in Python",
+    "university": "University of Michigan",
+    "difficulty": "Advanced",
+    "rating": 4.3,
+    "url": "https://www.coursera.org/learn/python-data-analysis",
+    "description": "This course will introduce the learner to the basics of the python programming environment, including fundamental python programming techniques such as lambdas, reading and manipulating csv files, and the numpy library. The course will introduce data manipulation and cleaning techniques using the popular python pandas data science library and introduce the abstraction of the Series and DataFrame as the central data s",
+    "add_skills": [
+      "data_wrangling_pandas",
+      "python_basics"
+    ],
+    "pre_skills": [],
+    "estimated_hours": 25,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.2159,
+      "data_scientist": 0.2595,
+      "ml_ai_engineer": 0.2128,
+      "data_cloud_engineer": 0.1693,
+      "cyber_security_analyst": 0.0403
+    }
+  },
+  {
+    "id": "crs_950_cybersecurity_roles_proc",
+    "name": "Cybersecurity Roles, Processes & Operating System Security",
+    "university": "IBM",
+    "difficulty": "Beginner",
+    "rating": 4.5,
+    "url": "https://www.coursera.org/learn/cybersecurity-roles-processes-operating-system-security",
+    "description": "This course gives you the background needed to understand basic Cybersecurity  around people. process and technology.  You will learn:  ?\\t Understand the key cybersecurity roles within an Organization.  ?\\t List key cybersecurity processes and an example of each process. ?\\t Describe the architecture, file systems, and basic commands for multiple operating systems including Windows, Mac/OS, Linux and Mobile. ?\\t Und",
+    "add_skills": [
+      "security_fundamentals",
+      "risk_compliance"
+    ],
+    "pre_skills": [
+      "networking_basics"
+    ],
+    "estimated_hours": 22,
+    "access_tier": "Gratis (Audit)",
+    "cost_index": 0,
+    "role_relevance": {
+      "data_analyst": 0.071,
+      "data_scientist": 0.0627,
+      "ml_ai_engineer": 0.0475,
+      "data_cloud_engineer": 0.216,
+      "cyber_security_analyst": 0.3294
+    }
+  },
+  {
+    "id": "crs_982_cloud_computing_applicat",
+    "name": "Cloud Computing Applications, Part 1: Cloud Systems and Infrastructure",
+    "university": "University of Illinois at Urbana-Champaign",
+    "difficulty": "Advanced",
+    "rating": 4.1,
+    "url": "https://www.coursera.org/learn/cloud-applications-part1",
+    "description": "Welcome to the Cloud Computing Applications course, the first part of a two-course series designed to give you a comprehensive view on the world of Cloud Computing and Big Data!   In this first course we cover a multitude of technologies that comprise the modern concept of cloud computing. Cloud computing is an information technology revolution that has just started to impact many enterprise computing systems in majo",
+    "add_skills": [
+      "cloud_fundamentals"
+    ],
+    "pre_skills": [
+      "linux_fundamentals"
+    ],
+    "estimated_hours": 37,
+    "access_tier": "Spesialisasi Lanjutan",
+    "cost_index": 60,
+    "role_relevance": {
+      "data_analyst": 0.0694,
+      "data_scientist": 0.0834,
+      "ml_ai_engineer": 0.0921,
+      "data_cloud_engineer": 0.124,
+      "cyber_security_analyst": 0.1104
+    }
+  }
+]
