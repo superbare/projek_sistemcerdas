@@ -1,5 +1,6 @@
 """Centralized UI strings for SkillPath so wording revisions require no search-logic edits."""
 
+# Kumpulan seluruh teks label dan pesan antarmuka agar mudah direvisi tanpa menyentuh logika AI.
 APP_TITLE = "SkillPath"
 APP_SUBTITLE = "Perencana jalur belajar dan transisi karir berbasis State-Space Graph Search (A* dan Beam Search)."
 
@@ -14,6 +15,7 @@ LABEL_MAX_COURSE_HOURS = "Batas Maksimal Durasi per Modul (Jam)"
 LABEL_BEAM_WIDTH = "Lebar Berkas Beam Search (beta)"
 CTA_RUN_SEARCH = "Susun Jalur Belajar"
 
+# Pilihan profil awal cepat untuk mempercepat simulasi dan demo di depan dosen.
 PRESET_PROFILES = {
     "Kustom (Pilih Manual)": [],
     "Pemula Nol (Belum Ada Skill)": [],
@@ -22,6 +24,7 @@ PRESET_PROFILES = {
     "Dasar Jaringan & Linux": ["linux_fundamentals", "networking_basics"],
 }
 
+# Label tampilan untuk ketiga fungsi biaya langkah pada dropdown mode optimasi.
 MODE_LABELS = {
     "fastest": "Jalur Tercepat (Minim Jam Belajar)",
     "cheapest": "Jalur Termurah (Minim Biaya Modul)",

@@ -18,6 +18,7 @@ def kb() -> KnowledgeBase:
     return KnowledgeBase(ROOT / "data" / "processed")
 
 
+# Uji 1: memastikan graf taksonomi skill bebas siklus (valid DAG) dan jumlah data sesuai.
 def test_skill_taxonomy_is_valid_dag(kb: KnowledgeBase) -> None:
     dag = kb.build_skill_dag()
     assert nx.is_directed_acyclic_graph(dag)
@@ -26,6 +27,7 @@ def test_skill_taxonomy_is_valid_dag(kb: KnowledgeBase) -> None:
     assert len(kb.role_list) == 5
 
 
+# Uji 2: membuktikan biaya A* selalu sama optimal dengan Dijkstra dan h(n) <= h*(n) di 15 skenario.
 @pytest.mark.parametrize("role_id", [
     "data_analyst",
     "data_scientist",
@@ -62,6 +64,7 @@ def test_astar_matches_dijkstra_optimality_and_respects_preconditions(
     assert target.issubset(known)
 
 
+# Uji 3: memastikan Beam Search dan BFS tetap menghasilkan jalur yang memenuhi semua skill target.
 def test_beam_search_and_bfs_validity(kb: KnowledgeBase) -> None:
     role = kb.roles["data_analyst"]
     target = set(role.target_skills)
@@ -76,6 +79,7 @@ def test_beam_search_and_bfs_validity(kb: KnowledgeBase) -> None:
     assert target.issubset(set(bfs.steps[-1].cumulative_skills))
 
 
+# Uji 4: skenario tepi saat keahlian awal pengguna sudah mencakup seluruh target profesi.
 def test_already_satisfied_edge_case(kb: KnowledgeBase) -> None:
     role = kb.roles["data_analyst"]
     target = set(role.target_skills)
@@ -88,6 +92,7 @@ def test_already_satisfied_edge_case(kb: KnowledgeBase) -> None:
     assert res.total_cost == 0.0
 
 
+# Uji 5: skenario tepi saat filter terlalu ketat sehingga sistem wajib menamai bottleneck skill.
 def test_infeasible_constraint_detects_bottlenecks(kb: KnowledgeBase) -> None:
     role = kb.roles["ml_ai_engineer"]
     target = set(role.target_skills)
@@ -98,6 +103,7 @@ def test_infeasible_constraint_detects_bottlenecks(kb: KnowledgeBase) -> None:
     assert len(res.bottleneck_skills) > 0
 
 
+# Uji 6: memastikan batas aman ekspansi BFS menghentikan pencarian tanpa membuat aplikasi hang.
 def test_bfs_safety_cap_prevents_hang(kb: KnowledgeBase) -> None:
     role = kb.roles["ml_ai_engineer"]
     target = set(role.target_skills)

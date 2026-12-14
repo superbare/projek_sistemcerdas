@@ -8,6 +8,7 @@ from core.heuristics import CompiledCourse, CompiledSearchProblem, _popcount, ad
 from core.models import Course, SearchResult, SearchStep, TraceEntry
 
 
+# Menyusun ulang urutan modul dari node tujuan kembali ke node awal memakai peta parent.
 def _reconstruct_steps(
     parent_map: Dict[int, Optional[Tuple[int, CompiledCourse, float, float, float]]],
     goal_mask: int,
@@ -99,6 +100,7 @@ def _finalize_result(
     )
 
 
+# Mengumpulkan skill prasyarat yang relevan ke target agar pencarian fokus pada jalur yang berguna.
 def _relevant_skill_cone(
     kb: KnowledgeBase, target_skills: Set[str]
 ) -> Set[str]:
@@ -139,6 +141,7 @@ def _prepare_problem(
     return problem, initial_mask, target_mask
 
 
+# Mesin utama A* Search (use_heuristic=True) sekaligus Dijkstra/UCS (use_heuristic=False).
 def run_best_first_search(
     kb: KnowledgeBase,
     initial_skills: Set[str],
@@ -187,6 +190,7 @@ def run_best_first_search(
             bottleneck_skills=blockers,
         )
 
+    # Antrean prioritas (min-heap) mengurutkan node berdasarkan nilai f(n) = g(n) + h(n) terkecil.
     tie = 0
     frontier: List[Tuple[float, float, int, float, int]] = [(h0, h0, tie, 0.0, initial_mask)]
     best_g: Dict[int, float] = {initial_mask: 0.0}
@@ -294,6 +298,7 @@ def run_best_first_search(
     )
 
 
+# Pembanding Uninformed BFS: mencari jumlah modul paling sedikit tanpa membaca bobot jam/biaya.
 def run_bfs(
     kb: KnowledgeBase,
     initial_skills: Set[str],
@@ -417,6 +422,7 @@ def run_bfs(
     )
 
 
+# Beam Search: pencarian heuristik hemat memori yang menyimpan beta kandidat terbaik per kedalaman.
 def run_beam_search(
     kb: KnowledgeBase,
     initial_skills: Set[str],

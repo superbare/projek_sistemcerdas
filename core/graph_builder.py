@@ -7,6 +7,7 @@ import networkx as nx
 from core.models import Course, RoleTarget, Skill
 
 
+# Memuat seluruh data JSON hasil kurasi (skill, kursus, dan target profesi) ke memori.
 class KnowledgeBase:
     """In-memory repository of curated skills, courses, and target career roles."""
 
@@ -38,6 +39,7 @@ class KnowledgeBase:
             self.roles[role.id] = role
             self.role_list.append(role)
 
+    # Membentuk graf berarah prasyarat skill menggunakan NetworkX untuk validasi DAG dan visualisasi.
     def build_skill_dag(self) -> nx.DiGraph:
         graph = nx.DiGraph()
         for skill in self.skill_list:
@@ -46,6 +48,7 @@ class KnowledgeBase:
                 graph.add_edge(pre, skill.id)
         return graph
 
+    # Menyaring katalog kursus sesuai batasan pengguna (gratis saja, batas jam, dan rating minimal).
     def filter_courses(
         self,
         free_only: bool = False,
@@ -63,6 +66,7 @@ class KnowledgeBase:
             filtered.append(c)
         return filtered
 
+    # Menghitung himpunan maksimal skill yang bisa dicapai dari profil awal dengan kursus tersisa.
     def compute_reachable_skills(
         self, initial_skills: Set[str], courses: List[Course]
     ) -> Set[str]:
@@ -79,6 +83,7 @@ class KnowledgeBase:
                         changed = True
         return known
 
+    # Melacak mundur prasyarat yang terblokir untuk menamai bottleneck skill saat jalur tidak ditemukan.
     def diagnose_bottlenecks(
         self,
         initial_skills: Set[str],

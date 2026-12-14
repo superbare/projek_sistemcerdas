@@ -11,6 +11,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 
+# Pemetaan deterministik tingkat kesulitan ke tambahan jam belajar dan indeks biaya (0/40/60).
 DIFFICULTY_OFFSET_HOURS: Dict[str, int] = {
     "Beginner": 0,
     "Conversant": 1,
@@ -26,6 +27,7 @@ DIFFICULTY_COST: Dict[str, Tuple[str, int]] = {
 }
 
 
+# Daftar 31 keahlian kanonik beserta prasyaratnya yang membentuk struktur graf DAG.
 SKILL_DEFINITIONS: List[Dict] = [
     {
         "id": "python_basics",
@@ -278,6 +280,7 @@ SKILL_DEFINITIONS: List[Dict] = [
 ]
 
 
+# Definisi 5 target profesi beserta kompetensi inti yang dicocokkan dengan data lowongan kerja.
 ROLE_DEFINITIONS: List[Dict] = [
     {
         "id": "data_analyst",
@@ -390,6 +393,7 @@ def _slugify(text: str) -> str:
     return cleaned[:48]
 
 
+# Menghitung estimasi jam belajar dari panjang deskripsi silabus asli dan tingkat kesulitan.
 def _estimate_hours(difficulty: str, description: str) -> int:
     offset = DIFFICULTY_OFFSET_HOURS[difficulty]
     word_count = len(str(description).split())
@@ -397,6 +401,7 @@ def _estimate_hours(difficulty: str, description: str) -> int:
     return 6 + scope_hours + offset
 
 
+# Memastikan graf prasyarat skill bebas siklus menggunakan NetworkX sebelum dipakai mencari jalur.
 def _verify_skill_dag(skills: List[Dict]) -> None:
     graph = nx.DiGraph()
     skill_ids = {s["id"] for s in skills}
@@ -434,6 +439,7 @@ def _compute_role_corpora(jobs_df: pd.DataFrame) -> Dict[str, str]:
     return corpora
 
 
+# Pipeline utama: membersihkan CSV Kaggle, menghitung TF-IDF Scikit-learn, dan menyimpan 3 JSON ke data/processed/.
 def build_knowledge_base(raw_dir: Path, out_dir: Path, max_courses_per_skill: int = 6) -> Dict:
     _verify_skill_dag(SKILL_DEFINITIONS)
 

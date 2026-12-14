@@ -24,6 +24,7 @@ st.set_page_config(
 )
 
 
+# Menyuntikkan gaya CSS sesuai spesifikasi DESIGN.md (palet, tipografi, border datar, responsif mobile).
 def _inject_design_styles() -> None:
     st.markdown(
         """
@@ -176,6 +177,7 @@ def _inject_design_styles() -> None:
     )
 
 
+# Menyimpan objek KnowledgeBase di cache agar JSON tidak dibaca ulang setiap kali slider digeser.
 @st.cache_resource
 def load_kb() -> KnowledgeBase:
     return KnowledgeBase(DATA_DIR)
@@ -198,6 +200,7 @@ def _on_preset_change() -> None:
         )
 
 
+# Menyusun teks rencana belajar dalam format Markdown untuk fitur unduh.
 def _format_markdown_plan(
     role_name: str,
     mode_label: str,
@@ -227,6 +230,7 @@ def _format_markdown_plan(
     return "\n".join(lines)
 
 
+# Menyusun tabel jadwal belajar dalam format CSV untuk fitur unduh.
 def _format_csv_plan(res: SearchResult, kb: KnowledgeBase) -> str:
     rows = []
     for step in res.steps:
@@ -252,6 +256,7 @@ def _format_csv_plan(res: SearchResult, kb: KnowledgeBase) -> str:
     return buf.getvalue()
 
 
+# Membuat kode DOT Graphviz untuk menggambar graf DAG prasyarat pada Tab 2.
 def _build_dag_dot(
     kb: KnowledgeBase,
     initial_skills: Set[str],
@@ -309,6 +314,7 @@ def _build_dag_dot(
     return "\n".join(dot_lines)
 
 
+# Menampilkan layar awal (Empty State) sebelum pengguna menekan tombol pencarian.
 def _render_empty_state(kb: KnowledgeBase) -> None:
     st.markdown(
         f"""
@@ -341,6 +347,7 @@ def _render_empty_state(kb: KnowledgeBase) -> None:
     st.caption(ui_copy.DATA_SOURCE_NOTE)
 
 
+# Menampilkan daftar modul berurutan beserta skor g(n), h(n), f(n), dan expander detail silabus.
 def _render_step_cards(
     res: SearchResult, kb: KnowledgeBase, target_skills: Set[str], role_id: str
 ) -> None:
@@ -388,6 +395,7 @@ def _render_step_cards(
             st.write(f"**Tautan resmi Coursera:** [{c.url}]({c.url})")
 
 
+# Alur utama aplikasi Streamlit: sidebar input, eksekusi 4 algoritma, penanganan error, dan 3 tab hasil.
 def main() -> None:
     _inject_design_styles()
     kb = load_kb()

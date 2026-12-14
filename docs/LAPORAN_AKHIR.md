@@ -147,8 +147,17 @@ Antarmuka Streamlit (`app.py`) dirancang berdasarkan `DESIGN.md` dengan rasio ko
 ---
 
 ## Daftar Pustaka
-1. Asimov Institute. *The Neural Network Zoo*. Diakses dari `https://www.asimovinstitute.org/neural-network-zoo`
-2. Pedregosa, F., dkk. *Scikit-learn: Machine Learning in Python (TfidfVectorizer & Cosine Similarity)*. Diakses dari `https://scikit-learn.org/stable/`
-3. Kaggle & Repositori Sumber Terbuka. *Coursera Course Dataset* (`coursera_courses.csv`) dan *Data Science & Cyber Security Job Postings* (`data_science_jobs.csv`). Diakses melalui `https://www.kaggle.com/`
-4. Medium Engineering Publications. *Graph Search, A\* Pathfinding, and NetworkX DAG Modeling in Python*. Diakses dari `https://medium.com/`
-5. Streamlit Inc. *Streamlit Documentation & Community Cloud Deployment*. Diakses dari `https://streamlit.io/`
+
+1. Ananda Analytics. *Data Science & Cyber Security Job Postings (`data_science_jobs.csv`)*. Tersedia di: https://github.com/ananda-analytics/job-posting-analysis/blob/main/data_science_jobs.csv
+2. Asimov Institute. *The Neural Network Zoo*. Tersedia di: https://www.asimovinstitute.org/neural-network-zoo/
+3. Hart, P. E., Nilsson, N. J., & Raphael, B. (1968). A Formal Basis for the Heuristic Determination of Minimum Cost Paths. *IEEE Transactions on Systems Science and Cybernetics*, 4(2), 100-107. Tersedia di: https://ieeexplore.ieee.org/document/4082128
+4. Kaggle. *Portal Dataset Terbuka (Coursera Course Dataset & Data Science Job Postings)*. Tersedia di: https://www.kaggle.com/
+5. MainakRepositor. *Datasets Mirror (`Coursera.csv`)*. Tersedia di: https://github.com/MainakRepositor/Datasets/blob/master/Coursera.csv
+6. Medium. *Publikasi Teknis Algoritma A\* Pathfinding dan Pemodelan Graf Python*. Tersedia di: https://medium.com/
+7. NetworkX Developers. *Directed Acyclic Graphs (DAG) Reference*. Tersedia di: https://networkx.org/documentation/stable/reference/algorithms/dag.html
+8. Pedregosa, F., Varoquaux, G., Gramfort, A., dkk. (2011). Scikit-learn: Machine Learning in Python. *Journal of Machine Learning Research*, 12, 2825-2830. Tersedia di: https://www.jmlr.org/papers/v12/pedregosa11a.html
+9. Python Software Foundation. *heapq: Heap Queue Algorithm Documentation*. Tersedia di: https://docs.python.org/3/library/heapq.html
+10. Scikit-learn Developers. *Cosine Similarity API Reference*. Tersedia di: https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html
+11. Scikit-learn Developers. *TfidfVectorizer API Reference*. Tersedia di: https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html
+12. SkillPath Project Repository. *Kode Sumber, Notebook, Pengujian, dan Dokumentasi*. Tersedia di: https://github.com/superbare/projek_sistemcerdas
+13. Streamlit Inc. *Streamlit Official Documentation*. Tersedia di: https://docs.streamlit.io/

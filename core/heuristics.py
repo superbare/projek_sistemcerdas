@@ -7,6 +7,7 @@ from core.models import Course
 OPTIMIZATION_MODES = ("fastest", "cheapest", "highest_readiness")
 
 
+# Menghitung biaya langkah c(m) sesuai mode optimasi; nilainya wajib > 0 agar bebas siklus nol.
 def compute_step_cost(course: Course, mode: str, role_id: str) -> float:
     """Return a strictly positive step cost so search graphs remain cycle-safe."""
     if mode == "fastest":
@@ -28,6 +29,7 @@ class CompiledCourse:
     step_cost: float
 
 
+# Mengonversi skill menjadi integer bitmask 31-bit agar operasi prasyarat dan transisi berjalan O(1).
 class CompiledSearchProblem:
     """Bitmask-compiled state space for fast, deterministic graph search."""
 
@@ -92,6 +94,7 @@ def _popcount(mask: int) -> int:
     return bin(mask).count("1")
 
 
+# Fungsi heuristik admissible h(s): mengambil nilai terbesar antara Max-Cost dan Fractional Set-Cover.
 def admissible_heuristic(
     state_mask: int,
     target_mask: int,

@@ -8,6 +8,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 
+# Uji UI 1: memastikan halaman awal (Empty State) memuat 3 metrik dataset tanpa error.
 def test_app_initial_empty_state_and_reset() -> None:
     at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=15)
     at.run()
@@ -18,6 +19,7 @@ def test_app_initial_empty_state_and_reset() -> None:
     assert [m.value for m in at.metric] == ["31", "171", "270"]
 
 
+# Uji UI 2: mengklik tombol pencarian lalu memastikan 4 metrik, 3 tab, dan 2 tombol unduh tampil.
 def test_app_happy_path_search_and_tabs() -> None:
     at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=20)
     at.run()
@@ -35,6 +37,7 @@ def test_app_happy_path_search_and_tabs() -> None:
     assert len(at.get("download_button")) == 2
 
 
+# Uji UI 3: memastikan filter ekstrem memunculkan pesan bottleneck dan tombol Reset memulihkan layar awal.
 def test_app_already_satisfied_and_infeasible_edge_cases() -> None:
     at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=20)
     at.run()
@@ -56,6 +59,7 @@ def test_app_already_satisfied_and_infeasible_edge_cases() -> None:
     assert len(at.metric) == 3
 
 
+# Uji UI 4: memastikan pesan konfirmasi tampil jika seluruh kompetensi target sudah dikuasai.
 def test_app_already_satisfied_ui_state() -> None:
     at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=20)
     at.run()

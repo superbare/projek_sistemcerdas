@@ -2,6 +2,7 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Optional
 
 
+# Representasi satu simpul keahlian kanonik beserta daftar prasyaratnya dalam graf DAG.
 @dataclass(frozen=True)
 class Skill:
     id: str
@@ -12,6 +13,7 @@ class Skill:
     prerequisites: List[str]
 
 
+# Representasi satu modul kursus Coursera yang menjadi aksi transisi di ruang pencarian.
 @dataclass(frozen=True)
 class Course:
     id: str
@@ -29,6 +31,7 @@ class Course:
     role_relevance: Dict[str, float]
 
 
+# Representasi target profesi beserta daftar keahlian inti yang wajib dikuasai.
 @dataclass(frozen=True)
 class RoleTarget:
     id: str
@@ -40,6 +43,7 @@ class RoleTarget:
     skill_weights: Dict[str, float]
 
 
+# Satu langkah modul pada jalur hasil pencarian beserta nilai g(n), h(n), dan f(n).
 @dataclass
 class SearchStep:
     step_number: int
@@ -52,6 +56,7 @@ class SearchStep:
     cumulative_skills: List[str]
 
 
+# Catatan satu iterasi ekspansi node untuk ditampilkan pada tabel inspeksi A*.
 @dataclass
 class TraceEntry:
     iteration: int
@@ -64,6 +69,7 @@ class TraceEntry:
     remaining_target_count: int
 
 
+# Paket keluaran lengkap dari satu eksekusi algoritma pencarian (dipakai UI dan benchmark).
 @dataclass
 class SearchResult:
     algorithm: str
