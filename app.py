@@ -1,24 +1,24 @@
 from io import StringIO
-import math
 from pathlib import Path
-from typing import Dict, List, Set
+from typing import Dict, List
 
 import altair as alt
 import pandas as pd
 import streamlit as st
 
-from core.graph_builder import KnowledgeBase
-from core.heuristics import OPTIMIZATION_MODES
-from core.models import SearchResult
-from core.search_engine import run_beam_search, run_best_first_search, run_bfs
 from core import ui_copy
+from core.course_recommender import CourseRecommender
+from core.ml_models import PredictionResult, RecommendedCourse
+from core.ml_pipeline import CareerPredictor
 
 
 ROOT_DIR = Path(__file__).resolve().parent
-DATA_DIR = ROOT_DIR / "data" / "processed"
+DATA_PROCESSED_DIR = ROOT_DIR / "data" / "processed"
+RAW_CAREER_CSV = ROOT_DIR / "data" / "raw" / "career_recommendation.csv"
+RAW_COURSERA_CSV = ROOT_DIR / "data" / "raw" / "coursera_courses.csv"
 
 st.set_page_config(
-    page_title="SkillPath | State-Space Curriculum Search",
+    page_title="SkillPath | Prediksi Karir Berbasis Machine Learning",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -96,6 +96,9 @@ def _inject_design_styles() -> None:
             padding: 0.25rem 0.55rem;
             flex-shrink: 0;
         }
+        .sp-step-idx-accent {
+            background-color: #B45309;
+        }
         .sp-step-title {
             font-weight: 600;
             font-size: 1.03rem;
@@ -125,6 +128,12 @@ def _inject_design_styles() -> None:
             font-weight: 500;
             margin-right: 0.35rem;
             margin-top: 0.45rem;
+        }
+        .sp-tag-match {
+            background-color: #FFFFFF;
+            border-color: #164E63;
+            color: #164E63;
+            font-weight: 600;
         }
         .sp-tag-target {
             border-color: #92400E;
@@ -177,139 +186,115 @@ def _inject_design_styles() -> None:
 
 
 @st.cache_resource
-def load_kb() -> KnowledgeBase:
-    return KnowledgeBase(DATA_DIR)
+def load_predictor() -> CareerPredictor:
+    return CareerPredictor(
+        raw_csv_path=RAW_CAREER_CSV,
+        processed_dir=DATA_PROCESSED_DIR,
+    )
 
 
-def _init_session_state(kb: KnowledgeBase) -> None:
-    if "has_searched" not in st.session_state:
-        st.session_state.has_searched = False
-    if "selected_initial_skills" not in st.session_state:
-        st.session_state.selected_initial_skills = []
+@st.cache_resource
+def load_recommender() -> CourseRecommender:
+    return CourseRecommender(
+        raw_coursera_csv=RAW_COURSERA_CSV,
+        processed_dir=DATA_PROCESSED_DIR,
+    )
+
+
+def _init_session_state() -> None:
+    if "has_predicted" not in st.session_state:
+        st.session_state.has_predicted = False
     if "preset_choice" not in st.session_state:
         st.session_state.preset_choice = "Kustom (Pilih Manual)"
+    if "input_age" not in st.session_state:
+        st.session_state.input_age = 26
+    if "input_education" not in st.session_state:
+        st.session_state.input_education = "Bachelor's"
+    if "input_skills" not in st.session_state:
+        st.session_state.input_skills = []
+    if "input_interests" not in st.session_state:
+        st.session_state.input_interests = []
+
+
+def _apply_preset(preset_name: str) -> None:
+    preset = ui_copy.PRESET_PROFILES.get(preset_name)
+    if preset is None:
+        return
+    st.session_state.preset_choice = preset_name
+    st.session_state.input_age = int(preset["age"])
+    st.session_state.input_education = str(preset["education"])
+    st.session_state.input_skills = list(preset["skills"])
+    st.session_state.input_interests = list(preset["interests"])
 
 
 def _on_preset_change() -> None:
     preset_name = st.session_state.preset_choice
     if preset_name != "Kustom (Pilih Manual)":
-        st.session_state.selected_initial_skills = list(
-            ui_copy.PRESET_PROFILES.get(preset_name, [])
-        )
+        _apply_preset(preset_name)
 
 
-def _format_markdown_plan(
-    role_name: str,
-    mode_label: str,
-    hours_per_week: int,
-    res: SearchResult,
-    kb: KnowledgeBase,
+def _format_markdown_report(
+    age: int,
+    education: str,
+    user_skills: List[str],
+    user_interests: List[str],
+    prediction: PredictionResult,
+    courses: List[RecommendedCourse],
 ) -> str:
+    top_fam = prediction.top_families[0]
     lines = [
-        f"# Rencana Belajar SkillPath: {role_name}",
+        f"# Laporan Prediksi Karir SkillPath: {prediction.top_specific_role}",
         "",
-        f"- **Metode:** {res.algorithm}",
-        f"- **Mode Optimasi:** {mode_label}",
-        f"- **Total Modul:** {len(res.steps)}",
-        f"- **Total Estimasi Jam:** {res.total_hours} jam (sekitar {math.ceil(res.total_hours / max(1, hours_per_week))} minggu @ {hours_per_week} jam/minggu)",
-        f"- **Total Indeks Biaya:** {res.total_cost_index}",
+        f"- **Model Klasifikasi:** {prediction.model_name}",
+        f"- **Domain Karir Teratas:** {top_fam.family} ({top_fam.probability * 100:.1f}%)",
+        f"- **Profesi Spesifik Disarankan:** {prediction.top_specific_role} (skor {prediction.top_specific_role_score:.3f})",
+        f"- **Profil Input:** Usia {age} tahun | Pendidikan {education}",
+        f"- **Keahlian Anda:** {', '.join(user_skills) if user_skills else '-'}",
+        f"- **Minat Anda:** {', '.join(user_interests) if user_interests else '-'}",
+        f"- **Skill Cocok:** {', '.join(prediction.matched_skills) if prediction.matched_skills else '-'}",
+        f"- **Skill Gap Utama:** {', '.join(prediction.gap_skills) if prediction.gap_skills else '-'}",
         "",
-        "## Urutan Modul",
+        "## Top-3 Domain Karir",
         "",
     ]
-    for step in res.steps:
-        gained = ", ".join(kb.skills[sid].name for sid in step.newly_acquired if sid in kb.skills)
-        lines.append(
-            f"{step.step_number}. **{step.course.name}** ({step.course.university}) - "
-            f"{step.course.estimated_hours} jam | {step.course.access_tier} | "
-            f"Kompetensi baru: {gained} | [Tautan Kursus]({step.course.url})"
-        )
+    for rank, fam in enumerate(prediction.top_families, start=1):
+        lines.append(f"{rank}. **{fam.family}** — {fam.probability * 100:.1f}%")
+    lines.extend(["", "## Rekomendasi Kursus Coursera Pelengkap", ""])
+    if courses:
+        for idx, c in enumerate(courses, start=1):
+            lines.append(
+                f"{idx}. **{c.name}** ({c.university}) — {c.difficulty} | Rating {c.rating:.1f} | "
+                f"{c.estimated_hours} jam | {c.access_tier} | Relevansi TF-IDF: {c.relevance_score:.3f} | "
+                f"[Tautan]({c.url})"
+            )
+    else:
+        lines.append("_Tidak ada kursus yang lolos filter aktif._")
     return "\n".join(lines)
 
 
-def _format_csv_plan(res: SearchResult, kb: KnowledgeBase) -> str:
-    rows = []
-    for step in res.steps:
-        gained = "; ".join(kb.skills[sid].name for sid in step.newly_acquired if sid in kb.skills)
-        rows.append(
-            {
-                "Langkah": step.step_number,
-                "Kursus": step.course.name,
-                "Universitas": step.course.university,
-                "Kesulitan": step.course.difficulty,
-                "Akses": step.course.access_tier,
-                "Estimasi_Jam": step.course.estimated_hours,
-                "Biaya_Indeks": step.course.cost_index,
-                "g_cost": step.g_cost,
-                "h_cost": step.h_cost,
-                "f_cost": step.f_cost,
-                "Kompetensi_Diperoleh": gained,
-                "URL": step.course.url,
-            }
-        )
+def _format_courses_csv(courses: List[RecommendedCourse]) -> str:
+    rows = [
+        {
+            "Peringkat": idx,
+            "Kursus": c.name,
+            "Universitas": c.university,
+            "Kesulitan": c.difficulty,
+            "Rating": c.rating,
+            "Akses": c.access_tier,
+            "Estimasi_Jam": c.estimated_hours,
+            "Indeks_Biaya": c.cost_index,
+            "Relevansi_TFIDF": c.relevance_score,
+            "Gap_Skill_Cocok": "; ".join(c.matched_gap_skills),
+            "URL": c.url,
+        }
+        for idx, c in enumerate(courses, start=1)
+    ]
     buf = StringIO()
     pd.DataFrame(rows).to_csv(buf, index=False)
     return buf.getvalue()
 
 
-def _build_dag_dot(
-    kb: KnowledgeBase,
-    initial_skills: Set[str],
-    target_skills: Set[str],
-    acquired_by_path: Set[str],
-) -> str:
-    cone: Set[str] = set(target_skills)
-    queue = list(target_skills)
-    while queue:
-        sid = queue.pop(0)
-        if sid in kb.skills:
-            for pre in kb.skills[sid].prerequisites:
-                if pre not in cone:
-                    cone.add(pre)
-                    queue.append(pre)
-
-    dot_lines = [
-        "digraph SkillDAG {",
-        '  rankdir=LR;',
-        '  bgcolor="transparent";',
-        '  node [shape=box, style="rounded,filled", fontname="IBM Plex Sans", fontsize=11, margin="0.16,0.08"];',
-        '  edge [color="#4A5560", arrowsize=0.75];',
-    ]
-    for sid in sorted(cone):
-        skill = kb.skills[sid]
-        label = skill.name.replace('"', '\\"')
-        if sid in initial_skills:
-            fill = "#EFECE4"
-            font = "#182026"
-            border = "#4A5560"
-            penwidth = "1.5"
-        elif sid in acquired_by_path:
-            fill = "#164E63"
-            font = "#FFFFFF"
-            border = "#B45309" if sid in target_skills else "#164E63"
-            penwidth = "2.5" if sid in target_skills else "1.5"
-        elif sid in target_skills:
-            fill = "#FFFFFF"
-            font = "#92400E"
-            border = "#B45309"
-            penwidth = "2.0"
-        else:
-            fill = "#FFFFFF"
-            font = "#182026"
-            border = "#D6D1C7"
-            penwidth = "1.2"
-
-        dot_lines.append(
-            f'  "{sid}" [label="{label}", fillcolor="{fill}", fontcolor="{font}", color="{border}", penwidth={penwidth}];'
-        )
-        for pre in skill.prerequisites:
-            if pre in cone:
-                dot_lines.append(f'  "{pre}" -> "{sid}";')
-    dot_lines.append("}")
-    return "\n".join(dot_lines)
-
-
-def _render_empty_state(kb: KnowledgeBase) -> None:
+def _render_empty_state(predictor: CareerPredictor, recommender: CourseRecommender) -> None:
     st.markdown(
         f"""
         <div class="sp-alert-info">
@@ -320,83 +305,77 @@ def _render_empty_state(kb: KnowledgeBase) -> None:
         unsafe_allow_html=True,
     )
 
-    st.subheader("Cakupan Knowledge Base & Target Profesi Tersedia")
-    role_rows = []
-    for role in kb.role_list:
-        target_names = ", ".join(kb.skills[s].name for s in role.target_skills[:4])
-        role_rows.append(
+    st.subheader("Cakupan 8 Domain Karir & Dataset Pelatihan")
+    rows = []
+    for family, prof in predictor.family_profiles.items():
+        rows.append(
             {
-                "Target Profesi": role.name,
-                "Lowongan Sumber (Kaggle)": role.job_count,
-                "Kompetensi Inti": len(role.target_skills),
-                "Contoh Skill Target": f"{target_names}, ...",
+                "Domain Karir": family,
+                "Jumlah Profil Bersih": prof["count"],
+                "Contoh Profesi Spesifik": ", ".join(prof["roles"][:3]),
+                "Skill Dominan": ", ".join(prof["skills"][:4]),
             }
         )
-    st.dataframe(pd.DataFrame(role_rows), use_container_width=True, hide_index=True)
+    st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
 
+    rep = predictor.audit_report
     c1, c2, c3 = st.columns(3)
-    c1.metric("Keahlian Kanonik (DAG)", f"{len(kb.skill_list)}")
-    c2.metric("Modul Coursera Terkurasi", f"{len(kb.courses)}")
-    c3.metric("Lowongan Industri Sumber", "270")
+    c1.metric("Profil Karir Bersih", f"{rep.clean_rows}", f"dari {rep.raw_rows} baris mentah")
+    c2.metric("Domain Karir", f"{rep.num_career_families}", f"{rep.num_specific_roles} profesi spesifik")
+    c3.metric("Kursus Coursera Terkurasi", f"{len(recommender.catalog)}")
     st.caption(ui_copy.DATA_SOURCE_NOTE)
 
 
-def _render_step_cards(
-    res: SearchResult, kb: KnowledgeBase, target_skills: Set[str], role_id: str
-) -> None:
-    for step in res.steps:
-        c = step.course
-        tags_html = []
-        for sid in step.newly_acquired:
-            sname = kb.skills[sid].name if sid in kb.skills else sid
-            cls = "sp-tag sp-tag-target" if sid in target_skills else "sp-tag"
-            tags_html.append(f'<span class="{cls}">+ {sname}</span>')
-
-        rel_val = c.role_relevance.get(role_id, 0.0)
+def _render_course_cards(courses: List[RecommendedCourse]) -> None:
+    for idx, c in enumerate(courses, start=1):
+        idx_cls = "sp-step-idx sp-step-idx-accent" if idx == 1 else "sp-step-idx"
+        gap_tags = "".join(
+            f'<span class="sp-tag sp-tag-target">Menutup gap: {g}</span>'
+            for g in c.matched_gap_skills
+        )
+        if not gap_tags:
+            gap_tags = '<span class="sp-tag">Relevan untuk profesi target</span>'
         st.markdown(
             f"""
             <div class="sp-step-row">
                 <div class="sp-step-top">
                     <div class="sp-step-left">
-                        <span class="sp-step-idx">{step.step_number:02d}</span>
+                        <span class="{idx_cls}">{idx:02d}</span>
                         <div>
                             <p class="sp-step-title">{c.name}</p>
                             <div class="sp-step-meta">
                                 {c.university} &middot; {c.difficulty} &middot; Rating {c.rating:.1f} &middot; {c.access_tier}
                             </div>
-                            <div>{''.join(tags_html)}</div>
+                            <div>{gap_tags}</div>
                         </div>
                     </div>
                     <div class="sp-step-metrics">
                         <div><strong>{c.estimated_hours} jam</strong> | Biaya: {c.cost_index}</div>
-                        <div style="color:#4A5560;">g={step.g_cost:.2f} | h={step.h_cost:.2f} | f={step.f_cost:.2f}</div>
+                        <div style="color:#4A5560;">TF-IDF: {c.relevance_score:.3f}</div>
                     </div>
                 </div>
             </div>
             """,
             unsafe_allow_html=True,
         )
-        with st.expander(f"Detail & alasan pemilihan modul langkah {step.step_number:02d}"):
-            pre_names = (
-                ", ".join(kb.skills[p].name for p in c.pre_skills if p in kb.skills)
-                if c.pre_skills
-                else "Tidak ada prasyarat awal"
-            )
-            st.write(f"**Prasyarat terpenuhi:** {pre_names}")
-            st.write(f"**Skor relevansi TF-IDF terhadap profesi:** {rel_val:.4f}")
+        with st.expander(f"Detail kursus {idx:02d}: {c.name[:55]}"):
             st.write(f"**Ringkasan silabus:** {c.description}...")
-            st.write(f"**Tautan resmi Coursera:** [{c.url}]({c.url})")
+            if c.skills_raw:
+                st.write(f"**Tag keahlian sumber:** {c.skills_raw}")
+            if c.url:
+                st.write(f"**Tautan resmi Coursera:** [{c.url}]({c.url})")
 
 
 def main() -> None:
     _inject_design_styles()
-    kb = load_kb()
-    _init_session_state(kb)
+    predictor = load_predictor()
+    recommender = load_recommender()
+    _init_session_state()
 
     st.markdown(
         f"""
         <div class="sp-header">
-            <div class="sp-kicker">Sistem Cerdas &middot; State-Space Searching</div>
+            <div class="sp-kicker">Sistem Cerdas &middot; Supervised Machine Learning</div>
             <h1 style="margin:0;">{ui_copy.APP_TITLE}</h1>
             <p class="sp-subtitle">{ui_copy.APP_SUBTITLE}</p>
         </div>
@@ -404,349 +383,388 @@ def main() -> None:
         unsafe_allow_html=True,
     )
 
-    role_by_name: Dict[str, str] = {r.name: r.id for r in kb.role_list}
-    skill_name_by_id: Dict[str, str] = {s.id: s.name for s in kb.skill_list}
-    all_skill_ids = [s.id for s in kb.skill_list]
-
     with st.sidebar:
         st.header(ui_copy.NAV_CONTROLS_TITLE)
-        selected_role_name = st.selectbox(
-            ui_copy.LABEL_TARGET_ROLE,
-            options=list(role_by_name.keys()),
-            index=2,
-        )
-        selected_role_id = role_by_name[selected_role_name]
-        role_obj = kb.roles[selected_role_id]
-
         st.selectbox(
             ui_copy.LABEL_PRESET_PROFILE,
             options=list(ui_copy.PRESET_PROFILES.keys()),
             key="preset_choice",
             on_change=_on_preset_change,
         )
-
-        initial_selected = st.multiselect(
-            ui_copy.LABEL_INITIAL_SKILLS,
-            options=all_skill_ids,
-            format_func=lambda sid: f"{skill_name_by_id[sid]} ({kb.skills[sid].category})",
-            key="selected_initial_skills",
+        age = st.slider(
+            ui_copy.LABEL_AGE,
+            min_value=18,
+            max_value=55,
+            key="input_age",
+        )
+        education = st.selectbox(
+            ui_copy.LABEL_EDUCATION,
+            options=predictor.education_levels,
+            key="input_education",
+        )
+        skills = st.multiselect(
+            ui_copy.LABEL_SKILLS,
+            options=predictor.available_skills,
+            key="input_skills",
+        )
+        interests = st.multiselect(
+            ui_copy.LABEL_INTERESTS,
+            options=predictor.available_interests,
+            key="input_interests",
         )
 
-        selected_mode = st.selectbox(
-            ui_copy.LABEL_OPTIMIZATION_MODE,
-            options=list(OPTIMIZATION_MODES),
-            format_func=lambda m: ui_copy.MODE_LABELS[m],
-        )
-
-        hours_per_week = st.slider(
-            ui_copy.LABEL_HOURS_PER_WEEK, min_value=2, max_value=40, value=10, step=1
+        st.divider()
+        model_keys = list(ui_copy.MODEL_LABELS.keys())
+        selected_model_key = st.selectbox(
+            ui_copy.LABEL_MODEL_CHOICE,
+            options=model_keys,
+            index=0,
+            format_func=lambda k: ui_copy.MODEL_LABELS[k],
         )
         free_only = st.checkbox(ui_copy.LABEL_FREE_ONLY, value=False)
         max_course_hours = st.slider(
-            ui_copy.LABEL_MAX_COURSE_HOURS, min_value=8, max_value=38, value=38, step=1
-        )
-        beam_width = st.slider(
-            ui_copy.LABEL_BEAM_WIDTH, min_value=2, max_value=15, value=5, step=1
+            ui_copy.LABEL_MAX_COURSE_HOURS,
+            min_value=6,
+            max_value=38,
+            value=38,
+            step=1,
         )
 
-        run_clicked = st.button(ui_copy.CTA_RUN_SEARCH, type="primary", use_container_width=True)
-        reset_clicked = st.button("Reset ke Kondisi Awal", use_container_width=True)
+        run_clicked = st.button(ui_copy.CTA_RUN_PREDICT, type="primary", use_container_width=True)
+        reset_clicked = st.button(ui_copy.CTA_RESET, use_container_width=True)
 
         if reset_clicked:
-            st.session_state.has_searched = False
+            st.session_state.has_predicted = False
             st.rerun()
-
         if run_clicked:
-            st.session_state.has_searched = True
+            st.session_state.has_predicted = True
 
-    if not st.session_state.has_searched:
-        _render_empty_state(kb)
-        if st.button("Jalankan Pencarian Contoh Sekarang", type="primary"):
-            st.session_state.has_searched = True
+    if not st.session_state.has_predicted:
+        _render_empty_state(predictor, recommender)
+        if st.button(ui_copy.CTA_EXAMPLE, type="primary"):
+            if not st.session_state.input_skills and not st.session_state.input_interests:
+                _apply_preset(ui_copy.DEFAULT_PRESET_KEY)
+            st.session_state.has_predicted = True
             st.rerun()
         return
-
-    initial_skills = set(initial_selected)
-    target_skills = set(role_obj.target_skills)
-    filtered_courses = kb.filter_courses(
-        free_only=free_only,
-        max_course_hours=None if max_course_hours >= 38 else max_course_hours,
-    )
 
     with st.spinner(ui_copy.LOADING_MESSAGE):
-        astar_res = run_best_first_search(
-            kb, initial_skills, target_skills, filtered_courses, selected_mode, selected_role_id, use_heuristic=True
-        )
-        dijkstra_res = run_best_first_search(
-            kb, initial_skills, target_skills, filtered_courses, selected_mode, selected_role_id, use_heuristic=False
-        )
-        bfs_res = run_bfs(
-            kb, initial_skills, target_skills, filtered_courses, selected_mode, selected_role_id
-        )
-        beam_res = run_beam_search(
-            kb,
-            initial_skills,
-            target_skills,
-            filtered_courses,
-            selected_mode,
-            selected_role_id,
-            beam_width=beam_width,
+        prediction = predictor.predict(
+            age=age,
+            education=education,
+            skills=skills,
+            interests=interests,
+            model_key=selected_model_key,
+            top_k_families=3,
         )
 
-        # Compute 3 alternative optimization strategies under active filters.
-        alt_results: Dict[str, SearchResult] = {}
-        for mode_key in OPTIMIZATION_MODES:
-            if mode_key == selected_mode:
-                alt_results[mode_key] = astar_res
-            else:
-                alt_results[mode_key] = run_best_first_search(
-                    kb, initial_skills, target_skills, filtered_courses, mode_key, selected_role_id, use_heuristic=True
-                )
-
-    if astar_res.already_satisfied:
-        st.markdown(
-            f"""
-            <div class="sp-alert-info">
-                <h3 style="margin-top:0; margin-bottom:0.4rem;">{ui_copy.ALREADY_SATISFIED_TITLE}</h3>
-                <p style="margin-bottom:0;">{ui_copy.ALREADY_SATISFIED_BODY}</p>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-        return
-
-    if not astar_res.found:
-        blocker_names = [
-            skill_name_by_id.get(sid, sid) for sid in astar_res.bottleneck_skills
-        ]
+    if prediction.warning_message:
         st.markdown(
             f"""
             <div class="sp-alert-error">
-                <h3 style="margin-top:0; margin-bottom:0.4rem; color:#7F1D1D;">{ui_copy.INFEASIBLE_TITLE}</h3>
-                <p style="margin-bottom:0.5rem;">
-                    Tersedia <strong>{len(filtered_courses)}</strong> modul setelah filter aktif
-                    (Gratis saja: {'Ya' if free_only else 'Tidak'}, maks durasi modul: {max_course_hours} jam).
-                    Kompetensi penghambat (<em>bottleneck skills</em>) yang gagal dijangkau:
-                    <strong>{', '.join(blocker_names) if blocker_names else 'Tidak teridentifikasi'}</strong>.
-                </p>
-                <p style="margin-bottom:0;">{ui_copy.INFEASIBLE_SUGGESTION}</p>
+                <h3 style="margin-top:0; margin-bottom:0.4rem; color:#7F1D1D;">{ui_copy.EMPTY_INPUT_TITLE}</h3>
+                <p style="margin-bottom:0;">{prediction.warning_message}</p>
             </div>
             """,
             unsafe_allow_html=True,
         )
         return
 
-    est_weeks = math.ceil(astar_res.total_hours / max(1, hours_per_week))
+    top_fam = prediction.top_families[0]
+    courses = recommender.recommend(
+        predicted_family=top_fam.family,
+        predicted_role=prediction.top_specific_role,
+        gap_skills=prediction.gap_skills,
+        user_skills=skills,
+        free_only=free_only,
+        max_course_hours=None if max_course_hours >= 38 else max_course_hours,
+        top_n=6,
+    )
+    prediction.recommended_courses = courses
+    active_bm = predictor.benchmarks[selected_model_key]
+
     m1, m2, m3, m4 = st.columns(4)
-    m1.metric("Jumlah Modul Optimal", f"{len(astar_res.steps)} modul")
-    m2.metric("Total Estimasi Durasi", f"{astar_res.total_hours} jam", f"~{est_weeks} minggu")
-    m3.metric("Total Indeks Biaya", f"{astar_res.total_cost_index}")
+    m1.metric("Domain Karir Teratas", top_fam.family, f"{top_fam.probability * 100:.1f}% keyakinan")
+    m2.metric("Profesi Spesifik Disarankan", prediction.top_specific_role)
+    m3.metric(
+        "Kesiapan Skill",
+        f"{len(prediction.matched_skills)} cocok",
+        f"{len(prediction.gap_skills)} skill gap",
+    )
     m4.metric(
-        "Node Diekspansi (A*)",
-        f"{astar_res.nodes_expanded} node",
-        f"{astar_res.execution_time_ms:.2f} ms",
+        "Model Aktif",
+        active_bm.model_name,
+        f"CV Acc {active_bm.stratified_accuracy * 100:.1f}%",
     )
 
     tab1, tab2, tab3 = st.tabs(ui_copy.TAB_LABELS)
 
     with tab1:
-        st.subheader(f"Urutan Jalur Belajar Optimal: {role_obj.name}")
-        st.caption(
-            f"Mode aktif: {ui_copy.MODE_LABELS[selected_mode]} | "
-            f"Modul lolos filter: {len(filtered_courses)} dari {len(kb.courses)} | "
-            f"Skor relevansi rata-rata TF-IDF: {astar_res.avg_relevance:.4f}"
+        st.subheader("Top-3 Prediksi Domain Karir")
+        prob_df = pd.DataFrame(
+            [
+                {
+                    "Domain Karir": f.family,
+                    "Probabilitas (%)": round(f.probability * 100.0, 2),
+                    "Kategori": "Utama" if i == 0 else "Alternatif",
+                }
+                for i, f in enumerate(prediction.top_families)
+            ]
         )
-        _render_step_cards(astar_res, kb, target_skills, selected_role_id)
+        prob_chart = (
+            alt.Chart(prob_df)
+            .mark_bar(cornerRadiusTopRight=4, cornerRadiusBottomRight=4)
+            .encode(
+                y=alt.Y("Domain Karir:N", sort="-x", title=None),
+                x=alt.X("Probabilitas (%):Q", scale=alt.Scale(domain=[0, 100]), title="Probabilitas Model (%)"),
+                color=alt.Color(
+                    "Kategori:N",
+                    scale=alt.Scale(domain=["Utama", "Alternatif"], range=["#164E63", "#94A3B8"]),
+                    legend=None,
+                ),
+                tooltip=["Domain Karir", "Probabilitas (%)"],
+            )
+            .properties(height=180)
+        )
+        st.altair_chart(prob_chart, use_container_width=True)
+
+        st.subheader(f"Peringkat Profesi Spesifik di {top_fam.family}")
+        sub_df = pd.DataFrame(
+            [
+                {"Profesi Spesifik": role, "Skor Gabungan (RF + Kecocokan Skill)": score}
+                for role, score in top_fam.specific_roles
+            ]
+        )
+        st.dataframe(sub_df, use_container_width=True, hide_index=True)
+
+        st.subheader("Analisis Kecocokan & Kesenjangan Skill")
+        col_s1, col_s2 = st.columns(2)
+        with col_s1:
+            st.markdown("**Skill Anda yang sudah sesuai:**")
+            if prediction.matched_skills:
+                st.markdown(
+                    "".join(f'<span class="sp-tag sp-tag-match">{s}</span>' for s in prediction.matched_skills),
+                    unsafe_allow_html=True,
+                )
+            else:
+                st.caption("Belum ada kecocokan langsung dengan skill inti profesi teratas.")
+        with col_s2:
+            st.markdown("**Skill gap yang disarankan untuk dipelajari:**")
+            if prediction.gap_skills:
+                st.markdown(
+                    "".join(f'<span class="sp-tag sp-tag-target">+ {s}</span>' for s in prediction.gap_skills),
+                    unsafe_allow_html=True,
+                )
+            else:
+                st.caption("Seluruh skill inti profesi teratas sudah Anda kuasai.")
+
+        st.divider()
+        st.subheader("Rekomendasi Kursus Coursera Pelengkap")
+        st.caption(
+            f"Diperingkatkan dengan TF-IDF cosine similarity terhadap profesi '{prediction.top_specific_role}' "
+            f"dan skill gap Anda (Gratis saja: {'Ya' if free_only else 'Tidak'}, maks durasi: {max_course_hours} jam)."
+        )
+        if courses:
+            _render_course_cards(courses)
+        else:
+            st.markdown(
+                f"""
+                <div class="sp-alert-error">
+                    <h4 style="margin-top:0; margin-bottom:0.35rem; color:#7F1D1D;">{ui_copy.NO_COURSES_TITLE}</h4>
+                    <p style="margin-bottom:0;">{ui_copy.NO_COURSES_SUGGESTION}</p>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
 
         col_dl1, col_dl2 = st.columns(2)
         with col_dl1:
             st.download_button(
-                "Unduh Rencana Belajar (.md)",
-                data=_format_markdown_plan(
-                    role_obj.name, ui_copy.MODE_LABELS[selected_mode], hours_per_week, astar_res, kb
-                ),
-                file_name=f"skillpath_{selected_role_id}.md",
+                "Unduh Laporan Karir (.md)",
+                data=_format_markdown_report(age, education, skills, interests, prediction, courses),
+                file_name=f"skillpath_karir_{selected_model_key}.md",
                 mime="text/markdown",
                 use_container_width=True,
             )
         with col_dl2:
             st.download_button(
-                "Unduh Jadwal Detail (.csv)",
-                data=_format_csv_plan(astar_res, kb),
-                file_name=f"skillpath_{selected_role_id}.csv",
+                "Unduh Rekomendasi Kursus (.csv)",
+                data=_format_courses_csv(courses),
+                file_name=f"skillpath_kursus_{selected_model_key}.csv",
                 mime="text/csv",
                 use_container_width=True,
             )
 
-        st.divider()
-        st.subheader("Perbandingan 3 Strategi Rute Alternatif (A* vs Beam Search)")
-        alt_rows = []
-        for mkey in OPTIMIZATION_MODES:
-            r = alt_results[mkey]
-            alt_rows.append(
-                {
-                    "Strategi Rute": ui_copy.MODE_LABELS[mkey],
-                    "Jumlah Modul": len(r.steps) if r.found else 0,
-                    "Total Jam": r.total_hours if r.found else 0,
-                    "Estimasi Minggu": math.ceil(r.total_hours / max(1, hours_per_week)) if r.found else 0,
-                    "Indeks Biaya": r.total_cost_index if r.found else 0,
-                    "Relevansi Kerja": r.avg_relevance if r.found else 0.0,
-                }
-            )
-        alt_rows.append(
-            {
-                "Strategi Rute": f"Alternatif Memori Terbatas ({beam_res.algorithm})",
-                "Jumlah Modul": len(beam_res.steps) if beam_res.found else 0,
-                "Total Jam": beam_res.total_hours if beam_res.found else 0,
-                "Estimasi Minggu": math.ceil(beam_res.total_hours / max(1, hours_per_week)) if beam_res.found else 0,
-                "Indeks Biaya": beam_res.total_cost_index if beam_res.found else 0,
-                "Relevansi Kerja": beam_res.avg_relevance if beam_res.found else 0.0,
-            }
-        )
-        st.dataframe(pd.DataFrame(alt_rows), use_container_width=True, hide_index=True)
-
     with tab2:
-        st.subheader("Graf Ketergantungan Kompetensi (Skill Prerequisite DAG)")
+        st.subheader(f"Mengapa {active_bm.model_name} Memilih {top_fam.family}?")
         st.caption(
-            "Biru teal: kompetensi diperoleh di jalur A* | Abu pasir: keahlian awal | "
-            "Garis tepi cokelat: kompetensi target profesi."
+            "Bobot pentingnya fitur aktif pada profil Anda berdasarkan nilai feature_importances_ model terpilih."
         )
-        acquired_skills: Set[str] = set()
-        for s in astar_res.steps:
-            acquired_skills.update(s.newly_acquired)
-
-        dot_graph = _build_dag_dot(kb, initial_skills, target_skills, acquired_skills)
-        st.graphviz_chart(dot_graph, use_container_width=True)
-
-        st.subheader("Inspeksi Jejak Ekspansi State Space A*")
-        if astar_res.trace:
-            trace_df = pd.DataFrame(
-                [
-                    {
-                        "Iterasi": t.iteration,
-                        "Modul Aksi": t.action_course_name,
-                        "g(n)": t.g_cost,
-                        "h(n)": t.h_cost,
-                        "f(n) = g + h": t.f_cost,
-                        "Skill Dikuasai": t.skills_count,
-                        "Sisa Skill Target": t.remaining_target_count,
-                    }
-                    for t in astar_res.trace
-                ]
+        if prediction.explanation_features:
+            exp_df = pd.DataFrame(
+                [{"Fitur Profil Aktif": k, "Importance": v} for k, v in prediction.explanation_features]
             )
-            step_df = pd.DataFrame(
-                [
-                    {
-                        "Langkah": s.step_number,
-                        "g(n)": s.g_cost,
-                        "h(n)": s.h_cost,
-                        "f(n)": s.f_cost,
-                    }
-                    for s in astar_res.steps
-                ]
+            exp_chart = (
+                alt.Chart(exp_df)
+                .mark_bar(cornerRadiusTopRight=4, cornerRadiusBottomRight=4, color="#B45309")
+                .encode(
+                    y=alt.Y("Fitur Profil Aktif:N", sort="-x", title=None),
+                    x=alt.X("Importance:Q", title="Skor Kepentingan Fitur"),
+                    tooltip=["Fitur Profil Aktif", "Importance"],
+                )
+                .properties(height=max(200, len(exp_df) * 28))
             )
-            if not step_df.empty:
-                melted = step_df.melt(
-                    id_vars=["Langkah"],
-                    value_vars=["g(n)", "h(n)", "f(n)"],
-                    var_name="Komponen",
-                    value_name="Nilai",
-                )
-                line_chart = (
-                    alt.Chart(melted)
-                    .mark_line(point=True)
-                    .encode(
-                        x=alt.X("Langkah:O", title="Langkah Jalur Terpilih"),
-                        y=alt.Y("Nilai:Q", title="Skor Fungsi Evaluasi"),
-                        color=alt.Color(
-                            "Komponen:N",
-                            scale=alt.Scale(
-                                domain=["g(n)", "h(n)", "f(n)"],
-                                range=["#164E63", "#B45309", "#182026"],
-                            ),
-                        ),
-                        tooltip=["Langkah", "Komponen", "Nilai"],
-                    )
-                    .properties(height=280)
-                )
-                st.altair_chart(line_chart, use_container_width=True)
+            st.altair_chart(exp_chart, use_container_width=True)
+        else:
+            st.info("Tidak ada fitur biner profil aktif yang berkontribusi positif pada model ini.")
 
-            st.dataframe(trace_df.head(50), use_container_width=True, hide_index=True)
+        st.subheader(f"Top-15 Fitur Global Paling Berpengaruh ({active_bm.model_name})")
+        glob_df = pd.DataFrame(
+            [{"Fitur": k, "Importance": v} for k, v in active_bm.top_features[:15]]
+        )
+        glob_chart = (
+            alt.Chart(glob_df)
+            .mark_bar(cornerRadiusTopRight=4, cornerRadiusBottomRight=4, color="#164E63")
+            .encode(
+                y=alt.Y("Fitur:N", sort="-x", title=None),
+                x=alt.X("Importance:Q", title="Skor Kepentingan Global"),
+                tooltip=["Fitur", "Importance"],
+            )
+            .properties(height=360)
+        )
+        st.altair_chart(glob_chart, use_container_width=True)
+
+        with st.expander("Inspeksi Aturan Keputusan Decision Tree (Kedalaman Maks. 4)"):
+            st.code(predictor.tree_rules_text, language="text")
 
     with tab3:
-        st.subheader("Benchmark Langsung: BFS vs Dijkstra vs A* vs Beam Search")
-        st.caption(
-            "Seluruh angka di bawah diukur langsung pada konfigurasi input Anda saat ini."
-        )
-        bench_list: List[SearchResult] = [bfs_res, dijkstra_res, astar_res, beam_res]
-        dijk_nodes = max(1, dijkstra_res.nodes_expanded)
-        opt_cost = dijkstra_res.total_cost if dijkstra_res.found else 0.0
-
+        st.subheader("Perbandingan Performa: Decision Tree vs Random Forest vs Gradient Boosting")
         bench_rows = []
-        for res in bench_list:
-            reduction_pct = (
-                round((1.0 - res.nodes_expanded / dijk_nodes) * 100.0, 2)
-                if dijkstra_res.found
-                else 0.0
-            )
-            gap_pct = (
-                round(((res.total_cost - opt_cost) / opt_cost) * 100.0, 2)
-                if (res.found and opt_cost > 0)
-                else None
-            )
+        raw_clean_rows = []
+        cv_long_rows = []
+        for bm in predictor.benchmarks.values():
             bench_rows.append(
                 {
-                    "Algoritma": res.algorithm,
-                    "Ditemukan": "Ya" if res.found else ("Dihentikan Batas Aman" if res.terminated_early else "Tidak"),
-                    "Jumlah Modul": len(res.steps) if res.found else 0,
-                    "Total Jam": res.total_hours if res.found else 0,
-                    "Biaya Langkah g(n)": round(res.total_cost, 2) if res.found else None,
-                    "Gap dari Optimal (%)": gap_pct,
-                    "Nodes Expanded": res.nodes_expanded,
-                    "Reduksi vs Dijkstra (%)": reduction_pct,
-                    "Waktu (ms)": res.execution_time_ms,
+                    "Model": bm.model_name,
+                    "Stratified 5-Fold Acc": f"{bm.stratified_accuracy:.3f} (±{bm.stratified_accuracy_std:.3f})",
+                    "Precision (Macro)": bm.stratified_precision_macro,
+                    "Recall (Macro)": bm.stratified_recall_macro,
+                    "F1 (Macro)": bm.stratified_f1_macro,
+                    "F1 (Weighted)": bm.stratified_f1_weighted,
+                    "Grouped 5-Fold Acc": bm.grouped_accuracy,
+                    "Grouped F1 (Macro)": bm.grouped_f1_macro,
+                    "Raw 200 Acc": bm.raw_200_stratified_accuracy,
+                    "Train (ms)": bm.train_time_ms,
+                    "Predict (ms)": bm.predict_time_ms,
                 }
             )
-        bench_df = pd.DataFrame(bench_rows)
-        st.dataframe(bench_df, use_container_width=True, hide_index=True)
+            cv_long_rows.append({"Model": bm.model_name, "Skema CV": "Stratified 5-Fold", "Akurasi": bm.stratified_accuracy})
+            cv_long_rows.append({"Model": bm.model_name, "Skema CV": "Grouped 5-Fold (Tanpa Duplikat)", "Akurasi": bm.grouped_accuracy})
+            raw_clean_rows.append({"Model": bm.model_name, "Dataset": "Raw Kaggle (200 baris)", "Akurasi": bm.raw_200_stratified_accuracy})
+            raw_clean_rows.append({"Model": bm.model_name, "Dataset": "Clean Terkurasi (100 baris)", "Akurasi": bm.stratified_accuracy})
+
+        st.dataframe(pd.DataFrame(bench_rows), use_container_width=True, hide_index=True)
 
         c_chart1, c_chart2 = st.columns(2)
         with c_chart1:
-            node_chart = (
-                alt.Chart(bench_df)
-                .mark_bar(cornerRadiusTopRight=4, cornerRadiusBottomRight=4)
+            cv_chart = (
+                alt.Chart(pd.DataFrame(cv_long_rows))
+                .mark_bar(cornerRadiusTopLeft=3, cornerRadiusTopRight=3)
                 .encode(
-                    y=alt.Y("Algoritma:N", sort="-x", title=None),
-                    x=alt.X("Nodes Expanded:Q", title="Jumlah Node Diekspansi"),
-                    color=alt.condition(
-                        alt.datum.Algoritma == "A* Search",
-                        alt.value("#164E63"),
-                        alt.value("#94A3B8"),
+                    x=alt.X("Model:N", title=None, axis=alt.Axis(labelAngle=0)),
+                    xOffset="Skema CV:N",
+                    y=alt.Y("Akurasi:Q", scale=alt.Scale(domain=[0, 1]), title="Akurasi"),
+                    color=alt.Color(
+                        "Skema CV:N",
+                        scale=alt.Scale(
+                            domain=["Stratified 5-Fold", "Grouped 5-Fold (Tanpa Duplikat)"],
+                            range=["#164E63", "#B45309"],
+                        ),
                     ),
-                    tooltip=["Algoritma", "Nodes Expanded", "Waktu (ms)"],
+                    tooltip=["Model", "Skema CV", "Akurasi"],
                 )
-                .properties(title="Efisiensi Ruang Pencarian (Nodes Expanded)", height=240)
+                .properties(title="Stratified vs Grouped Cross-Validation", height=270)
             )
-            st.altair_chart(node_chart, use_container_width=True)
+            st.altair_chart(cv_chart, use_container_width=True)
 
         with c_chart2:
-            valid_cost_df = bench_df.dropna(subset=["Biaya Langkah g(n)"])
-            cost_chart = (
-                alt.Chart(valid_cost_df)
-                .mark_bar(cornerRadiusTopRight=4, cornerRadiusBottomRight=4)
+            rc_chart = (
+                alt.Chart(pd.DataFrame(raw_clean_rows))
+                .mark_bar(cornerRadiusTopLeft=3, cornerRadiusTopRight=3)
                 .encode(
-                    y=alt.Y("Algoritma:N", sort="x", title=None),
-                    x=alt.X("Biaya Langkah g(n):Q", title="Total Biaya Langkah Optimal"),
-                    color=alt.condition(
-                        alt.datum.Algoritma == "A* Search",
-                        alt.value("#B45309"),
-                        alt.value("#64748B"),
+                    x=alt.X("Model:N", title=None, axis=alt.Axis(labelAngle=0)),
+                    xOffset="Dataset:N",
+                    y=alt.Y("Akurasi:Q", scale=alt.Scale(domain=[0, 1]), title="Akurasi Stratified 5-Fold"),
+                    color=alt.Color(
+                        "Dataset:N",
+                        scale=alt.Scale(
+                            domain=["Raw Kaggle (200 baris)", "Clean Terkurasi (100 baris)"],
+                            range=["#94A3B8", "#164E63"],
+                        ),
                     ),
-                    tooltip=["Algoritma", "Biaya Langkah g(n)", "Gap dari Optimal (%)"],
+                    tooltip=["Model", "Dataset", "Akurasi"],
                 )
-                .properties(title="Kualitas Solusi (Biaya Langkah Total)", height=240)
+                .properties(title="Dampak Pembersihan Data (Raw vs Clean)", height=270)
             )
-            st.altair_chart(cost_chart, use_container_width=True)
+            st.altair_chart(rc_chart, use_container_width=True)
+
+        st.subheader("Confusion Matrix (Out-of-Fold Stratified 5-Fold)")
+        cm_keys = list(ui_copy.MODEL_LABELS.keys())
+        cm_default_idx = cm_keys.index(selected_model_key)
+        cm_model_key = st.selectbox(
+            "Pilih model untuk Confusion Matrix",
+            options=cm_keys,
+            index=cm_default_idx,
+            format_func=lambda k: ui_copy.MODEL_LABELS[k],
+            key="cm_model_selector",
+        )
+        cm_bm = predictor.benchmarks[cm_model_key]
+        cm_rows = []
+        for i, true_lbl in enumerate(cm_bm.class_labels):
+            for j, pred_lbl in enumerate(cm_bm.class_labels):
+                cm_rows.append(
+                    {
+                        "Aktual": true_lbl,
+                        "Prediksi": pred_lbl,
+                        "Jumlah": cm_bm.confusion_matrix[i][j],
+                    }
+                )
+        cm_df = pd.DataFrame(cm_rows)
+        base_cm = alt.Chart(cm_df).encode(
+            x=alt.X("Prediksi:N", title="Domain Prediksi", axis=alt.Axis(labelAngle=-35)),
+            y=alt.Y("Aktual:N", title="Domain Aktual"),
+        )
+        heatmap = base_cm.mark_rect().encode(
+            color=alt.Color("Jumlah:Q", scale=alt.Scale(scheme="tealblues")),
+            tooltip=["Aktual", "Prediksi", "Jumlah"],
+        )
+        text_cm = base_cm.mark_text(fontSize=11, fontWeight="bold").encode(
+            text="Jumlah:Q",
+            color=alt.condition(alt.datum.Jumlah >= 5, alt.value("#FFFFFF"), alt.value("#182026")),
+        )
+        st.altair_chart((heatmap + text_cm).properties(height=360), use_container_width=True)
+
+        st.subheader("Ringkasan Audit Kualitas Dataset Kaggle")
+        rep = predictor.audit_report
+        a1, a2, a3, a4 = st.columns(4)
+        a1.metric("Baris Mentah", f"{rep.raw_rows}")
+        a2.metric("Anomali Dibuang", f"{rep.dropped_anomalous_rows}", "ID 101–200")
+        a3.metric("Konflik Label Mentah", f"{rep.raw_conflict_groups}", f"Menjadi {rep.clean_conflict_groups}")
+        a4.metric("Akurasi RF di Blok Anomali", f"{rep.noisy_half_accuracy_from_clean_rf * 100:.1f}%")
+        st.markdown(
+            f"""
+            <div class="sp-alert-info">
+                Pada dataset mentah <code>career_recommendation.csv</code> ({rep.raw_rows} baris),
+                baris <strong>CandidateID 101–200</strong> ditemukan berupa pola sintetis siklik yang mengalami
+                <em>label corruption</em> (20 kelompok <code>(Skills, Interests)</code> memiliki label profesi saling bertentangan).
+                Random Forest yang dilatih pada 100 baris bersih hanya memperoleh akurasi
+                <strong>{rep.noisy_half_accuracy_from_clean_rf * 100:.1f}%</strong> pada blok 101–200.
+                Setelah pembersihan, <strong>{rep.clean_rows} profil konsisten</strong> ({rep.unique_profiles} kombinasi unik,
+                <strong>0 konflik label</strong>) digunakan untuk pelatihan akhir.
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
 
 if __name__ == "__main__":

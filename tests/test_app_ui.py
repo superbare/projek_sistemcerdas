@@ -9,72 +9,59 @@ if str(ROOT) not in sys.path:
 
 
 def test_app_initial_empty_state_and_reset() -> None:
-    at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=15)
+    at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=20)
     at.run()
     assert not at.exception
     assert len(at.dataframe) == 1
     assert len(at.metric) == 3
-    # Verify initial knowledge base summary metrics match curated dataset counts.
-    assert [m.value for m in at.metric] == ["31", "171", "270"]
+    assert at.metric[0].value == "100"
+    assert at.metric[1].value == "8"
 
 
-def test_app_happy_path_search_and_tabs() -> None:
-    at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=20)
+def test_app_happy_path_prediction_and_tabs() -> None:
+    at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=25)
     at.run()
 
-    # Click primary sidebar CTA 'Susun Jalur Belajar'.
-    run_btn = next(b for b in at.sidebar.button if b.label == "Susun Jalur Belajar")
+    # Load preset profile and run ML prediction.
+    at.sidebar.selectbox[0].select("Calon Data Scientist / Analyst").run()
+    run_btn = next(b for b in at.sidebar.button if b.label == "Prediksi Karir & Rekomendasi")
     run_btn.click().run()
     assert not at.exception
 
-    # Verify 4 summary metrics and 3 tabs render with real search output.
-    assert len(at.metric) == 4
+    # 4 top KPI metrics + 4 dataset audit metrics inside Tab 3.
+    assert len(at.metric) == 8
     assert len(at.tabs) == 3
     assert len(at.expander) >= 1
-    # Verify both download buttons exist in Tab 1 (no placebo controls).
     assert len(at.get("download_button")) == 2
 
 
-def test_app_already_satisfied_and_infeasible_edge_cases() -> None:
+def test_app_empty_profile_validation_state() -> None:
     at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=20)
     at.run()
 
-    # Trigger infeasible constraint state: free_only=True + max_course_hours=8.
-    at.sidebar.checkbox[0].check().run()
-    at.sidebar.slider[1].set_value(8).run()
-    run_btn = next(b for b in at.sidebar.button if b.label == "Susun Jalur Belajar")
+    # Submit default empty profile (0 skills, 0 interests).
+    run_btn = next(b for b in at.sidebar.button if b.label == "Prediksi Karir & Rekomendasi")
     run_btn.click().run()
     assert not at.exception
-    # No metrics strip shown on infeasible error state; error markdown renders instead.
     assert len(at.metric) == 0
-    assert any("Jalur Tidak Ditemukan" in md.value for md in at.markdown)
+    assert any("Profil Belum Lengkap" in md.value for md in at.markdown)
 
-    # Reset back to clean Empty State.
+
+def test_app_strict_course_filter_edge_case() -> None:
+    at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=25)
+    at.run()
+
+    at.sidebar.selectbox[0].select("Calon Software / Web Developer").run()
+    at.sidebar.checkbox[0].check().run()
+    at.sidebar.slider[1].set_value(6).run()
+    run_btn = next(b for b in at.sidebar.button if b.label == "Prediksi Karir & Rekomendasi")
+    run_btn.click().run()
+    assert not at.exception
+    # 4 top KPI metrics + 4 dataset audit metrics inside Tab 3.
+    assert len(at.metric) == 8
+    assert any("Tidak Ada Kursus Coursera" in md.value for md in at.markdown)
+
     reset_btn = next(b for b in at.sidebar.button if b.label == "Reset ke Kondisi Awal")
     reset_btn.click().run()
     assert not at.exception
     assert len(at.metric) == 3
-
-
-def test_app_already_satisfied_ui_state() -> None:
-    at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=20)
-    at.run()
-
-    # Select Data Analyst and fill all 9 target skills to verify the already-satisfied banner.
-    at.sidebar.selectbox[0].select("Data Analyst").run()
-    data_analyst_skills = [
-        "spreadsheet_excel",
-        "sql_basics",
-        "relational_databases",
-        "statistics_probability",
-        "python_basics",
-        "data_wrangling_pandas",
-        "data_visualization",
-        "bi_dashboards",
-        "exploratory_data_analysis",
-    ]
-    at.sidebar.multiselect[0].set_value(data_analyst_skills).run()
-    run_btn = next(b for b in at.sidebar.button if b.label == "Susun Jalur Belajar")
-    run_btn.click().run()
-    assert not at.exception
-    assert any("Seluruh Kompetensi Inti Target Sudah Terpenuhi" in md.value for md in at.markdown)

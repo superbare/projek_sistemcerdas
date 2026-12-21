@@ -1,59 +1,101 @@
-"""Centralized UI strings for SkillPath so wording revisions require no search-logic edits."""
+"""Centralized UI strings for SkillPath v2 (Machine Learning) so wording edits need no logic changes."""
 
 APP_TITLE = "SkillPath"
-APP_SUBTITLE = "Perencana jalur belajar dan transisi karir berbasis State-Space Graph Search (A* dan Beam Search)."
+APP_SUBTITLE = (
+    "Sistem prediksi karir dan rekomendasi kursus pelengkap berbasis Supervised Machine Learning "
+    "(Decision Tree, Random Forest, dan Gradient Boosting)."
+)
 
-NAV_CONTROLS_TITLE = "Parameter Pencarian"
-LABEL_TARGET_ROLE = "Target Profesi"
-LABEL_PRESET_PROFILE = "Profil Awal Cepat"
-LABEL_INITIAL_SKILLS = "Keahlian yang Sudah Dikuasai"
-LABEL_OPTIMIZATION_MODE = "Mode Optimasi Biaya Langkah"
-LABEL_HOURS_PER_WEEK = "Ketersediaan Jam Belajar per Minggu"
-LABEL_FREE_ONLY = "Hanya Modul Gratis (Audit)"
-LABEL_MAX_COURSE_HOURS = "Batas Maksimal Durasi per Modul (Jam)"
-LABEL_BEAM_WIDTH = "Lebar Berkas Beam Search (beta)"
-CTA_RUN_SEARCH = "Susun Jalur Belajar"
+NAV_CONTROLS_TITLE = "Profil & Parameter Model"
+LABEL_PRESET_PROFILE = "Profil Cepat (Preset)"
+LABEL_AGE = "Usia"
+LABEL_EDUCATION = "Pendidikan Terakhir"
+LABEL_SKILLS = "Keahlian yang Dikuasai"
+LABEL_INTERESTS = "Minat Karir"
+LABEL_MODEL_CHOICE = "Model Klasifikasi Utama"
+LABEL_FREE_ONLY = "Hanya Kursus Gratis (Audit)"
+LABEL_MAX_COURSE_HOURS = "Batas Maksimal Durasi Kursus (Jam)"
 
-PRESET_PROFILES = {
-    "Kustom (Pilih Manual)": [],
-    "Pemula Nol (Belum Ada Skill)": [],
-    "Dasar Python & SQL": ["python_basics", "sql_basics"],
-    "Lulusan Statistika & Excel": ["spreadsheet_excel", "statistics_probability", "sql_basics"],
-    "Dasar Jaringan & Linux": ["linux_fundamentals", "networking_basics"],
+CTA_RUN_PREDICT = "Prediksi Karir & Rekomendasi"
+CTA_RESET = "Reset ke Kondisi Awal"
+CTA_EXAMPLE = "Jalankan Prediksi Contoh Sekarang"
+
+DEFAULT_PRESET_KEY = "Calon Data Scientist / Analyst"
+
+MODEL_LABELS = {
+    "random_forest": "Random Forest (Ensemble Bagging)",
+    "gradient_boosting": "Gradient Boosting (Ensemble Boosting)",
+    "decision_tree": "Decision Tree (Baseline Pohon Tunggal)",
 }
 
-MODE_LABELS = {
-    "fastest": "Jalur Tercepat (Minim Jam Belajar)",
-    "cheapest": "Jalur Termurah (Minim Biaya Modul)",
-    "highest_readiness": "Kesiapan Tertinggi (Prioritas Relevansi Kerja)",
+PRESET_PROFILES = {
+    "Kustom (Pilih Manual)": {
+        "age": 26,
+        "education": "Bachelor's",
+        "skills": [],
+        "interests": [],
+    },
+    "Calon Data Scientist / Analyst": {
+        "age": 25,
+        "education": "Bachelor's",
+        "skills": ["Python", "SQL", "Data Analysis", "Statistics"],
+        "interests": ["Data Science", "Analytics"],
+    },
+    "Calon ML / AI Engineer": {
+        "age": 27,
+        "education": "Master's",
+        "skills": ["Python", "Machine Learning", "Deep Learning", "TensorFlow"],
+        "interests": ["AI", "Technology"],
+    },
+    "Calon Software / Web Developer": {
+        "age": 24,
+        "education": "Bachelor's",
+        "skills": ["HTML", "CSS", "JavaScript", "React"],
+        "interests": ["Web Development", "Software Development"],
+    },
+    "Calon Cybersecurity & Cloud Engineer": {
+        "age": 29,
+        "education": "Bachelor's",
+        "skills": ["Network Security", "Linux", "Python", "Cloud Computing"],
+        "interests": ["Cybersecurity", "Technology"],
+    },
+    "Calon UX / Graphic Designer": {
+        "age": 24,
+        "education": "Bachelor's",
+        "skills": ["Graphic Design", "UI/UX", "Prototyping", "Adobe Creative Suite"],
+        "interests": ["Design", "Digital Media"],
+    },
+    "Calon Digital Marketer": {
+        "age": 28,
+        "education": "Bachelor's",
+        "skills": ["Digital Marketing", "SEO", "Content Creation", "Social Media"],
+        "interests": ["Marketing", "Communications"],
+    },
 }
 
 TAB_LABELS = [
-    "Rencana Jalur & Alternatif",
-    "Graf DAG & Inspeksi A*",
-    "Benchmark Algoritma",
+    "Prediksi Karir & Kursus",
+    "Interpretabilitas & Feature Importance",
+    "Benchmark & Audit Dataset",
 ]
 
-EMPTY_STATE_TITLE = "Belum Ada Pencarian Dijalankan"
+EMPTY_STATE_TITLE = "Belum Ada Prediksi Dijalankan"
 EMPTY_STATE_BODY = (
-    "Pilih target profesi, centang keahlian awal Anda, atur batasan jam atau akses gratis di panel kiri, "
-    "lalu tekan tombol 'Susun Jalur Belajar' untuk memulai pencarian graf."
+    "Pilih profil cepat atau isi usia, pendidikan, keahlian, serta minat Anda di panel kiri, "
+    "lalu tekan tombol 'Prediksi Karir & Rekomendasi' untuk menjalankan klasifikasi Machine Learning."
 )
 
-ALREADY_SATISFIED_TITLE = "Seluruh Kompetensi Inti Target Sudah Terpenuhi"
-ALREADY_SATISFIED_BODY = (
-    "Daftar keahlian awal Anda sudah mencakup seluruh kompetensi yang dipersyaratkan oleh target profesi ini. "
-    "Anda dapat memilih target profesi lain atau mengurangi centang keahlian untuk simulasi jalur."
+EMPTY_INPUT_TITLE = "Profil Belum Lengkap untuk Diprediksi"
+
+NO_COURSES_TITLE = "Tidak Ada Kursus Coursera yang Memenuhi Filter Aktif"
+NO_COURSES_SUGGESTION = (
+    "Longgarkan batas maksimal durasi kursus atau matikan opsi 'Hanya Kursus Gratis (Audit)' "
+    "agar kursus penutup kesenjangan keahlian dapat ditampilkan."
 )
 
-INFEASIBLE_TITLE = "Jalur Tidak Ditemukan di Bawah Batasan Aktif"
-INFEASIBLE_SUGGESTION = (
-    "Longgarkan batas maksimal durasi per modul atau matikan filter gratis agar modul prasyarat yang terblokir dapat diakses."
-)
-
-LOADING_MESSAGE = "Menjalankan penelusuran graf A*, Beam Search, Dijkstra, dan BFS..."
+LOADING_MESSAGE = "Menjalankan model klasifikasi dan pencocokan kursus Coursera..."
 
 DATA_SOURCE_NOTE = (
-    "Sumber data: 3.522 katalog kursus Coursera dan 270 lowongan kerja bidang data/keamanan siber (Kaggle), "
-    "disaring dan dibobotkan menggunakan TF-IDF Scikit-learn."
+    "Sumber data: dataset Kaggle 'AI-based Career Recommendation System' (200 baris mentah; "
+    "100 profil konsisten setelah audit anomali) dan katalog Coursera 'coursera_courses.csv' (3.522 baris mentah)."
 )

@@ -1,14 +1,19 @@
-# SkillPath: Perencana Jalur Belajar & Transisi Karir Berbasis State-Space Search
+# SkillPath v2: Prediksi Karir & Rekomendasi Kursus Berbasis Machine Learning
 
-**SkillPath** adalah aplikasi web interaktif untuk proyek akhir mata kuliah **Sistem Cerdas** yang menerapkan metode **Searching** (*A\* Search*, *Beam Search*, *Dijkstra*, dan *BFS*) pada *Directed Acyclic Graph* (DAG) prasyarat kompetensi dan katalog kursus nyata.
+**SkillPath v2** adalah aplikasi web interaktif untuk proyek akhir mata kuliah **Sistem Cerdas** yang menerapkan metode **Supervised Machine Learning** (*Decision Tree*, *Random Forest*, dan *Gradient Boosting*) untuk memprediksi domain serta profesi karir paling cocok dari profil pengguna, dilanjutkan dengan rekomendasi kursus Coursera pelengkap berbasis **TF-IDF cosine similarity** untuk menutup *skill gap*.
 
 ---
 
 ## Ringkasan Sistem
 
-- **Metode AI:** Informed Search (*A\* Search* dengan heuristik *Max-Cost + Fractional Set-Cover* yang terbukti *admissible*) dan *Beam Search* berkapasitas $\beta$, dibandingkan langsung dengan *Dijkstra (UCS)* dan *BFS (Uninformed)*.
-- **Basis Pengetahuan:** 31 keahlian kanonik dalam struktur DAG, 171 modul kursus terkurasi dari 3.522 katalog Coursera (`coursera_courses.csv`), dan 5 target profesi industri yang dibobotkan dengan `TfidfVectorizer` (`scikit-learn`) dari 270 lowongan kerja (`data_science_jobs.csv`).
-- **Tiga Mode Optimasi:** *Jalur Tercepat* (jam belajar minimum), *Jalur Termurah* (biaya modul minimum), dan *Kesiapan Tertinggi* (prioritas relevansi kerja TF-IDF).
+- **Alasan Migrasi dari Searching ke Learning:** Sesuai masukan dosen pembimbing, penentuan karir berbasis profil pengguna lebih tepat diselesaikan dengan *Supervised Learning* (klasifikasi probabilistik) dibanding *State-Space Searching*.
+- **Dataset & Audit Kualitas:**
+  - `data/raw/career_recommendation.csv` (Kaggle *AI-based Career Recommendation System*): 200 baris mentah diaudit -> **100 profil konsisten** (`CandidateID 1–100`, 0 konflik label, 61 profil unik, 80 keahlian, 38 minat, 32 profesi spesifik dalam **8 domain karir**). Blok `CandidateID 101–200` dibuang karena terdeteksi sebagai pola siklik dengan kerusakan label (20 kelompok konflik; akurasi RF dari data bersih hanya 12,0%).
+  - `data/raw/coursera_courses.csv` (Kaggle): 3.522 baris mentah dikurasi menjadi **526 kursus Coursera unik** untuk rekomendasi penutup *skill gap*.
+- **Benchmark Model (Clean 100, 8 Domain Karir):**
+  - **Random Forest (Model Utama):** Stratified 5-Fold Acc **91,0%** (`±6,6%`), Macro F1 **90,7%**, Grouped 5-Fold Acc **71,5%** (Raw 200 Acc: 55,0%).
+  - **Gradient Boosting:** Stratified 5-Fold Acc **90,0%** (`±8,4%`), Macro F1 **89,7%**, Grouped 5-Fold Acc **54,4%** (Raw 200 Acc: 54,0%).
+  - **Decision Tree:** Stratified 5-Fold Acc **88,0%** (`±10,3%`), Macro F1 **87,1%**, Grouped 5-Fold Acc **55,3%** (Raw 200 Acc: 41,0%).
 
 ---
 
@@ -16,71 +21,62 @@
 
 ```text
 projek_sistemcerdas/
-├── app.py                            # Antarmuka web Streamlit (terpisah dari logika AI)
-├── DESIGN.md                         # Spesifikasi arah visual UI (palet, tipografi, dial)
-├── PRD.md                            # Product Requirements Document lengkap
-├── README.md                         # Panduan instalasi, QA rekan, dan deployment
-├── requirements.txt                  # Daftar dependensi Python
-├── .streamlit/config.toml            # Konfigurasi tema dasar Streamlit
+├── app.py                                     # Antarmuka web Streamlit (terpisah dari logika ML)
+├── DESIGN.md                                  # Spesifikasi arah visual UI (palet, tipografi, aksesibilitas)
+├── PRD.md                                     # Product Requirements Document SkillPath v2
+├── README.md                                  # Panduan instalasi, pengujian, dan deployment
+├── requirements.txt                           # Daftar dependensi Python
+├── .streamlit/config.toml                     # Konfigurasi tema dasar Streamlit
 ├── core/
-│   ├── data_curator.py               # Pipeline kurasi data mentah & TF-IDF Scikit-learn
-│   ├── graph_builder.py              # Loader DAG, filter batasan, & diagnostik bottleneck
-│   ├── heuristics.py                 # Kompilator bitmask, fungsi biaya, & heuristik admissible
-│   ├── models.py                     # Struktur data Skill, Course, RoleTarget, SearchResult
-│   ├── search_engine.py              # Implementasi A*, Beam Search, Dijkstra, dan BFS
-│   └── ui_copy.py                    # Pusat teks UI (aman disunting rekan tanpa ubah logika)
+│   ├── ml_models.py                           # Dataclass audit, benchmark, prediksi, dan kursus
+│   ├── ml_pipeline.py                         # Audit data, encoder, pelatihan & evaluasi 3 model pohon
+│   ├── course_recommender.py                  # Kurasi katalog & rekomendasi kursus TF-IDF Coursera
+│   └── ui_copy.py                             # Pusat teks UI & profil preset
 ├── data/
-│   ├── raw/                          # Dataset sumber Kaggle & dokumentasi aturan (SOURCES.md)
-│   └── processed/                    # Basis pengetahuan JSON siap pakai aplikasi
+│   ├── raw/                                   # Dataset sumber Kaggle & dokumentasi audit (SOURCES.md)
+│   └── processed/                             # Artefak terlatih (career_clean.csv, ml_bundle.joblib, json)
 ├── notebooks/
-│   ├── 01_data_curation_and_graph.ipynb
-│   └── 02_search_benchmark_eval.ipynb
+│   └── 01_ml_career_pipeline_and_eval.ipynb   # Notebook audit data, benchmark, & ekspor grafik
 ├── tests/
-│   ├── test_search_engine.py         # Uji unit optimalitas, admissibility, & edge case
-│   └── test_app_ui.py                # Uji integrasi antarmuka Streamlit AppTest
+│   ├── test_ml_pipeline.py                    # Uji unit audit data, invariant probabilitas, & filter kursus
+│   └── test_app_ui.py                         # Uji integrasi antarmuka Streamlit AppTest
 └── docs/
-    ├── assets/                       # Grafik dan tabel CSV keluaran eksperimen notebook
-    ├── LAPORAN_AKHIR.md              # Naskah laporan akhir akademik lengkap
-    ├── SLIDE_BLUEPRINT.md            # Blueprint 14 slide presentasi + speaker notes
-    └── PANDUAN_DEMO_PRESENTASI.md    # Runbook demo, skrip video, & bank 10 Q&A penguji
+    ├── assets/                                # Grafik PNG dan CSV hasil evaluasi model
+    └── LAPORAN_AKHIR.md                       # Naskah laporan akhir akademik SkillPath v2
 ```
 
 ---
 
-## Panduan Menjalankan Aplikasi Secara Lokal (Untuk Rekan Kelompok & Penguji)
+## Panduan Menjalankan Aplikasi Secara Lokal
 
-1. **Siapkan lingkungan Python (disarankan Python 3.10+ atau 3.9+):**
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate   # Windows: .venv\Scripts\activate
+1. **Siapkan virtual environment Python (disarankan Python 3.10+):**
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\activate
    ```
 2. **Pasang seluruh dependensi:**
-   ```bash
+   ```powershell
    pip install -r requirements.txt
    ```
-3. **Jalankan pengujian otomatis (opsional untuk memverifikasi mesin AI & UI):**
-   ```bash
-   python3 -m pytest -v tests/
+3. **Latih ulang model & bangun katalog kursus (opsional, artefak sudah tersedia di `data/processed/`):**
+   ```powershell
+   python -m core.ml_pipeline
+   python -m core.course_recommender
    ```
-4. **Jalankan aplikasi web Streamlit:**
-   ```bash
+4. **Jalankan pengujian otomatis:**
+   ```powershell
+   python -m pytest -v tests/
+   ```
+5. **Jalankan aplikasi web Streamlit:**
+   ```powershell
    streamlit run app.py
    ```
-   Aplikasi akan terbuka otomatis di peramban pada alamat `http://localhost:8501`.
-
----
-
-## Panduan Revisi Ringan untuk Rekan Kelompok
-
-- **Mengubah teks/istilah antarmuka web:** Sunting langsung [core/ui_copy.py](core/ui_copy.py). Anda tidak perlu mengubah `core/search_engine.py` atau `app.py`.
-- **Memperbarui basis pengetahuan dari data mentah:** Jalankan `python3 core/data_curator.py` atau eksekusi ulang `notebooks/01_data_curation_and_graph.ipynb`.
+   Aplikasi terbuka di `http://localhost:8501`.
 
 ---
 
 ## Panduan Deployment ke Streamlit Community Cloud
 
-1. Unggah seluruh isi repositori ini (termasuk `data/processed/`, `app.py`, `core/`, `.streamlit/config.toml`, dan `requirements.txt`) ke repositori GitHub Anda.
-2. Buka [share.streamlit.io](https://share.streamlit.io) dan masuk menggunakan akun GitHub.
-3. Klik **New app**, pilih repositori dan branch `main`, lalu isi kolom *Main file path* dengan `app.py`.
-4. Klik **Deploy** dan tunggu hingga proses instalasi `requirements.txt` selesai.
-5. Setelah URL publik aktif, salin tautan tersebut ke bagian atas `README.md`, laporan akhir, dan slide presentasi Sesi 15.
+1. Unggah isi repositori (termasuk `data/processed/`, `app.py`, `core/`, `.streamlit/config.toml`, dan `requirements.txt`) ke GitHub.
+2. Buka [share.streamlit.io](https://share.streamlit.io), klik **New app**, pilih repositori dan branch `main`, lalu isi *Main file path* dengan `app.py`.
+3. Klik **Deploy** hingga instalasi dependensi selesai.
