@@ -8,6 +8,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 
+# Uji UI 1: memastikan halaman awal (Empty State) memuat 3 metrik dataset tanpa error.
 def test_app_initial_empty_state_and_reset() -> None:
     at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=20)
     at.run()

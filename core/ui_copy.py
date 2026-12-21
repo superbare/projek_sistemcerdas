@@ -1,5 +1,6 @@
 """Centralized UI strings for SkillPath v2 (Machine Learning) so wording edits need no logic changes."""
 
+# Kumpulan seluruh teks label dan pesan antarmuka agar mudah direvisi tanpa menyentuh logika AI.
 APP_TITLE = "SkillPath"
 APP_SUBTITLE = (
     "Sistem prediksi karir dan rekomendasi kursus pelengkap berbasis Supervised Machine Learning "

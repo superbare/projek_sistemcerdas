@@ -24,6 +24,7 @@ st.set_page_config(
 )
 
 
+# Menyuntikkan gaya CSS sesuai spesifikasi DESIGN.md (palet, tipografi, border datar, responsif mobile).
 def _inject_design_styles() -> None:
     st.markdown(
         """
@@ -185,6 +186,7 @@ def _inject_design_styles() -> None:
     )
 
 
+# Menyimpan objek KnowledgeBase di cache agar JSON tidak dibaca ulang setiap kali slider digeser.
 @st.cache_resource
 def load_predictor() -> CareerPredictor:
     return CareerPredictor(
@@ -366,6 +368,7 @@ def _render_course_cards(courses: List[RecommendedCourse]) -> None:
                 st.write(f"**Tautan resmi Coursera:** [{c.url}]({c.url})")
 
 
+# Alur utama aplikasi Streamlit: sidebar input, eksekusi 4 algoritma, penanganan error, dan 3 tab hasil.
 def main() -> None:
     _inject_design_styles()
     predictor = load_predictor()
