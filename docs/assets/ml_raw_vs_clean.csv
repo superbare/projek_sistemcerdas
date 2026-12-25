@@ -1,7 +1,7 @@
 model,dataset,stratified_accuracy,grouped_accuracy
-Decision Tree,Raw Kaggle (200 baris),0.41,0.305
-Decision Tree,Clean Terkurasi (100 baris),0.88,0.5525
-Random Forest,Raw Kaggle (200 baris),0.55,0.44
-Random Forest,Clean Terkurasi (100 baris),0.91,0.7148
-Gradient Boosting,Raw Kaggle (200 baris),0.54,0.425
-Gradient Boosting,Clean Terkurasi (100 baris),0.9,0.5436
+Decision Tree,Raw Kaggle (200 baris),0.41,0.3957
+Decision Tree,Clean Terkurasi (100 baris),0.88,0.5933
+Random Forest,Raw Kaggle (200 baris),0.55,0.4591
+Random Forest,Clean Terkurasi (100 baris),0.9,0.7101
+Gradient Boosting,Raw Kaggle (200 baris),0.54,0.4446
+Gradient Boosting,Clean Terkurasi (100 baris),0.9,0.5994

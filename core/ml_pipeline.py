@@ -105,6 +105,7 @@ MODEL_SPECS: Dict[str, Tuple[str, object]] = {
     ),
 }
 
+# [SUMBER DATA] Lokasi default dataset mentah Kaggle, folder olahan, dan aset grafik.
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_RAW_CAREER_CSV = ROOT_DIR / "data" / "raw" / "career_recommendation.csv"
 DEFAULT_PROCESSED_DIR = ROOT_DIR / "data" / "processed"
@@ -125,6 +126,7 @@ def parse_semicolon_list(val: str) -> List[str]:
     return items
 
 
+# [METODE LEARNING - Feature Encoding] Mengubah Age, Education, Skills, dan Interests menjadi matriks numerik biner.
 class CareerFeatureEncoder:
     """Encodes Age, Education, Skills, and Interests into a numeric matrix."""
 
@@ -207,6 +209,7 @@ def _count_conflict_groups(df: pd.DataFrame) -> int:
     return int((grouped > 1).sum())
 
 
+# [METODE LEARNING - Data Cleaning & Audit] Mengaudit 200 baris mentah dan membuang blok anomali CandidateID 101-200.
 def clean_career_dataset(raw_df: pd.DataFrame) -> Tuple[pd.DataFrame, DatasetAuditReport]:
     """Audit raw Kaggle dataset and remove the corrupted cycling block (CandidateID > 100)."""
     df = raw_df.copy()
@@ -286,6 +289,7 @@ def _build_profiles(clean_df: pd.DataFrame) -> Tuple[Dict[str, Dict], Dict[str, 
     return role_profiles, family_profiles
 
 
+# [METODE LEARNING - Training & Cross-Validation] Melatih dan mengevaluasi Decision Tree, Random Forest, dan Gradient Boosting.
 def train_and_evaluate_all(
     raw_csv_path: Path = DEFAULT_RAW_CAREER_CSV,
     processed_dir: Path = DEFAULT_PROCESSED_DIR,
@@ -491,6 +495,7 @@ def train_and_evaluate_all(
     return bundle
 
 
+# [METODE LEARNING - Inference CareerPredictor] Memuat ml_bundle.joblib dan memprediksi domain, profesi, serta skill gap.
 class CareerPredictor:
     """Inference wrapper for SkillPath v2 tree-based career classification models."""
 

@@ -11,9 +11,9 @@
   - `data/raw/career_recommendation.csv` (Kaggle *AI-based Career Recommendation System*): 200 baris mentah diaudit -> **100 profil konsisten** (`CandidateID 1–100`, 0 konflik label, 61 profil unik, 80 keahlian, 38 minat, 32 profesi spesifik dalam **8 domain karir**). Blok `CandidateID 101–200` dibuang karena terdeteksi sebagai pola siklik dengan kerusakan label (20 kelompok konflik; akurasi RF dari data bersih hanya 12,0%).
   - `data/raw/coursera_courses.csv` (Kaggle): 3.522 baris mentah dikurasi menjadi **526 kursus Coursera unik** untuk rekomendasi penutup *skill gap*.
 - **Benchmark Model (Clean 100, 8 Domain Karir):**
-  - **Random Forest (Model Utama):** Stratified 5-Fold Acc **91,0%** (`±6,6%`), Macro F1 **90,7%**, Grouped 5-Fold Acc **71,5%** (Raw 200 Acc: 55,0%).
-  - **Gradient Boosting:** Stratified 5-Fold Acc **90,0%** (`±8,4%`), Macro F1 **89,7%**, Grouped 5-Fold Acc **54,4%** (Raw 200 Acc: 54,0%).
-  - **Decision Tree:** Stratified 5-Fold Acc **88,0%** (`±10,3%`), Macro F1 **87,1%**, Grouped 5-Fold Acc **55,3%** (Raw 200 Acc: 41,0%).
+  - **Random Forest (Model Utama):** Stratified 5-Fold Acc **90,0%** (`±5,5%`), Macro F1 **90,1%**, Grouped 5-Fold Acc **71,0%** (Raw 200 Acc: 55,0%).
+  - **Gradient Boosting:** Stratified 5-Fold Acc **90,0%** (`±8,4%`), Macro F1 **89,7%**, Grouped 5-Fold Acc **59,9%** (Raw 200 Acc: 54,0%).
+  - **Decision Tree:** Stratified 5-Fold Acc **88,0%** (`±10,3%`), Macro F1 **87,1%**, Grouped 5-Fold Acc **59,3%** (Raw 200 Acc: 41,0%).
 
 ---
 

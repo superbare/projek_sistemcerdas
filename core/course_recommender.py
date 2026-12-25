@@ -34,6 +34,7 @@ DIFFICULTY_COST: Dict[str, Tuple[str, int]] = {
     "Advanced": ("Spesialisasi Lanjutan", 60),
 }
 
+# [SUMBER DATA] Lokasi katalog mentah Coursera (3.522 baris) dan katalog terkurasi JSON (526 kursus).
 DEFAULT_RAW_COURSERA_CSV = ROOT_DIR / "data" / "raw" / "coursera_courses.csv"
 DEFAULT_CATALOG_JSON = DEFAULT_PROCESSED_DIR / "coursera_catalog_ml.json"
 
@@ -46,6 +47,7 @@ def _compute_course_hours_and_cost(difficulty: str, description: str) -> Tuple[i
     return int(hours), access_tier, int(cost_index)
 
 
+# [METODE LEARNING - Content-Based TF-IDF] Mengkurasi kursus Coursera per domain karir menggunakan TfidfVectorizer + cosine similarity.
 def build_coursera_catalog(
     raw_csv_path: Path = DEFAULT_RAW_COURSERA_CSV,
     processed_dir: Path = DEFAULT_PROCESSED_DIR,
@@ -130,6 +132,7 @@ def build_coursera_catalog(
     return catalog
 
 
+# [METODE LEARNING - CourseRecommender] Memperingkatkan kursus penutup skill gap dengan TF-IDF cosine similarity.
 class CourseRecommender:
     """TF-IDF cosine recommender matching predicted career & skill gaps to Coursera courses."""
 

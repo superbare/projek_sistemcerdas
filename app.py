@@ -12,6 +12,7 @@ from core.ml_models import PredictionResult, RecommendedCourse
 from core.ml_pipeline import CareerPredictor
 
 
+# [SUMBER DATA] Lokasi dataset mentah Kaggle dan artefak model ML terlatih.
 ROOT_DIR = Path(__file__).resolve().parent
 DATA_PROCESSED_DIR = ROOT_DIR / "data" / "processed"
 RAW_CAREER_CSV = ROOT_DIR / "data" / "raw" / "career_recommendation.csv"
@@ -186,7 +187,7 @@ def _inject_design_styles() -> None:
     )
 
 
-# Menyimpan objek KnowledgeBase di cache agar JSON tidak dibaca ulang setiap kali slider digeser.
+# [ALUR DEMO - STEP 1] Memuat bundle model ML dan katalog kursus Coursera ke cache Streamlit.
 @st.cache_resource
 def load_predictor() -> CareerPredictor:
     return CareerPredictor(
@@ -235,6 +236,7 @@ def _on_preset_change() -> None:
         _apply_preset(preset_name)
 
 
+# [FITUR 10 - Ekspor Laporan Markdown & CSV] Menyusun ringkasan prediksi karir dan kursus ke Markdown/CSV.
 def _format_markdown_report(
     age: int,
     education: str,
@@ -296,6 +298,7 @@ def _format_courses_csv(courses: List[RecommendedCourse]) -> str:
     return buf.getvalue()
 
 
+# [FITUR 1 - Empty State & Ringkasan Dataset] Menampilkan panduan awal dan cakupan 8 domain karir sebelum prediksi.
 def _render_empty_state(predictor: CareerPredictor, recommender: CourseRecommender) -> None:
     st.markdown(
         f"""
@@ -328,6 +331,7 @@ def _render_empty_state(predictor: CareerPredictor, recommender: CourseRecommend
     st.caption(ui_copy.DATA_SOURCE_NOTE)
 
 
+# [FITUR 7 - Rekomendasi Kursus Coursera] Menampilkan kartu kursus pelengkap penutup skill gap.
 def _render_course_cards(courses: List[RecommendedCourse]) -> None:
     for idx, c in enumerate(courses, start=1):
         idx_cls = "sp-step-idx sp-step-idx-accent" if idx == 1 else "sp-step-idx"
@@ -368,7 +372,7 @@ def _render_course_cards(courses: List[RecommendedCourse]) -> None:
                 st.write(f"**Tautan resmi Coursera:** [{c.url}]({c.url})")
 
 
-# Alur utama aplikasi Streamlit: sidebar input, eksekusi 4 algoritma, penanganan error, dan 3 tab hasil.
+# [ALUR DEMO - STEP 2] Alur utama aplikasi Streamlit: sidebar input, inferensi ML, rekomendasi kursus, dan 3 tab hasil.
 def main() -> None:
     _inject_design_styles()
     predictor = load_predictor()
@@ -388,12 +392,14 @@ def main() -> None:
 
     with st.sidebar:
         st.header(ui_copy.NAV_CONTROLS_TITLE)
+        # [FITUR 2 - Profil Cepat (Preset)] Mengisi otomatis usia, pendidikan, skill, dan minat dari preset.
         st.selectbox(
             ui_copy.LABEL_PRESET_PROFILE,
             options=list(ui_copy.PRESET_PROFILES.keys()),
             key="preset_choice",
             on_change=_on_preset_change,
         )
+        # [FITUR 3 - Input Profil & Parameter Model] Input usia, pendidikan, keahlian, minat, serta pilihan model & filter kursus.
         age = st.slider(
             ui_copy.LABEL_AGE,
             min_value=18,
@@ -451,6 +457,7 @@ def main() -> None:
             st.rerun()
         return
 
+    # [ALUR DEMO - STEP 3] Menjalankan inferensi model ML terpilih pada profil pengguna.
     with st.spinner(ui_copy.LOADING_MESSAGE):
         prediction = predictor.predict(
             age=age,
@@ -473,6 +480,7 @@ def main() -> None:
         )
         return
 
+    # [ALUR DEMO - STEP 4] Mencocokkan skill gap ke katalog Coursera menggunakan TF-IDF cosine similarity.
     top_fam = prediction.top_families[0]
     courses = recommender.recommend(
         predicted_family=top_fam.family,
@@ -486,6 +494,7 @@ def main() -> None:
     prediction.recommended_courses = courses
     active_bm = predictor.benchmarks[selected_model_key]
 
+    # [FITUR 4 - Ringkasan KPI Prediksi] Menampilkan 4 metrik utama hasil klasifikasi dan kesiapan skill.
     m1, m2, m3, m4 = st.columns(4)
     m1.metric("Domain Karir Teratas", top_fam.family, f"{top_fam.probability * 100:.1f}% keyakinan")
     m2.metric("Profesi Spesifik Disarankan", prediction.top_specific_role)
@@ -503,6 +512,7 @@ def main() -> None:
     tab1, tab2, tab3 = st.tabs(ui_copy.TAB_LABELS)
 
     with tab1:
+        # [FITUR 5 - Top-3 Domain Karir & Peringkat Profesi Spesifik] Visualisasi probabilitas domain dan sub-role.
         st.subheader("Top-3 Prediksi Domain Karir")
         prob_df = pd.DataFrame(
             [
@@ -540,6 +550,7 @@ def main() -> None:
         )
         st.dataframe(sub_df, use_container_width=True, hide_index=True)
 
+        # [FITUR 6 - Analisis Kecocokan & Kesenjangan Skill] Menampilkan skill cocok dan skill gap utama.
         st.subheader("Analisis Kecocokan & Kesenjangan Skill")
         col_s1, col_s2 = st.columns(2)
         with col_s1:
@@ -599,6 +610,7 @@ def main() -> None:
             )
 
     with tab2:
+        # [FITUR 8 - Interpretabilitas & Feature Importance] Menjelaskan bobot fitur aktif, fitur global, dan aturan Decision Tree.
         st.subheader(f"Mengapa {active_bm.model_name} Memilih {top_fam.family}?")
         st.caption(
             "Bobot pentingnya fitur aktif pada profil Anda berdasarkan nilai feature_importances_ model terpilih."
@@ -641,6 +653,7 @@ def main() -> None:
             st.code(predictor.tree_rules_text, language="text")
 
     with tab3:
+        # [FITUR 9 - Benchmark & Audit Dataset] Menampilkan perbandingan 3 model, Confusion Matrix, dan audit data Kaggle.
         st.subheader("Perbandingan Performa: Decision Tree vs Random Forest vs Gradient Boosting")
         bench_rows = []
         raw_clean_rows = []

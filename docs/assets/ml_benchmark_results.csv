@@ -1,4 +1,4 @@
 model_key,model,stratified_accuracy,stratified_accuracy_std,stratified_precision_macro,stratified_recall_macro,stratified_f1_macro,stratified_f1_weighted,grouped_accuracy,grouped_accuracy_std,grouped_f1_macro,raw_200_stratified_accuracy,raw_200_grouped_accuracy,train_time_ms,predict_time_ms
-decision_tree,Decision Tree,0.88,0.103,0.9031,0.8771,0.8711,0.8705,0.5525,0.1002,0.5224,0.41,0.305,2.89,0.66
-random_forest,Random Forest,0.91,0.0663,0.9437,0.9167,0.9072,0.9067,0.7148,0.1628,0.6696,0.55,0.44,365.21,20.09
-gradient_boosting,Gradient Boosting,0.9,0.0837,0.9408,0.9021,0.8974,0.8939,0.5436,0.1699,0.5022,0.54,0.425,900.41,3.05
+decision_tree,Decision Tree,0.88,0.103,0.9031,0.8771,0.8711,0.8705,0.5933,0.0932,0.4939,0.41,0.3957,0.84,0.09
+random_forest,Random Forest,0.9,0.0548,0.9417,0.9062,0.9014,0.8945,0.7101,0.1356,0.6271,0.55,0.4591,139.49,7.21
+gradient_boosting,Gradient Boosting,0.9,0.0837,0.9408,0.9021,0.8974,0.8939,0.5994,0.1063,0.5582,0.54,0.4446,368.8,1.12

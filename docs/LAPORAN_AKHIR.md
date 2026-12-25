@@ -8,7 +8,7 @@
 
 ## Abstrak
 
-Menentukan jalur karir yang sesuai dengan keahlian, minat, dan latar belakang pendidikan merupakan tantangan umum bagi mahasiswa maupun pencari kerja. Pada iterasi awal proyek, pendekatan *State-Space Searching* kurang tepat karena pengguna harus menentukan target karirnya sendiri sebelum sistem bekerja. Laporan ini menyajikan **SkillPath v2**, aplikasi web berbasis **Supervised Machine Learning** yang secara otomatis memprediksi domain dan profesi karir pengguna dari profil individu serta merekomendasikan kursus Coursera untuk menutup *skill gap*. Dataset utama *AI-based Career Recommendation System* dari Kaggle (200 baris mentah) terlebih dahulu melalui audit kualitas data yang menemukan kerusakan label siklik pada baris `CandidateID 101–200` (20 kelompok konflik; akurasi *Random Forest* dari data bersih hanya 12,0% pada blok tersebut). Setelah disaring menjadi **100 profil konsisten** (0 konflik label, 61 profil unik, 32 profesi spesifik dalam **8 domain karir**), tiga model berbasis pohon dievaluasi menggunakan *Stratified 5-Fold Cross-Validation* dan *Stratified Group 5-Fold CV*. **Random Forest** mencatat performa terbaik dengan akurasi Stratified **91,00% (±6,63%)**, Macro F1 **90,72%**, dan akurasi Grouped **71,48%**, melampaui **Gradient Boosting** (90,00% Stratified; 54,36% Grouped) dan **Decision Tree** (88,00% Stratified; 55,25% Grouped). Pembersihan anomali terbukti meningkatkan akurasi Stratified sebesar **+36 hingga +47 poin persentase** dibanding data mentah. Hasil prediksi dipadukan dengan pencocokan **526 kursus Coursera terkurasi** menggunakan `TfidfVectorizer` dan *cosine similarity*. Seluruh **9 kasus uji `pytest`** (unit & integrasi UI Streamlit `AppTest`) lulus tanpa galat.
+Menentukan jalur karir yang sesuai dengan keahlian, minat, dan latar belakang pendidikan merupakan tantangan umum bagi mahasiswa maupun pencari kerja. Pada iterasi awal proyek, pendekatan *State-Space Searching* kurang tepat karena pengguna harus menentukan target karirnya sendiri sebelum sistem bekerja. Laporan ini menyajikan **SkillPath v2**, aplikasi web berbasis **Supervised Machine Learning** yang secara otomatis memprediksi domain dan profesi karir pengguna dari profil individu serta merekomendasikan kursus Coursera untuk menutup *skill gap*. Dataset utama *AI-based Career Recommendation System* dari Kaggle (200 baris mentah) terlebih dahulu melalui audit kualitas data yang menemukan kerusakan label siklik pada baris `CandidateID 101–200` (20 kelompok konflik; akurasi *Random Forest* dari data bersih hanya 12,0% pada blok tersebut). Setelah disaring menjadi **100 profil konsisten** (0 konflik label, 61 profil unik, 32 profesi spesifik dalam **8 domain karir**), tiga model berbasis pohon dievaluasi menggunakan *Stratified 5-Fold Cross-Validation* dan *Stratified Group 5-Fold CV*. **Random Forest** mencatat performa paling seimbang dengan akurasi Stratified **90,00% (±5,48%)**, Macro F1 **90,14%**, dan akurasi Grouped **71,01%**, mengungguli **Gradient Boosting** (90,00% Stratified; 59,94% Grouped) dan **Decision Tree** (88,00% Stratified; 59,33% Grouped). Pembersihan anomali terbukti meningkatkan akurasi Stratified sebesar **+35 hingga +47 poin persentase** dibanding data mentah. Hasil prediksi dipadukan dengan pencocokan **526 kursus Coursera terkurasi** menggunakan `TfidfVectorizer` dan *cosine similarity*. Seluruh **9 kasus uji `pytest`** (unit & integrasi UI Streamlit `AppTest`) lulus tanpa galat.
 
 ---
 
@@ -88,21 +88,21 @@ Dari 3.522 kursus Coursera mentah, disaring baris dengan kesulitan terkalibrasi,
 
 | Model | Stratified 5-Fold Acc | Precision (Macro) | Recall (Macro) | F1 (Macro) | F1 (Weighted) | Grouped 5-Fold Acc | Grouped F1 (Macro) | Raw 200 Strat. Acc | Raw 200 Grouped Acc | Train (ms) | Predict (ms) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Decision Tree** | 0,8800 (±0,1030) | 0,9031 | 0,8771 | 0,8711 | 0,8705 | 0,5525 (±0,1002) | 0,5224 | 0,4100 | 0,3050 | 3,18 | 0,29 |
-| **Random Forest** | **0,9100 (±0,0663)** | **0,9437** | **0,9167** | **0,9072** | **0,9067** | **0,7148 (±0,1628)** | **0,6696** | 0,5500 | 0,4400 | 375,02 | 18,06 |
-| **Gradient Boosting** | 0,9000 (±0,0837) | 0,9408 | 0,9021 | 0,8974 | 0,8939 | 0,5436 (±0,1699) | 0,5022 | 0,5400 | 0,4250 | 940,39 | 2,84 |
+| **Decision Tree** | 0,8800 (±0,1030) | 0,9031 | 0,8771 | 0,8711 | 0,8705 | 0,5933 (±0,1084) | 0,4939 | 0,4100 | 0,3050 | 1,24 | 0,13 |
+| **Random Forest** | **0,9000 (±0,0548)** | **0,9474** | **0,9083** | **0,9014** | **0,8945** | **0,7101 (±0,1529)** | **0,6271** | 0,5500 | 0,4400 | 114,40 | 6,95 |
+| **Gradient Boosting** | 0,9000 (±0,0837) | 0,9408 | 0,9021 | 0,8974 | 0,8939 | 0,5994 (±0,1886) | 0,5582 | 0,5400 | 0,4250 | 397,87 | 1,89 |
 
 ![Perbandingan Akurasi Model Pohon](assets/ml_benchmark_comparison.png)
 
 ![Dampak Pembersihan Data Raw vs Clean](assets/ml_raw_vs_clean.png)
 
 ### 4.2 Analisis Temuan Utama
-1. **Keunggulan Generalisasi Random Forest:** Pada *Stratified 5-Fold CV*, ketiga model meraih akurasi tinggi (88%–91%). Namun, pada evaluasi ketat *Grouped 5-Fold CV* (seluruh kombinasi `(Skills, Interests)` duplikat dipisahkan antar-fold), **Random Forest unggul jauh (71,48%)** dibanding Decision Tree (55,25%) dan Gradient Boosting (54,36%). Hal ini membuktikan efek stabilisasi *bagging* pada dataset tabular kecil.
-2. **Dampak Kritis Audit Data:** Membuang blok anomali siklik `ID 101–200` meningkatkan akurasi Stratified sebesar **+47,0 poin persentase** pada Decision Tree (41,0% → 88,0%), **+36,0 poin persentase** pada Random Forest (55,0% → 91,0%), dan **+36,0 poin persentase** pada Gradient Boosting (54,0% → 90,0%).
-3. **Trade-off Kecepatan:** Decision Tree paling cepat (latih 3,18 ms; prediksi 0,29 ms) dan paling mudah dibaca aturannya, sedangkan Random Forest tetap sangat responsif untuk web interaktif (~18 ms per batch 100 baris).
+1. **Keunggulan Generalisasi Random Forest:** Pada *Stratified 5-Fold CV*, ketiga model meraih akurasi tinggi (88%–90%). Namun, pada evaluasi ketat *Grouped 5-Fold CV* (seluruh kombinasi `(Skills, Interests)` duplikat dipisahkan antar-fold), **Random Forest unggul jauh (71,01%)** dibanding Decision Tree (59,33%) dan Gradient Boosting (59,94%). Hal ini membuktikan efek stabilisasi *bagging* pada dataset tabular kecil.
+2. **Dampak Kritis Audit Data:** Membuang blok anomali siklik `ID 101–200` meningkatkan akurasi Stratified sebesar **+47,0 poin persentase** pada Decision Tree (41,0% → 88,0%), **+35,0 poin persentase** pada Random Forest (55,0% → 90,0%), dan **+36,0 poin persentase** pada Gradient Boosting (54,0% → 90,0%).
+3. **Trade-off Kecepatan:** Decision Tree paling cepat (latih 1,24 ms; prediksi 0,13 ms) dan paling mudah dibaca aturannya, sedangkan Random Forest tetap sangat responsif untuk web interaktif (~6,95 ms per batch 100 baris).
 
 ### 4.3 Verifikasi Otomatis (`pytest`)
-Seluruh **9 pengujian otomatis** pada `tests/test_ml_pipeline.py` dan `tests/test_app_ui.py` lulus (**9 passed in 12.88s**), mencakup:
+Seluruh **9 pengujian otomatis** pada `tests/test_ml_pipeline.py` dan `tests/test_app_ui.py` lulus (**9 passed in 2.51s**), mencakup:
 - Verifikasi laporan audit (`raw=200`, `clean=100`, `clean_conflicts=0`, `noisy_half_acc < 0.25`).
 - Validasi total *confusion matrix* (= 100) serta lonjakan akurasi >= 20% pasca-pembersihan untuk ketiga model.
 - Invarian probabilitas (`sum ≈ 1.0`, rentang `[0, 1]`) dan kesesuaian domain prediksi pada 4 profil uji realistis.
@@ -114,8 +114,8 @@ Seluruh **9 pengujian otomatis** pada `tests/test_ml_pipeline.py` dan `tests/tes
 
 ### 5.1 Kesimpulan
 1. Pergeseran **SkillPath v2** dari *Searching* ke *Supervised Machine Learning* menjawab langsung masukan dosen: sistem kini menentukan domain dan profesi karir secara data-driven sekaligus merekomendasikan kursus Coursera untuk menutup *skill gap*.
-2. Audit data membuktikan pentingnya verifikasi kualitas dataset publik sebelum pelatihan—membuang blok anomali siklik meningkatkan akurasi model hingga +47 poin persentase.
-3. **Random Forest** dipilih sebagai model utama karena paling seimbang antara akurasi Stratified (91,0%), generalisasi Grouped CV (71,48%), dan stabilitas *feature importance*.
+2. Audit data membuktikan pentingnya verifikasi kualitas dataset publik sebelum pelatihan: membuang blok anomali siklik meningkatkan akurasi model hingga +47 poin persentase.
+3. **Random Forest** dipilih sebagai model utama karena paling seimbang antara akurasi Stratified (90,0%), generalisasi Grouped CV (71,01%), dan stabilitas *feature importance*.
 
 ### 5.2 Pengembangan ke Depan
 - Mengumpulkan dataset riwayat alumni/mahasiswa nyata berskala lebih besar (non-sintetis) untuk meningkatkan generalisasi ke 32 profesi spesifik secara langsung.
