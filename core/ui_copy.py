@@ -1,21 +1,28 @@
 """Centralized UI strings for SkillPath v2 (Machine Learning) so wording edits need no logic changes."""
 
-# Kumpulan seluruh teks label dan pesan antarmuka agar mudah direvisi tanpa menyentuh logika AI.
+# Kumpulan seluruh teks label dan pesan antarmuka (gaya Jembatan Profesional) agar mudah direvisi tanpa menyentuh logika AI.
 APP_TITLE = "SkillPath"
 APP_SUBTITLE = (
     "Sistem prediksi karir dan rekomendasi kursus pelengkap berbasis Supervised Machine Learning "
-    "(Decision Tree, Random Forest, dan Gradient Boosting)."
+    "(Random Forest, Gradient Boosting, Decision Tree, serta TF-IDF & Cosine Similarity)."
 )
 
 NAV_CONTROLS_TITLE = "Profil & Parameter Model"
-LABEL_PRESET_PROFILE = "Profil Cepat (Preset)"
+LABEL_PRESET_PROFILE = "Contoh Profil Cepat (Preset)"
+HELP_PRESET_PROFILE = "Pilih contoh profil siap pakai untuk mengisi usia, jenjang pendidikan, keahlian, dan minat secara otomatis."
 LABEL_AGE = "Usia"
-LABEL_EDUCATION = "Pendidikan Terakhir"
-LABEL_SKILLS = "Keahlian yang Dikuasai"
-LABEL_INTERESTS = "Minat Karir"
+HELP_AGE = "Usia Anda saat ini (rentang 18 hingga 55 tahun sesuai data latih)."
+LABEL_EDUCATION = "Pendidikan Terakhir / Jenjang Saat Ini (Education)"
+HELP_EDUCATION = "Pilihan mengikuti dataset latih: Bachelor's (S1), Master's (S2), dan PhD (S3). Dapat diisi oleh lulusan maupun mahasiswa tingkat akhir."
+LABEL_SKILLS = "Keahlian yang Dikuasai (Skills)"
+HELP_SKILLS = "Pilih satu atau lebih keahlian teknis/non-teknis yang sudah Anda kuasai."
+LABEL_INTERESTS = "Minat Karir (Interests)"
+HELP_INTERESTS = "Pilih bidang karir yang paling Anda minati."
 LABEL_MODEL_CHOICE = "Model Klasifikasi Utama"
+HELP_MODEL_CHOICE = "Random Forest adalah model utama (akurasi validasi tertinggi dan paling stabil); dua model lain tersedia sebagai pembanding."
 LABEL_FREE_ONLY = "Hanya Kursus Gratis (Audit)"
 LABEL_MAX_COURSE_HOURS = "Batas Maksimal Durasi Kursus (Jam)"
+HELP_MAX_COURSE_HOURS = "Saring kursus Coursera berdasarkan estimasi durasi belajar (6 hingga 38 jam)."
 
 CTA_RUN_PREDICT = "Prediksi Karir & Rekomendasi"
 CTA_RESET = "Reset ke Kondisi Awal"
@@ -24,9 +31,9 @@ CTA_EXAMPLE = "Jalankan Prediksi Contoh Sekarang"
 DEFAULT_PRESET_KEY = "Calon Data Scientist / Analyst"
 
 MODEL_LABELS = {
-    "random_forest": "Random Forest (Ensemble Bagging)",
-    "gradient_boosting": "Gradient Boosting (Ensemble Boosting)",
-    "decision_tree": "Decision Tree (Baseline Pohon Tunggal)",
+    "random_forest": "Random Forest (Model Utama - Bagging)",
+    "gradient_boosting": "Gradient Boosting (Pembanding - Boosting)",
+    "decision_tree": "Decision Tree (Pembanding - Pohon Tunggal)",
 }
 
 PRESET_PROFILES = {
@@ -76,14 +83,20 @@ PRESET_PROFILES = {
 
 TAB_LABELS = [
     "Prediksi Karir & Kursus",
-    "Interpretabilitas & Feature Importance",
+    "Faktor Penentu (Feature Importance)",
     "Benchmark & Audit Dataset",
 ]
 
-EMPTY_STATE_TITLE = "Belum Ada Prediksi Dijalankan"
+EMPTY_STATE_TITLE = "Mulai Pemetaan Karir"
 EMPTY_STATE_BODY = (
-    "Pilih profil cepat atau isi usia, pendidikan, keahlian, serta minat Anda di panel kiri, "
-    "lalu tekan tombol 'Prediksi Karir & Rekomendasi' untuk menjalankan klasifikasi Machine Learning."
+    "Pilih Contoh Profil Cepat (Preset) atau isi profil Anda di panel kiri, "
+    "lalu tekan 'Prediksi Karir & Rekomendasi' untuk melihat hasil."
+)
+EXPLAIN_EMPTY_DATASET = (
+    "Dataset utama 'AI-based Career Recommendation System' (200 baris mentah Kaggle) telah diaudit: "
+    "blok CandidateID 101-200 dibuang karena konflik label siklik, menyisakan 100 Data Latih Valid (Clean Dataset) "
+    "dengan 61 profil unik, 0 konflik label, dan 32 profesi dalam 8 domain karir. "
+    "Katalog kursus berasal dari 3.522 kursus Coursera yang dikurasi menjadi 526 kursus unik."
 )
 
 EMPTY_INPUT_TITLE = "Profil Belum Lengkap untuk Diprediksi"
@@ -95,8 +108,3 @@ NO_COURSES_SUGGESTION = (
 )
 
 LOADING_MESSAGE = "Menjalankan model klasifikasi dan pencocokan kursus Coursera..."
-
-DATA_SOURCE_NOTE = (
-    "Sumber data: dataset Kaggle 'AI-based Career Recommendation System' (200 baris mentah; "
-    "100 profil konsisten setelah audit anomali) dan katalog Coursera 'coursera_courses.csv' (3.522 baris mentah)."
-)

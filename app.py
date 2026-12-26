@@ -325,10 +325,25 @@ def _render_empty_state(predictor: CareerPredictor, recommender: CourseRecommend
 
     rep = predictor.audit_report
     c1, c2, c3 = st.columns(3)
-    c1.metric("Profil Karir Bersih", f"{rep.clean_rows}", f"dari {rep.raw_rows} baris mentah")
-    c2.metric("Domain Karir", f"{rep.num_career_families}", f"{rep.num_specific_roles} profesi spesifik")
-    c3.metric("Kursus Coursera Terkurasi", f"{len(recommender.catalog)}")
-    st.caption(ui_copy.DATA_SOURCE_NOTE)
+    c1.metric(
+        "100 Data Latih Valid (Clean Dataset)",
+        f"{rep.clean_rows}",
+        f"dari {rep.raw_rows} baris mentah",
+        help="100 baris konsisten (CandidateID 1-100) dengan 61 profil unik dan 0 konflik label.",
+    )
+    c2.metric(
+        "Domain Karir",
+        f"{rep.num_career_families}",
+        f"{rep.num_specific_roles} profesi spesifik",
+        help="32 profesi spesifik dikelompokkan ke 8 domain karir agar klasifikasi seimbang.",
+    )
+    c3.metric(
+        "Kursus Coursera Terkurasi",
+        f"{len(recommender.catalog)}",
+        help="Disaring dari 3.522 kursus mentah Kaggle berdasarkan rating >= 4.0 dan relevansi TF-IDF.",
+    )
+    with st.expander("Lihat Penjelasan: Sumber Data & Audit Kualitas", expanded=False):
+        st.write(ui_copy.EXPLAIN_EMPTY_DATASET)
 
 
 # [FITUR 7 - Rekomendasi Kursus Coursera] Menampilkan kartu kursus pelengkap penutup skill gap.
@@ -398,6 +413,7 @@ def main() -> None:
             options=list(ui_copy.PRESET_PROFILES.keys()),
             key="preset_choice",
             on_change=_on_preset_change,
+            help=ui_copy.HELP_PRESET_PROFILE,
         )
         # [FITUR 3 - Input Profil & Parameter Model] Input usia, pendidikan, keahlian, minat, serta pilihan model & filter kursus.
         age = st.slider(
@@ -405,21 +421,25 @@ def main() -> None:
             min_value=18,
             max_value=55,
             key="input_age",
+            help=ui_copy.HELP_AGE,
         )
         education = st.selectbox(
             ui_copy.LABEL_EDUCATION,
             options=predictor.education_levels,
             key="input_education",
+            help=ui_copy.HELP_EDUCATION,
         )
         skills = st.multiselect(
             ui_copy.LABEL_SKILLS,
             options=predictor.available_skills,
             key="input_skills",
+            help=ui_copy.HELP_SKILLS,
         )
         interests = st.multiselect(
             ui_copy.LABEL_INTERESTS,
             options=predictor.available_interests,
             key="input_interests",
+            help=ui_copy.HELP_INTERESTS,
         )
 
         st.divider()
@@ -429,6 +449,7 @@ def main() -> None:
             options=model_keys,
             index=0,
             format_func=lambda k: ui_copy.MODEL_LABELS[k],
+            help=ui_copy.HELP_MODEL_CHOICE,
         )
         free_only = st.checkbox(ui_copy.LABEL_FREE_ONLY, value=False)
         max_course_hours = st.slider(
@@ -437,6 +458,7 @@ def main() -> None:
             max_value=38,
             value=38,
             step=1,
+            help=ui_copy.HELP_MAX_COURSE_HOURS,
         )
 
         run_clicked = st.button(ui_copy.CTA_RUN_PREDICT, type="primary", use_container_width=True)
@@ -496,24 +518,35 @@ def main() -> None:
 
     # [FITUR 4 - Ringkasan KPI Prediksi] Menampilkan 4 metrik utama hasil klasifikasi dan kesiapan skill.
     m1, m2, m3, m4 = st.columns(4)
-    m1.metric("Domain Karir Teratas", top_fam.family, f"{top_fam.probability * 100:.1f}% keyakinan")
-    m2.metric("Profesi Spesifik Disarankan", prediction.top_specific_role)
+    m1.metric(
+        "Domain Karir Teratas",
+        top_fam.family,
+        f"{top_fam.probability * 100:.1f}% keyakinan",
+        help="Tingkat Keyakinan Prediksi (Probabilitas) model terhadap domain karir teratas.",
+    )
+    m2.metric(
+        "Profesi Spesifik Disarankan",
+        prediction.top_specific_role,
+        help="Sub-profesi terbaik berdasarkan gabungan probabilitas Random Forest dan kecocokan profil.",
+    )
     m3.metric(
         "Kesiapan Skill",
         f"{len(prediction.matched_skills)} cocok",
-        f"{len(prediction.gap_skills)} skill gap",
+        f"{len(prediction.gap_skills)} kesenjangan (gap)",
+        help="Jumlah keahlian yang sudah cocok vs Kesenjangan Keahlian (Skill Gap) untuk dipelajari.",
     )
     m4.metric(
         "Model Aktif",
         active_bm.model_name,
         f"CV Acc {active_bm.stratified_accuracy * 100:.1f}%",
+        help="Akurasi Validasi Silang Seimbang (Stratified 5-Fold CV) pada 100 Data Latih Valid.",
     )
 
     tab1, tab2, tab3 = st.tabs(ui_copy.TAB_LABELS)
 
     with tab1:
         # [FITUR 5 - Top-3 Domain Karir & Peringkat Profesi Spesifik] Visualisasi probabilitas domain dan sub-role.
-        st.subheader("Top-3 Prediksi Domain Karir")
+        st.subheader("Top-3 Tingkat Keyakinan Prediksi (Probabilitas Domain Karir)")
         prob_df = pd.DataFrame(
             [
                 {
@@ -529,7 +562,7 @@ def main() -> None:
             .mark_bar(cornerRadiusTopRight=4, cornerRadiusBottomRight=4)
             .encode(
                 y=alt.Y("Domain Karir:N", sort="-x", title=None),
-                x=alt.X("Probabilitas (%):Q", scale=alt.Scale(domain=[0, 100]), title="Probabilitas Model (%)"),
+                x=alt.X("Probabilitas (%):Q", scale=alt.Scale(domain=[0, 100]), title="Tingkat Keyakinan (%)"),
                 color=alt.Color(
                     "Kategori:N",
                     scale=alt.Scale(domain=["Utama", "Alternatif"], range=["#164E63", "#94A3B8"]),
@@ -551,33 +584,29 @@ def main() -> None:
         st.dataframe(sub_df, use_container_width=True, hide_index=True)
 
         # [FITUR 6 - Analisis Kecocokan & Kesenjangan Skill] Menampilkan skill cocok dan skill gap utama.
-        st.subheader("Analisis Kecocokan & Kesenjangan Skill")
+        st.subheader("Analisis Kecocokan & Kesenjangan Keahlian (Skill Gap)")
         col_s1, col_s2 = st.columns(2)
         with col_s1:
-            st.markdown("**Skill Anda yang sudah sesuai:**")
+            st.markdown("**Keahlian yang sudah sesuai:**")
             if prediction.matched_skills:
                 st.markdown(
                     "".join(f'<span class="sp-tag sp-tag-match">{s}</span>' for s in prediction.matched_skills),
                     unsafe_allow_html=True,
                 )
             else:
-                st.caption("Belum ada kecocokan langsung dengan skill inti profesi teratas.")
+                st.caption("Belum ada kecocokan langsung dengan keahlian inti profesi teratas.")
         with col_s2:
-            st.markdown("**Skill gap yang disarankan untuk dipelajari:**")
+            st.markdown("**Kesenjangan Keahlian (Skill Gap) untuk dipelajari:**")
             if prediction.gap_skills:
                 st.markdown(
                     "".join(f'<span class="sp-tag sp-tag-target">+ {s}</span>' for s in prediction.gap_skills),
                     unsafe_allow_html=True,
                 )
             else:
-                st.caption("Seluruh skill inti profesi teratas sudah Anda kuasai.")
+                st.caption("Seluruh keahlian inti profesi teratas sudah Anda kuasai.")
 
         st.divider()
         st.subheader("Rekomendasi Kursus Coursera Pelengkap")
-        st.caption(
-            f"Diperingkatkan dengan TF-IDF cosine similarity terhadap profesi '{prediction.top_specific_role}' "
-            f"dan skill gap Anda (Gratis saja: {'Ya' if free_only else 'Tidak'}, maks durasi: {max_course_hours} jam)."
-        )
         if courses:
             _render_course_cards(courses)
         else:
@@ -589,6 +618,14 @@ def main() -> None:
                 </div>
                 """,
                 unsafe_allow_html=True,
+            )
+
+        with st.expander("Lihat Penjelasan: Cara Menghitung Skor Kemiripan Materi (TF-IDF & Cosine Similarity)", expanded=False):
+            st.write(
+                f"Kursus diperingkatkan menggunakan Skor Kemiripan Materi (TF-IDF & Cosine Similarity) "
+                f"terhadap profesi '{prediction.top_specific_role}' dan Kesenjangan Keahlian (Skill Gap) Anda, "
+                f"ditambah bonus kecil kesesuaian domain dan rating. "
+                f"Filter aktif saat ini: Gratis saja = {'Ya' if free_only else 'Tidak'}, maks durasi = {max_course_hours} jam."
             )
 
         col_dl1, col_dl2 = st.columns(2)
@@ -611,10 +648,7 @@ def main() -> None:
 
     with tab2:
         # [FITUR 8 - Interpretabilitas & Feature Importance] Menjelaskan bobot fitur aktif, fitur global, dan aturan Decision Tree.
-        st.subheader(f"Mengapa {active_bm.model_name} Memilih {top_fam.family}?")
-        st.caption(
-            "Bobot pentingnya fitur aktif pada profil Anda berdasarkan nilai feature_importances_ model terpilih."
-        )
+        st.subheader(f"Faktor Penentu Prediksi (Feature Importance): {top_fam.family}")
         if prediction.explanation_features:
             exp_df = pd.DataFrame(
                 [{"Fitur Profil Aktif": k, "Importance": v} for k, v in prediction.explanation_features]
@@ -633,7 +667,7 @@ def main() -> None:
         else:
             st.info("Tidak ada fitur biner profil aktif yang berkontribusi positif pada model ini.")
 
-        st.subheader(f"Top-15 Fitur Global Paling Berpengaruh ({active_bm.model_name})")
+        st.subheader(f"Top-15 Faktor Penentu Global ({active_bm.model_name})")
         glob_df = pd.DataFrame(
             [{"Fitur": k, "Importance": v} for k, v in active_bm.top_features[:15]]
         )
@@ -649,7 +683,13 @@ def main() -> None:
         )
         st.altair_chart(glob_chart, use_container_width=True)
 
-        with st.expander("Inspeksi Aturan Keputusan Decision Tree (Kedalaman Maks. 4)"):
+        with st.expander("Lihat Penjelasan: Cara Membaca Faktor Penentu Prediksi (Feature Importance)", expanded=False):
+            st.write(
+                "Grafik atas menampilkan bobot kontribusi fitur yang aktif pada profil Anda saat ini, "
+                "sedangkan grafik bawah menampilkan 15 fitur paling berpengaruh secara keseluruhan pada model terpilih."
+            )
+
+        with st.expander("Inspeksi Aturan Keputusan Decision Tree (Kedalaman Maks. 4)", expanded=False):
             st.code(predictor.tree_rules_text, language="text")
 
     with tab3:
@@ -662,12 +702,12 @@ def main() -> None:
             bench_rows.append(
                 {
                     "Model": bm.model_name,
-                    "Stratified 5-Fold Acc": f"{bm.stratified_accuracy:.3f} (±{bm.stratified_accuracy_std:.3f})",
+                    "Validasi Silang Seimbang (Stratified 5-Fold)": f"{bm.stratified_accuracy:.3f} (±{bm.stratified_accuracy_std:.3f})",
                     "Precision (Macro)": bm.stratified_precision_macro,
                     "Recall (Macro)": bm.stratified_recall_macro,
-                    "F1 (Macro)": bm.stratified_f1_macro,
+                    "Keseimbangan Akurasi (Macro F1)": bm.stratified_f1_macro,
                     "F1 (Weighted)": bm.stratified_f1_weighted,
-                    "Grouped 5-Fold Acc": bm.grouped_accuracy,
+                    "Validasi Anti-Duplikat (Grouped 5-Fold)": bm.grouped_accuracy,
                     "Grouped F1 (Macro)": bm.grouped_f1_macro,
                     "Raw 200 Acc": bm.raw_200_stratified_accuracy,
                     "Train (ms)": bm.train_time_ms,
@@ -675,9 +715,9 @@ def main() -> None:
                 }
             )
             cv_long_rows.append({"Model": bm.model_name, "Skema CV": "Stratified 5-Fold", "Akurasi": bm.stratified_accuracy})
-            cv_long_rows.append({"Model": bm.model_name, "Skema CV": "Grouped 5-Fold (Tanpa Duplikat)", "Akurasi": bm.grouped_accuracy})
+            cv_long_rows.append({"Model": bm.model_name, "Skema CV": "Grouped 5-Fold (Anti-Duplikat)", "Akurasi": bm.grouped_accuracy})
             raw_clean_rows.append({"Model": bm.model_name, "Dataset": "Raw Kaggle (200 baris)", "Akurasi": bm.raw_200_stratified_accuracy})
-            raw_clean_rows.append({"Model": bm.model_name, "Dataset": "Clean Terkurasi (100 baris)", "Akurasi": bm.stratified_accuracy})
+            raw_clean_rows.append({"Model": bm.model_name, "Dataset": "100 Data Latih Valid", "Akurasi": bm.stratified_accuracy})
 
         st.dataframe(pd.DataFrame(bench_rows), use_container_width=True, hide_index=True)
 
@@ -693,7 +733,7 @@ def main() -> None:
                     color=alt.Color(
                         "Skema CV:N",
                         scale=alt.Scale(
-                            domain=["Stratified 5-Fold", "Grouped 5-Fold (Tanpa Duplikat)"],
+                            domain=["Stratified 5-Fold", "Grouped 5-Fold (Anti-Duplikat)"],
                             range=["#164E63", "#B45309"],
                         ),
                     ),
@@ -714,7 +754,7 @@ def main() -> None:
                     color=alt.Color(
                         "Dataset:N",
                         scale=alt.Scale(
-                            domain=["Raw Kaggle (200 baris)", "Clean Terkurasi (100 baris)"],
+                            domain=["Raw Kaggle (200 baris)", "100 Data Latih Valid"],
                             range=["#94A3B8", "#164E63"],
                         ),
                     ),
@@ -724,7 +764,15 @@ def main() -> None:
             )
             st.altair_chart(rc_chart, use_container_width=True)
 
-        st.subheader("Confusion Matrix (Out-of-Fold Stratified 5-Fold)")
+        with st.expander("Lihat Penjelasan: Mengapa Akurasi Stratified (90,0%) Berbeda dengan Grouped (71,0%)?", expanded=False):
+            st.write(
+                "Dari 100 Data Latih Valid, terdapat 61 kombinasi profil (Skills, Interests) unik sehingga beberapa profil berulang. "
+                "Validasi Silang Seimbang (Stratified 5-Fold CV) mengizinkan profil identik muncul di data latih dan uji, "
+                "sedangkan Validasi Anti-Duplikat (Grouped 5-Fold CV) memisahkan seluruh profil identik antar-fold "
+                "untuk menguji generalisasi ke kombinasi profil yang benar-benar baru."
+            )
+
+        st.subheader("Peta Ketepatan Klasifikasi (Confusion Matrix - Stratified 5-Fold)")
         cm_keys = list(ui_copy.MODEL_LABELS.keys())
         cm_default_idx = cm_keys.index(selected_model_key)
         cm_model_key = st.selectbox(
@@ -764,23 +812,19 @@ def main() -> None:
         rep = predictor.audit_report
         a1, a2, a3, a4 = st.columns(4)
         a1.metric("Baris Mentah", f"{rep.raw_rows}")
-        a2.metric("Anomali Dibuang", f"{rep.dropped_anomalous_rows}", "ID 101–200")
+        a2.metric("Anomali Dibuang", f"{rep.dropped_anomalous_rows}", "ID 101-200")
         a3.metric("Konflik Label Mentah", f"{rep.raw_conflict_groups}", f"Menjadi {rep.clean_conflict_groups}")
         a4.metric("Akurasi RF di Blok Anomali", f"{rep.noisy_half_accuracy_from_clean_rf * 100:.1f}%")
-        st.markdown(
-            f"""
-            <div class="sp-alert-info">
-                Pada dataset mentah <code>career_recommendation.csv</code> ({rep.raw_rows} baris),
-                baris <strong>CandidateID 101–200</strong> ditemukan berupa pola sintetis siklik yang mengalami
-                <em>label corruption</em> (20 kelompok <code>(Skills, Interests)</code> memiliki label profesi saling bertentangan).
-                Random Forest yang dilatih pada 100 baris bersih hanya memperoleh akurasi
-                <strong>{rep.noisy_half_accuracy_from_clean_rf * 100:.1f}%</strong> pada blok 101–200.
-                Setelah pembersihan, <strong>{rep.clean_rows} profil konsisten</strong> ({rep.unique_profiles} kombinasi unik,
-                <strong>0 konflik label</strong>) digunakan untuk pelatihan akhir.
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
+        with st.expander("Lihat Penjelasan: Mengapa Baris CandidateID 101-200 Dibuang?", expanded=False):
+            st.write(
+                f"Pada dataset mentah career_recommendation.csv ({rep.raw_rows} baris), "
+                f"baris CandidateID 101-200 ditemukan berupa pola sintetis siklik yang mengalami label corruption "
+                f"(20 kelompok (Skills, Interests) memiliki label profesi saling bertentangan). "
+                f"Random Forest yang dilatih pada 100 Data Latih Valid hanya memperoleh akurasi "
+                f"{rep.noisy_half_accuracy_from_clean_rf * 100:.1f}% pada blok 101-200. "
+                f"Setelah pembersihan, {rep.clean_rows} Data Latih Valid ({rep.unique_profiles} profil unik, "
+                f"0 konflik label) digunakan untuk pelatihan akhir."
+            )
 
 
 if __name__ == "__main__":

@@ -32,7 +32,8 @@ def test_app_happy_path_prediction_and_tabs() -> None:
     # 4 top KPI metrics + 4 dataset audit metrics inside Tab 3.
     assert len(at.metric) == 8
     assert len(at.tabs) == 3
-    assert len(at.expander) >= 1
+    # 6 course expanders + 4 explanation/tree-rules expanders.
+    assert len(at.expander) >= 10
     assert len(at.get("download_button")) == 2
 
 

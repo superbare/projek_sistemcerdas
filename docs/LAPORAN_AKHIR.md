@@ -14,10 +14,12 @@ Menentukan jalur karir yang sesuai dengan keahlian, minat, dan latar belakang pe
 
 ## Bab I: Pendahuluan
 
-### 1.1 Latar Belakang & Respons terhadap Masukan Dosen
+### 1.1 Latar Belakang & Posisi 4 Pilar Sistem Cerdas
 Pada versi pertama proyek, *SkillPath* menerapkan algoritma *Searching* (*A\* Search*, *Beam Search*, *Dijkstra*, dan *BFS*) untuk menyusun urutan kursus menuju target profesi yang sudah dipilih pengguna. Dosen pembimbing memberikan masukan bahwa **metode *Searching* kurang sesuai untuk persoalan menentukan karir**, karena penentuan karir berbasis pola historis keahlian, minat, dan pendidikan merupakan masalah **klasifikasi dan pembelajaran pola (*Learning*)**.
 
-Berdasarkan masukan tersebut, **SkillPath v2** dirancang ulang menggunakan paradigma *Supervised Machine Learning* dengan dataset Kaggle untuk memprediksi karir paling sesuai secara probabilistik, sekaligus mempertahankan kekuatan rekomendasi kursus nyata Coursera untuk menindaklanjuti kesenjangan keahlian (*skill gap*).
+Dari empat pilar Sistem Cerdas (*Searching, Reasoning, Planning, Learning*), versi **SkillPath v2 berfokus penuh pada pilar *Learning***:
+- **Searching (v1):** Dihapus pada commit `537bf82` karena target profesi seharusnya diprediksi dari profil, bukan diasumsikan sejak awal.
+- **Reasoning & Planning:** Tidak diimplementasikan sebagai mesin AI formal (perhitungan jam/biaya dan selisih *skill gap* adalah aturan deterministik biasa, sedangkan urutan kursus masih berupa *ranking* relevansi). Keduanya ditempatkan secara jujur sebagai pengembangan lanjutan (*Future Work*).
 
 ### 1.2 Rumusan Masalah
 1. Bagaimana mengaudit dan membersihkan dataset publik Kaggle *AI-based Career Recommendation System* agar bebas dari anomali dan konflik label sebelum pelatihan model?
@@ -25,9 +27,10 @@ Berdasarkan masukan tersebut, **SkillPath v2** dirancang ulang menggunakan parad
 3. Bagaimana menghubungkan hasil prediksi karir dan *skill gap* pengguna ke katalog kursus Coursera nyata dalam antarmuka web Streamlit yang transparan dan mudah diaudit?
 
 ### 1.3 Batasan Masalah
-- Dataset pelatihan terdiri atas 200 baris mentah (100 baris konsisten pasca-audit) dengan fitur `Age`, `Education`, `Skills`, dan `Interests`.
+- Dataset pelatihan terdiri atas 200 baris mentah (100 Data Latih Valid pasca-audit) dengan fitur `Age`, `Education` (`Bachelor's`/S1, `Master's`/S2, `PhD`/S3), `Skills`, dan `Interests`.
 - Target klasifikasi utama dikelompokkan menjadi **8 domain karir** dari 32 profesi spesifik untuk menjaga keseimbangan kelas; pemeringkatan profesi spesifik di dalam domain tetap disajikan menggunakan *secondary Random Forest* dan skor kecocokan *skill/interest*.
 - Atribut `estimated_hours` dan `cost_index` kursus Coursera diturunkan secara deterministik sebagaimana didokumentasikan pada `data/raw/SOURCES.md`.
+- Arsip dataset `data_science_jobs.csv` dari v1 tetap disimpan di `data/raw/` sebagai referensi historis dan tidak dipakai pada pelatihan v2.
 
 ---
 
@@ -78,7 +81,10 @@ Ke-32 profesi spesifik dikelompokkan menjadi 8 domain karir yang semantik:
 8. *Business & Management*
 
 ### 3.3 Skema Rekomendasi Kursus Pelengkap
-Dari 3.522 kursus Coursera mentah, disaring baris dengan kesulitan terkalibrasi, rating `>= 4.0`, bebas tanda `?`, dan bebas duplikasi nama, lalu dipilih 75 kursus paling relevan per domain karir via TF-IDF menghasilkan **526 kursus unik**. Saat prediksi berlangsung, *query* disusun dengan memberi bobot 2x pada profesi spesifik dan *skill gap* pengguna, lalu disaring berdasarkan opsi gratis (`cost_index == 0`) dan batas durasi jam.
+Dari 3.522 kursus Coursera mentah, disaring baris dengan kesulitan terkalibrasi, rating `>= 4.0`, bebas tanda `?`, dan bebas duplikasi nama, lalu dipilih 75 kursus paling relevan per domain karir via TF-IDF menghasilkan **526 kursus unik**. Saat prediksi berlangsung, *query* disusun dengan memberi bobot 2x pada profesi spesifik dan *skill gap* pengguna, lalu diperingkatkan menggunakan `cosine_similarity + 0.03 * family_bonus + 0.01 * max(0, rating - 4.0)` serta disaring berdasarkan opsi gratis (`cost_index == 0`) dan batas durasi jam.
+
+### 3.4 Desain Antarmuka Web ("Jembatan Profesional" & Pemisahan Penjelasan)
+Antarmuka Streamlit (`app.py`, `core/ui_copy.py`) menerapkan pola bahasa **Jembatan Profesional** (istilah manusiawi disertai istilah teknis dalam kurung) dan memisahkan seluruh penjelasan konseptual ke dalam `st.expander(..., expanded=False)` serta tooltip `help="..."` agar tampilan hasil tetap ringkas dan tidak berantakan.
 
 ---
 
